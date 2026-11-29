@@ -25,7 +25,7 @@
 /* four editions: 4 across, 2 x 2, or stacked; never 3 + 1 */
 .erp2-edition-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 16px;
   margin-top: 40px;
 }

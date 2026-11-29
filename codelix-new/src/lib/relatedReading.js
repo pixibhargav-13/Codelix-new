@@ -50,7 +50,7 @@ const PAGE = {
   customSoftware: { label: "Custom software development", path: "/services/custom-software-development", body: "Internal tools, workflows and platforms built for your process." },
   /* Codelix ERP is the ERP product; /products/4bitx redirects to its
      overview page */
-  codelixErp: { label: "Codelix Custom ERP", path: "/products/codelix-erp", body: "Our own ERP, with editions for construction, manufacturing, ceramic and textile." },
+  codelixErp: { label: "Codelix Custom ERP", path: "/products/codelix-erp", body: "Our own ERP, with editions for construction, manufacturing, brass, ceramic and textile." },
   erpManufacturing: { label: "Codelix Custom ERP for manufacturing", path: "/products/codelix-erp/manufacturing", body: "Our own manufacturing ERP, with GST e-invoice and e-way bills." },
   manufacturing: { label: "Software for manufacturing", path: "/industries/manufacturing", body: "Production, inventory and dispatch systems for factories." },
   hireHub: { label: "Hire dedicated developers", path: "/hire-developers", body: "Developers by technology, full-time on your product." },
@@ -88,6 +88,7 @@ export const RELATED_READING = {
   "/products/codelix-erp": [POST.erpCost, POST.tally, POST.eInvoiceRcm, PAGE.erp],
   "/products/codelix-erp/construction": [POST.constructionErp, POST.erpCost, POST.customVsOts, PAGE.erp],
   "/products/codelix-erp/manufacturing": [POST.tally, POST.erpCost, PAGE.manufacturing],
+  "/products/codelix-erp/brass": [POST.tally, POST.erpCost, PAGE.manufacturing],
   "/products/codelix-erp/ceramic": [POST.ceramicErp, POST.tally, POST.erpCost, PAGE.manufacturing],
   "/products/codelix-erp/textile": [POST.textileErp, POST.tally, POST.erpCost, PAGE.manufacturing],
   "/services/application-development": [POST.appCost, POST.flutterRn, POST.pwa, POST.appTrends, PAGE.hireFlutter, PAGE.hireReactNative],

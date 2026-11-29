@@ -376,7 +376,8 @@ export default function ErpPageV2() {
                       </>
                     );
                     /* with a module explorer below, a card opens its module there */
-                    return page.spotlights ? (
+                    /* the customisation tile has no screen to open */
+                    return page.spotlights && !it.custom ? (
                       <button type="button" className="pd2-module-card pd2-reveal erp2-module-btn" key={it.n} onClick={() => openModule(i)}>
                         {inner}
                         <span className="erp2-module-see">See it <ArrowRight size={13} strokeWidth={2} /></span>

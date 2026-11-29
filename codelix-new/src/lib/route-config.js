@@ -44,7 +44,7 @@ export function getGeneratedRoutes() {
      is no longer prerendered or in the sitemap. Codelix ERP's editions must match ERP_INDUSTRIES in
      ErpV2/erpData.js (not imported here: it pulls in images, and this file
      is loaded under plain Node by ssg-build). */
-  const erpRoutes = ["construction", "manufacturing", "ceramic", "textile"].map((s) => `/products/codelix-erp/${s}`);
+  const erpRoutes = ["construction", "manufacturing", "brass", "ceramic", "textile"].map((s) => `/products/codelix-erp/${s}`);
   const productRoutes = ["/products/audytee", "/products/aanganone", "/products/codelix-erp", ...erpRoutes];
   /* blog posts and case studies all live in Supabase: ssg-build adds
      their routes from the rows it fetches */

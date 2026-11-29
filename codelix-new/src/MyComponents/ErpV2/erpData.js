@@ -19,6 +19,7 @@ import {
   Receipt, Package, Cog, ScanLine, Handshake, UsersRound, FolderCog, HardHat, Brain,
   Sparkles, ShieldAlert, TrendingUp, Bot, Factory, Shirt, Grid2x2, Layers,
   Boxes, Truck as Dispatch, PackageCheck, AlertTriangle,
+  Anvil, Droplets, Globe, IndianRupee, ShoppingBag,
   BadgeCheck, MapPin, Building2, Cloud, Smartphone,
 } from "lucide-react";
 
@@ -44,6 +45,24 @@ import illus404 from "../Images/erp/erp-illustration-404.webp";
 import illusModules from "../Images/erp/erp-illustration-modules.webp";
 import demoPoster from "../Images/erp/erp-demo-poster.webp";
 import posterMfg from "../Images/erp/erp-demo-poster-manufacturing.webp";
+/* brass edition: the poster is a frame of its video; the screens and the
+   problem panel come from the owner's Brass ERP deck (28 Nov 2026) */
+import posterBrass from "../Images/erp/erp-demo-poster-brass.webp";
+import illusBrassProblem from "../Images/erp/erp-brass-problem.webp";
+import brassOrders from "../Images/erp/erp-brass-orders.webp";
+import brassStock from "../Images/erp/erp-brass-stock.webp";
+import brassPurchase from "../Images/erp/erp-brass-purchase.webp";
+import brassJobwork from "../Images/erp/erp-brass-jobwork.webp";
+import brassForging from "../Images/erp/erp-brass-forging.webp";
+import brassPlating from "../Images/erp/erp-brass-plating.webp";
+import brassPacking from "../Images/erp/erp-brass-packing.webp";
+import brassExport from "../Images/erp/erp-brass-export.webp";
+import brassBilling from "../Images/erp/erp-brass-billing.webp";
+import brassCrm from "../Images/erp/erp-brass-crm.webp";
+import brassPortal from "../Images/erp/erp-brass-portal.webp";
+import brassPayroll from "../Images/erp/erp-brass-payroll.webp";
+import brassCashflow from "../Images/erp/erp-brass-cashflow.webp";
+import brassDashboard from "../Images/erp/erp-brass-dashboard.webp";
 import posterCeramic from "../Images/erp/erp-demo-poster-ceramic.webp";
 import posterTextile from "../Images/erp/erp-demo-poster-textile.webp";
 import { MFG_SCREENS, CERAMIC_SCREENS, TEXTILE_SCREENS } from "./erpScreens";
@@ -138,15 +157,14 @@ export const ERP_OVERVIEW = {
   name: "Codelix Custom ERP",
   title: "Codelix Custom ERP",
   badge: "ERP for every industry",
-  /* all four editions: ceramic and textile were missing */
-  seoTitle: "Codelix ERP: Construction, Manufacturing, Ceramic & Textile",
-  seoDescription: "One ERP for Indian contractors, manufacturers, ceramic and textile units: projects, production, inventory, purchase, payroll, accounts and GST, web and mobile.",
+  seoTitle: "Codelix ERP: Construction, Manufacturing, Brass, Ceramic & Textile",
+  seoDescription: "One ERP for Indian contractors, manufacturers, brass, ceramic and textile units: projects, production, inventory, purchase, payroll, accounts and GST, web and mobile.",
   keywords: "Codelix ERP, ERP software India, construction ERP, manufacturing ERP, ceramic ERP, textile ERP, ERP for SMEs, ERP software Ahmedabad, ERP software Gujarat, ERP with GST, ERP mobile app",
   tagline: "One ERP for your whole business, set up for how your industry actually works. On the web in the office, and on the phone at the site or on the floor.",
-  facts: [["Editions", "Construction, Manufacturing, Ceramic, Textile"], ["Works on", "Web and mobile app"], ["Built by", "Codelix IT Solutions"]],
+  facts: [["Editions", "Construction, Manufacturing, Brass, Ceramic, Textile"], ["Works on", "Web and mobile app"], ["Built by", "Codelix IT Solutions"]],
   heroShot: HERO_DASHBOARD,
   stats: [
-    { value: "4", label: "Industry editions" },
+    { value: "5", label: "Industry editions" },
     { value: "₹1000+ Cr", label: "Combined project value of our construction clients" },
     /* from the owner's Brass ERP deck (28 Nov 2026), as on the manufacturing page */
     { value: "₹750+ Cr", label: "Combined turnover of our 30+ brass and manufacturing clients" },
@@ -176,7 +194,7 @@ export const ERP_OVERVIEW = {
   core: {
     label: "The core",
     heading: "What every edition is built on.",
-    body: "The same core runs underneath construction, manufacturing, ceramic and textile.",
+    body: "The same core runs underneath construction, manufacturing, brass, ceramic and textile.",
     items: [
       { n: "01", title: "Dashboard", icon: LayoutDashboard, body: "The whole company, or one site or plant, on one screen." },
       { n: "02", title: "Approvals", icon: CheckCircle2, body: "Nothing moves without a yes, with an approval ladder you set." },
@@ -195,7 +213,7 @@ export const ERP_OVERVIEW = {
   howItWorks: HOW_IT_WORKS,
   pricing: PRICING,
   faq: [
-    { q: "Which industries is Codelix ERP for?", a: "There are editions for construction (government tender contractors and private builders), manufacturing, ceramic and textile. Each starts from the same core and adds the modules that industry needs." },
+    { q: "Which industries is Codelix ERP for?", a: "There are editions for construction (government tender contractors and private builders), manufacturing, brass (forging, plating, job work and export units), ceramic and textile. Each starts from the same core and adds the modules that industry needs." },
     faqTally, faqModular, faqCustom,
     { q: "Does it work on mobile?", a: "Yes. There's a web app for the office and a mobile app for the site or the factory floor, on the same data, live on both." },
     faqSecure, faqTime, faqSupport,
@@ -444,26 +462,22 @@ export const ERP_INDUSTRIES = [
     tagline: "Your factory, fully connected. From the factory floor to your finance team, everything in one system, built for Indian SMEs.",
     facts: [["For", "Manufacturing SMEs, ₹5 Cr to ₹100 Cr"], ["Works on", "Web and mobile app"], ["Built by", "Codelix IT Solutions"]],
     heroShot: MFG_SCREENS.hero,
-    /* the brass and manufacturing pitch video and its deck, supplied by the
-       owner (28 Nov 2026); the poster is a frame from the video */
+    /* rendered by tools/erp-video from this edition's own sample-data screens */
     demoVideo: {
-      heading: "See Codelix ERP for brass and manufacturing.",
+      heading: "See the manufacturing ERP in 76 seconds.",
       cta: "Watch the demo",
-      src: "/videos/codelix-brass-erp-demo.mp4",
+      src: "/videos/codelix-manufacturing-erp-demo.mp4",
       poster: posterMfg,
-      description: "A walkthrough of Codelix ERP for brass and manufacturing companies: orders, stock by weight, purchase, job work, forging, casting, scrap, plating, packing, export documents, GST billing, CRM, the client portal, payroll and cashflow, on computer, tablet and phone.",
-      body: "A short walkthrough of how a brass or manufacturing factory runs on Codelix ERP, from the order to the payment.",
-      covers: ["Orders, stock and purchase, by weight", "Job work, forging, plating and packing", "Export documents, GST bills and reminders", "Client portal, payroll and the owner's dashboard"],
-      length: "3:29",
-      duration: "PT3M29S",
-      uploadDate: "2026-11-28",
-      deck: { href: "/downloads/codelix-brass-erp-presentation.pdf", label: "Brass & manufacturing ERP presentation", meta: "PDF" },
+      description: "A walkthrough of Codelix ERP for manufacturers: factory dashboard, work orders and WIP, multi-godown inventory, CNC monitoring, quality and scrap, vendor and customer portals, the mobile app and AI. Shown with sample data.",
+      body: "A short walkthrough of how a factory runs on Codelix ERP, with sample data.",
+      covers: ["Work orders, WIP and delay warnings", "Inventory, CNC monitoring and quality", "Vendor and customer portals", "The mobile app and AI on your data"],
+      length: "1:16",
+      duration: "PT1M16S",
+      uploadDate: "2026-11-05",
     },
     explorer: MFG_SCREENS.explorer,
-    /* the first two are from the owner's Brass ERP deck (28 Nov 2026) */
     stats: [
-      { value: "30+", label: "Clients in brass and manufacturing" },
-      { value: "₹750+ Cr", label: "Combined turnover of those clients" },
+      { value: "10", label: "Modules" },
       { value: "₹5–100 Cr", label: "Businesses it's built for" },
       { value: "Web + Mobile", label: "Same data, live on both" },
     ],
@@ -505,6 +519,255 @@ export const ERP_INDUSTRIES = [
       { q: "Is it only for brass units?", a: "No. It's built for manufacturing and industrial SMEs, and already runs in brass, ceramic, CNC and general manufacturing businesses." },
       { q: "Can our vendors and customers use it?", a: "Yes. There's a vendor portal and a customer portal, each with its own secure login." },
       faqSecure, faqTime, faqSupport,
+    ],
+  },
+
+  /* the brass edition: the owner's Brass ERP deck and pitch video
+     (28 Nov 2026), and the modules of the brass app itself */
+  {
+    slug: "brass",
+    icon: Anvil,
+    name: "Brass",
+    title: "Brass ERP",
+    badge: "Codelix ERP for brass and manufacturing companies",
+    card: "For brass, forging, casting, plating and export units: stock by weight, job work with chitthi, plating, carton-wise packing, export documents and payroll.",
+    highlights: ["Stock and job work by weight", "Forging, casting and plating", "Packing and export documents", "Client portal and payroll"],
+    seoTitle: "Brass ERP for Forging, Plating & Export Units | Codelix",
+    seoDescription: "Brass ERP for forging, casting, plating and export units: orders, stock by weight, job work with chitthi, chrome and plating, carton-wise packing, export PDFs, GST billing, client portal and payroll.",
+    keywords: "brass ERP, ERP for brass industry, brass parts manufacturing software, forging ERP, job work software, plating management software, brass factory software Jamnagar, export invoice software, packing list software, stock by weight software, ERP for brass manufacturers India",
+    tagline: "Forging, stock or job work, this is for you. One software for orders, stock, job work, plating, packing, export, billing and payroll. Domestic or international. On the computer, the tablet and the phone.",
+    facts: [["For", "Brass, forging, plating and export units"], ["Works on", "Computer, tablet and phone"], ["Built by", "Codelix IT Solutions"]],
+    heroShot: { img: brassDashboard, alt: "Codelix ERP brass dashboard with orders in hand, material at job workers, sales and money owed, on one screen" },
+    demoVideo: {
+      heading: "See Codelix ERP for brass and manufacturing.",
+      cta: "Watch the demo",
+      src: "/videos/codelix-brass-erp-demo.mp4",
+      poster: posterBrass,
+      description: "A walkthrough of Codelix ERP for brass and manufacturing companies: orders, stock by weight, purchase, job work, forging, casting, scrap, plating, packing, export documents, GST billing, CRM, the client portal, payroll and cashflow, on computer, tablet and phone.",
+      body: "A short walkthrough of how a brass factory runs on Codelix ERP, from the order to the payment.",
+      covers: ["Orders, stock and purchase, by weight", "Job work, forging, plating and packing", "Export documents, GST bills and reminders", "Client portal, payroll and the owner's dashboard"],
+      length: "3:29",
+      duration: "PT3M29S",
+      uploadDate: "2026-11-28",
+      deck: { href: "/downloads/codelix-brass-erp-presentation.pdf", label: "Brass ERP presentation", meta: "PDF" },
+    },
+    stats: [
+      { value: "30+", label: "Clients in brass and manufacturing" },
+      { value: "₹750+ Cr", label: "Combined turnover of those clients" },
+      { value: "15", label: "Modules in one app" },
+      { value: "Any device", label: "Computer, tablet and phone, same live data" },
+    ],
+    problem: {
+      label: "The problem",
+      heading: "Hisaab not found.",
+      body: "In most brass factories the numbers live in Excel, WhatsApp and paper chitthis. The accountant can't find the bill, the supervisor isn't sure how many kg came back, dispatch misses a date and the owner doesn't know how much material is outside.",
+      illustrations: [
+        { img: illusBrassProblem, alt: "Four panels: the accountant asking where the bill is, the supervisor unsure how many kg came back, dispatch missing a date, and the owner asking how many kg are outside" },
+      ],
+      points: [
+        { icon: FileSpreadsheet, title: "Excel sheets", body: "Stock, job work and orders in separate files that never agree." },
+        { icon: MessageCircle, title: "WhatsApp groups", body: "Orders, rates and dispatch updates lost somewhere in the chat." },
+        { icon: NotebookPen, title: "Paper chitthis", body: "Material sent to job workers and platers written by hand, with no balance kept." },
+      ],
+    },
+    modules: {
+      label: "Everything in one place",
+      heading: "15 modules. One app.",
+      body: "From the order to the payment, plus the owner's dashboard. Build today, scale tomorrow.",
+      items: [
+        { n: "01", title: "Orders", icon: ShoppingCart, body: "Sales orders, from booking to dispatch." },
+        { n: "02", title: "Stock", icon: Boxes, body: "Finished goods and raw material, by weight." },
+        { n: "03", title: "Purchase", icon: ShoppingBag, body: "Material bought in, added to stock." },
+        { n: "04", title: "Job work", icon: Handshake, body: "What is out with job workers, and job pay." },
+        { n: "05", title: "Forging, casting, scrap", icon: Anvil, body: "Wire out, taiyar maal back, mell and scrap by weight." },
+        { n: "06", title: "Chrome, plating, gres", icon: Droplets, body: "Chrome, in-house plating and gres, lot by lot." },
+        { n: "07", title: "Packing", icon: PackageCheck, body: "Carton-wise packing with weight loss." },
+        { n: "08", title: "Export", icon: Globe, body: "Export, commercial and packing-list PDFs." },
+        { n: "09", title: "Billing", icon: Receipt, body: "GST invoices, dues and reminders." },
+        { n: "10", title: "CRM", icon: TrendingUp, body: "Enquiries, quotations and follow-ups." },
+        { n: "11", title: "Client portal", icon: UsersRound, body: "Clients send order requests themselves." },
+        { n: "12", title: "Payroll", icon: Wallet, body: "Attendance to salary, automatic." },
+        { n: "13", title: "Cashflow", icon: IndianRupee, body: "Daily cash book and electricity cost." },
+        { n: "14", title: "Dashboard", icon: LayoutDashboard, body: "The whole factory on one screen." },
+        { n: "15", title: "Built around you", icon: Sparkles, body: "Kuch alag chahiye? We'll build it around how you work.", custom: true },
+      ],
+    },
+    spotlights: [
+      {
+        label: "Orders", img: brassOrders, alt: "Orders screen with pending, ready-to-dispatch and dispatched counts and one row per sales order",
+        title: "From enquiry to payment, in one line.",
+        points: [
+          { title: "Both units, one list", body: "See Unit 1, Unit 2 or all orders together, and filter by status." },
+          { title: "What is pending", body: "Pending, ready-to-dispatch and dispatched counts sit at the top." },
+          { title: "Every order in one place", body: "Party, unit, delivery date, items and total for each sales order." },
+          { title: "Status on every row", body: "Each order shows whether it is pending, ready or dispatched." },
+        ],
+        simple: "Book the order once and follow it until it is dispatched. Invoices are created automatically from orders.",
+      },
+      {
+        label: "Stock", img: brassStock, alt: "Stock screen with total stock value and weight and every product in kg, pieces and value",
+        title: "The whole godown, live: kg, pieces and value.",
+        points: [
+          { title: "Value and weight, live", body: "Total stock value and total weight across both units." },
+          { title: "Kg, pieces and rate", body: "Every product shows its unit, kg, pieces, rate per kg and value." },
+          { title: "Low stock flagged", body: "Items that fall below their level are counted and marked." },
+          { title: "Filter in one click", body: "By unit, by category, or low stock only." },
+        ],
+        simple: "Finished goods across both units, by weight and by value. Raw materials have their own screen with alert levels.",
+      },
+      {
+        label: "Purchase", img: brassPurchase, alt: "Purchase screen listing challans with supplier, product, quantity, rate, total and balance",
+        title: "Bought it? It's in stock by itself.",
+        points: [
+          { title: "Total bought", body: "All purchases added up, challan by challan." },
+          { title: "Goes straight into stock", body: "Each purchase is added to raw material or to a unit's stock automatically." },
+          { title: "Paid and to pay", body: "See what has been paid to suppliers and what is still due." },
+          { title: "Balance per challan", body: "Every challan carries its own balance; paid ones are marked." },
+        ],
+        simple: "Enter a purchase and the stock updates by itself. Rejected material returned to suppliers is recorded on its own screen.",
+      },
+      {
+        label: "Job work", img: brassJobwork, alt: "Job work screen with kg out with contractors, completed jobs and the send details of each job",
+        title: "Every kg with a job worker, accounted for.",
+        points: [
+          { title: "Out with job workers", body: "Total kg sent and not yet back, across all job workers." },
+          { title: "Rate, job charge, value", body: "Sent stock, rate per kg, job work charge, total value and job pay." },
+          { title: "Billed and job pay", body: "Total billed amount with net job pay underneath." },
+          { title: "Sent, returned, used", body: "Each job shows kg sent, net returned, used stock and what went on to chrome." },
+        ],
+        simple: "Send material to a job worker with a chitthi PDF. Record what comes back, deduct rejection, and net job pay is worked out for you.",
+      },
+      {
+        label: "Forging, casting, scrap", img: brassForging, alt: "Forging screen with wire sent, taiyar maal back, chhol and rejection, and the balance with each forging party",
+        title: "Wire out, taiyar maal back: party-wise balance.",
+        points: [
+          { title: "Wire sent", body: "Total wire sent out to forging parties." },
+          { title: "Party-wise register", body: "Wire out, taiyar maal, chhol, rejection and balance for each party." },
+          { title: "Balance with parties", body: "How much material is still lying with forging parties." },
+          { title: "Taiyar maal back", body: "Finished goods received back, counted by weight." },
+        ],
+        simple: "Casting records mell received and by-products sold. Forging tracks wire against finished goods. Scrap goes out by weight in two books.",
+      },
+      {
+        label: "Chrome, plating, gres", img: brassPlating, alt: "Chrome screen with lots in progress, net stock, packaging and gross weight, and returned value",
+        title: "How much is stuck at plating? Peti by peti.",
+        points: [
+          { title: "At plating right now", body: "How many lots are in progress and how many kg they hold." },
+          { title: "Peti-wise packaging", body: "Net stock, packaging weight, gross weight and chrome rate per lot." },
+          { title: "Returned value", body: "Value of plated goods that have come back." },
+          { title: "Linked to the job work", body: "Each lot shows the plater, the item and the job work it came from." },
+        ],
+        simple: "Material moves from job work to plating in petis. In-house plating shows sent, back, still out and average days out. Gres filling has its own chitthis.",
+      },
+      {
+        label: "Packing", img: brassPacking, alt: "Packing invoices with pieces packed, billed amount and weight loss on every invoice",
+        title: "Carton-wise packing, with the weight loss caught.",
+        points: [
+          { title: "Pieces packed", body: "Total pieces packed across all packing invoices." },
+          { title: "Party and items", body: "Each packing invoice lists the party and every item packed." },
+          { title: "Weight loss", body: "Total weight lost in packing, shown in kg." },
+          { title: "Loss on every invoice", body: "Pieces, kg, loss kg and amount, invoice by invoice." },
+        ],
+        simple: "Pack carton-wise and bill at the same time. The software shows the weight you lose on each packing invoice.",
+      },
+      {
+        label: "Export", img: brassExport, alt: "Export invoices with dollar and euro values, the rupee equivalent and export, commercial and packing-list documents",
+        title: "One entry, three export documents.",
+        points: [
+          { title: "Dollar and euro values", body: "Invoice totals kept in the buyer's own currency." },
+          { title: "Buyer, P/O and terms", body: "Buyer and country, purchase order, shipping terms and cartons." },
+          { title: "Also in rupees", body: "Converted at each invoice's own exchange rate." },
+          { title: "Three documents", body: "Export invoice, commercial invoice and packing list from one entry." },
+        ],
+        simple: "Fill the export invoice once. Export, commercial and packing-list PDFs are all ready.",
+      },
+      {
+        label: "Billing", img: brassBilling, alt: "Payments screen with overdue, due soon and upcoming amounts and the balance on every bill",
+        title: "Who owes you, at a glance.",
+        points: [
+          { title: "Overdue", body: "Amount past its due date and how many orders it covers." },
+          { title: "Party by party", body: "Due date, amount, received and balance for every bill." },
+          { title: "Due soon and upcoming", body: "Know what is coming before it becomes overdue." },
+          { title: "Reminders tracked", body: "Send a payment reminder on WhatsApp and see when the last one went." },
+        ],
+        simple: "GST invoices come from your orders. The payments screen shows who owes what, and reminds them.",
+      },
+      {
+        label: "CRM", img: brassCrm, alt: "CRM pipeline board with open enquiries, quotations, negotiation and follow-ups due",
+        title: "From enquiry to order, nothing forgotten.",
+        points: [
+          { title: "Open pipeline", body: "Value of all open enquiries and how many leads there are." },
+          { title: "Pipeline board", body: "New enquiry, quotation sent, negotiation, follow-up and won." },
+          { title: "Follow-ups due", body: "Leads that need a call today or are already overdue." },
+          { title: "Win rate", body: "How many of your deals you actually close." },
+        ],
+        simple: "Every enquiry sits on one board with its value and next follow-up date, so none is forgotten.",
+      },
+      {
+        label: "Client portal", img: brassPortal, alt: "Client portal with the product catalogue, an order list and the client's own order requests with their status",
+        title: "Clients send their orders straight into your system.",
+        points: [
+          { title: "The client's own login", body: "Each client sees your catalogue after logging in on the web." },
+          { title: "Catalogue", body: "Items with size, finish and carton quantities, filtered by category." },
+          { title: "Order list", body: "The client adds items and sends one order request." },
+          { title: "Status for the client", body: "They see each request as waiting, approved, dispatched or rejected." },
+        ],
+        simple: "Clients send order requests themselves. You approve or reject with a reply, and they see the status in their portal.",
+      },
+      {
+        label: "Payroll", img: brassPayroll, alt: "Payroll screen with present, half and absent days, deductions and net pay for each employee",
+        title: "From attendance to salary, automatically.",
+        points: [
+          { title: "From attendance", body: "Payroll is calculated from the month's attendance." },
+          { title: "Salary for each person", body: "Present, half and absent days, and payable days per employee." },
+          { title: "Deductions and net pay", body: "PF, ESIC and PT totals with the net amount payable." },
+          { title: "Gross to net", body: "Gross, deductions and net pay on every row; open one for the payslip." },
+        ],
+        simple: "Punches come from the face device, with late and half-day marked. Salary follows attendance; nobody counts days by hand.",
+      },
+      {
+        label: "Cashflow", img: brassCashflow, alt: "Daily cash book with money in and money out side by side and the day's closing balance",
+        title: "Daily cash: in, out, day closed.",
+        points: [
+          { title: "Money in", body: "Everything received today, entry by entry." },
+          { title: "Daily cash book", body: "Money in and money out side by side, with party and payment type." },
+          { title: "Day balance", body: "What the day closed at, and the running balance." },
+          { title: "By payment type", body: "Cash, bank transfer, UPI and cheque totals." },
+        ],
+        simple: "Close the day when the cash matches. Electricity bills are tracked by units and weight, giving power cost per kg.",
+      },
+      {
+        label: "Dashboard", img: brassDashboard, alt: "Owner's dashboard with enquiries, orders, material at job workers, sales by month and money owed",
+        title: "The whole factory on one screen.",
+        points: [
+          { title: "Enquiry to payment", body: "Enquiries, orders in hand, at job workers, ready, dispatched and due." },
+          { title: "Sales and orders", body: "A year of sales and orders, month by month." },
+          { title: "Six key numbers", body: "Sales, outstanding, stock value, pending orders, attendance and pipeline." },
+          { title: "Money owed to you", body: "Overdue, due soon and upcoming, in one ring." },
+        ],
+        simple: "The owner's home screen. One look tells you where orders, material, job work and money stand today.",
+      },
+    ],
+    audiences: {
+      label: "Who it's for",
+      heading: "Domestic or international.",
+      items: [
+        { role: "Forging and casting units", points: ["Wire out against taiyar maal, party-wise", "Mell received and by-products sold", "Scrap sent out, by weight"] },
+        { role: "Job work and plating", points: ["Every kg with a job worker, with chitthi", "Rejection deducted, net job pay worked out", "Chrome, in-house plating and gres tracked"] },
+        { role: "Domestic and export sellers", points: ["Orders, GST invoices and payment reminders", "Carton-wise packing with weight loss", "Export, commercial and packing-list PDFs"] },
+      ],
+      note: "On the computer, the tablet and the phone. Same data, live, on every screen.",
+    },
+    trust: { value: "₹750+ Cr", body: "Combined turnover of the 30+ brass and manufacturing clients who trust Codelix." },
+    howItWorks: HOW_IT_WORKS,
+    pricing: PRICING,
+    faq: [
+      { q: "Does it keep stock by weight?", a: "Yes. Stock, purchase, job work, forging, plating, packing and scrap are all kept in kg, with pieces and value where they apply, so you always know how many kg are with each party." },
+      { q: "Can it track job work and plating outside the factory?", a: "Yes. Material goes to a job worker with a chitthi PDF, what comes back is recorded, rejection is deducted and net job pay is worked out. Plating is tracked peti-wise, with what is still out and for how many days." },
+      { q: "Does it make export documents?", a: "Yes. Fill the export invoice once and the export invoice, commercial invoice and packing list PDFs are ready, with values in the buyer's currency and in rupees." },
+      { q: "Can our clients place orders themselves?", a: "Yes. Each client gets a login to see your catalogue and send order requests. You approve or reject with a reply, and they see the status in their portal." },
+      { q: "How is attendance taken?", a: "Punches come from the face device, with late and half-day marked. Salary follows attendance, with PF, ESIC and PT worked out." },
+      faqCustom, faqStart,
     ],
   },
 
@@ -674,7 +937,7 @@ export const ERP_MENU = {
   tagline: "One ERP, set up for your industry.",
   /* the homepage product card shows two */
   stats: [
-    { value: "4", label: "Industry editions" },
+    { value: "5", label: "Industry editions" },
     { value: "Web + Mobile", label: "Same data, live on both" },
   ],
   editions: ERP_INDUSTRIES.map((i) => ({ name: i.name, path: `${ERP_PATH}/${i.slug}` })),
