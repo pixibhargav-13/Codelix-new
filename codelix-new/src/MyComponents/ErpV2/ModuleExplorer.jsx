@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import ErpMock from "./ErpMock";
 
 /* An edition's modules, one at a time: a tab list beside the selected
@@ -12,6 +12,14 @@ import ErpMock from "./ErpMock";
    can open a module here. */
 export default function ModuleExplorer({ spotlights, icons, active, onSelect }) {
   const tabsRef = useRef(null);
+
+  /* hidden panels never load a lazy image, so switching tabs used to show an
+     empty panel until its screen arrived: fetch them all once the page is idle */
+  useEffect(() => {
+    const load = () => spotlights.forEach((s) => { if (s.img) new Image().src = s.img; });
+    const id = window.requestIdleCallback ? requestIdleCallback(load) : setTimeout(load, 1500);
+    return () => (window.cancelIdleCallback ? cancelIdleCallback(id) : clearTimeout(id));
+  }, [spotlights]);
 
   /* arrow keys move between tabs, as a tab list should */
   const onKeyDown = (e) => {
