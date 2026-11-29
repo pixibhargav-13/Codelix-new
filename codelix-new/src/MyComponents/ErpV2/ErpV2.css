@@ -342,6 +342,11 @@
 .erp2-explorer-panel {
   display: grid;
   gap: 28px;
+}
+
+/* only the text eases in; the screen swaps straight away instead of the
+   whole panel blinking out and back */
+.erp2-explorer-body {
   animation: erp2-panel-in .35s var(--ease-premium, ease) both;
 }
 
@@ -355,7 +360,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .erp2-explorer-panel {
+  .erp2-explorer-body {
     animation: none;
   }
 }
