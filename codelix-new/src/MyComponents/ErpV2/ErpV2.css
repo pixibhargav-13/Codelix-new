@@ -627,9 +627,10 @@
   margin-bottom: 56px;
 }
 
-/* four cards: 4 across, then 2 x 2, never 3 + 1 */
+/* the overview card plus the four other editions: one row of five, then
+   2 + 2 + a full-width last card, never a lone card in a wide grid */
 .v2 .erp2-grid-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .erp2-more-label {
@@ -638,6 +639,11 @@
 
 /* ── narrow screens ───────────────────────────────────────── */
 @media (max-width: 1180px) {
+  .erp2-edition-grid > :last-child:nth-child(odd),
+  .v2 .erp2-grid-4 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .erp2-edition-grid,
   .v2 .erp2-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));

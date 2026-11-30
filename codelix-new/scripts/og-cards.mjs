@@ -146,7 +146,7 @@ const BRANDED = [
     logo: "codelix-logo.webp", logoHeight: 62,
     eyebrow: "Codelix Custom ERP",
     headline: "One ERP, set up for your industry.",
-    sub: "Construction · Manufacturing · Ceramic · Textile",
+    sub: "Construction · Brass · Manufacturing · Ceramic · Textile",
   },
   {
     route: "/products/codelix-erp/construction", key: "codelix-erp-construction", accent: "#3e7dfc",
@@ -154,6 +154,13 @@ const BRANDED = [
     eyebrow: "Codelix ERP for Construction",
     headline: "Tenders, sites, GST. Sab ek jagah.",
     sub: "For government tender contractors and private builders",
+  },
+  {
+    route: "/products/codelix-erp/brass", key: "codelix-erp-brass", accent: "#3e7dfc",
+    logo: "codelix-logo.webp", logoHeight: 62,
+    eyebrow: "Codelix ERP for Brass",
+    headline: "Forging se export tak. Sab ek jagah.",
+    sub: "Stock by weight, job work, plating, packing and export",
   },
   {
     route: "/products/codelix-erp/manufacturing", key: "codelix-erp-manufacturing", accent: "#3e7dfc",
