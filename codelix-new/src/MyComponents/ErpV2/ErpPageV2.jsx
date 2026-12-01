@@ -507,12 +507,26 @@ export default function ErpPageV2() {
         </section>
       )}
 
-      {/* ══════════ TRUST (construction) ══════════ */}
+      {/* ══════════ TRUST: the client number as a proof card ══════════ */}
       {page.trust && (
         <section className="v2-section erp2-trust">
           <div className="v2-container">
-            <p className="erp2-trust-value pd2-reveal">{page.trust.value}</p>
-            <p className="erp2-trust-body pd2-reveal">{page.trust.body}</p>
+            <div className="erp2-proof pd2-reveal">
+              <div className="erp2-proof-num">
+                <span className="erp2-proof-kicker"><i aria-hidden="true" />{page.trust.kicker}</span>
+                <p className="erp2-proof-value">{page.trust.value}</p>
+              </div>
+              <div className="erp2-proof-copy">
+                <p className="erp2-proof-body">{page.trust.body}</p>
+                <ul className="erp2-proof-points">
+                  {page.trust.points.map((pt) => <li key={pt}><Check size={14} strokeWidth={2.5} />{pt}</li>)}
+                </ul>
+              </div>
+              <Link className="v2-btn v2-btn--filled erp2-proof-cta" to="/contact">
+                <span>Book a free demo</span>
+                <i className="v2-btn-arrow">→</i>
+              </Link>
+            </div>
           </div>
         </section>
       )}

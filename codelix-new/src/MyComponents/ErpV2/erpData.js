@@ -435,7 +435,7 @@ export const ERP_INDUSTRIES = [
       ],
       note: "On the computer and on the mobile. Same data, live, on both.",
     },
-    trust: { value: "₹1000+ Cr", body: "Combined project value of the construction clients who trust Codelix, across India." },
+    trust: { kicker: "Trusted across India", value: "₹1000+ Cr", body: "Combined project value of the construction clients who trust Codelix, across India.", points: ["Government tender contractors", "Private builders", "Sites across India"] },
     howItWorks: HOW_IT_WORKS,
     pricing: PRICING,
     faq: [
@@ -684,7 +684,7 @@ export const ERP_INDUSTRIES = [
       ],
       note: "On the computer, the tablet and the phone. Same data, live, on every screen.",
     },
-    trust: { value: "₹750+ Cr", body: "Combined turnover of the 30+ brass and manufacturing clients who trust Codelix." },
+    trust: { kicker: "Trusted in brass and manufacturing", value: "₹750+ Cr", body: "Combined turnover of the 30+ brass and manufacturing clients who trust Codelix.", points: ["30+ clients", "Forging, plating and job work units", "Domestic and export sellers"] },
     howItWorks: HOW_IT_WORKS,
     pricing: PRICING,
     faq: [
