@@ -14,8 +14,6 @@ import workThree from "../Images/work-best-project-three.webp";
 import workFour from "../Images/work-best-project-four.webp";
 import workFive from "../Images/work-best-project-five.webp";
 
-/* full real tech-stack set — shared with the services page */
-import { TECH_STACK } from "./techStack";
 
 /* shared with the services page */
 import { CLIENT_LOGOS } from "./clientLogos";
@@ -878,30 +876,6 @@ export default function HomepageV2() {
 
       {/* ══════════ 3b · SCROLL SENTENCE (dark) ══════════ */}
       <ScrollSentence words={SENTENCE_ONE} tone="dark" />
-
-      {/* ══════════ 4d · TECH STACK — "what we build it with" ══════════ */}
-      <section className="v2-section v2-tech" id="stack">
-        <div className="v2-tech-head">
-          <div>
-            <p className="v2-label">The Stack</p>
-            <h2 className="v2-heading">Built on tools we trust in production.</h2>
-          </div>
-          <p className="v2-lede">
-            We use a proven production stack across front-end, mobile, back-end,
-            data, and cloud — no experimental dependencies on client work.
-          </p>
-        </div>
-        <div className="v2-tech-grid">
-          {TECH_STACK.map((t) => (
-            <div className="v2-tech-item" key={t.name}>
-              <img src={t.src} alt={t.name} width="26" height="26" loading="lazy" />
-              <span>{t.name}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-
 
       {/* ══════════ 6.5 · OUR PRODUCTS — real, in-house SaaS products we
           build and run ourselves, distinct from client project work above. ══════════ */}
