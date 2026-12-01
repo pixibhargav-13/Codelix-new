@@ -1487,3 +1487,112 @@
 }
 /* the panel's content swaps with the tab; the one-time scroll reveal would leave new parts hidden */
 .v2 .erp2-demo-panel .pd2-reveal { opacity: 1; transform: none; }
+
+/* ── pricing: the explanation and next step beside the quote's ingredients ── */
+.v2 .erp2-price {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
+  align-items: center;
+}
+.v2 .erp2-price-copy .v2-heading { font-size: clamp(30px, 3.4vw, 46px); }
+.v2 .erp2-price-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .erp2-price-copy .erp2-pricing-cta { margin-top: 32px; }
+.v2 .erp2-price-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-70, rgba(255, 255, 255, .7));
+}
+.v2 .erp2-price-steps li + li::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  margin-right: 2px;
+  background: linear-gradient(90deg, transparent, var(--prod-accent));
+}
+.v2 .erp2-price-steps span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: .8px solid color-mix(in srgb, var(--prod-accent) 60%, transparent);
+  color: var(--prod-accent);
+  font-size: 12px;
+}
+.v2 .erp2-price-card {
+  padding: 28px;
+  border: .8px solid color-mix(in srgb, var(--prod-accent) 35%, var(--rule));
+  border-radius: 24px;
+  background:
+    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--prod-accent) 16%, transparent), transparent 70%),
+    rgba(255, 255, 255, .02);
+}
+.v2 .erp2-price-card-title {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-55, rgba(255, 255, 255, .55));
+}
+.v2 .erp2-price-factors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .erp2-price-factors li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: .8px solid var(--rule);
+  border-radius: 16px;
+  background: rgba(10, 10, 14, .55);
+  transition: border-color .2s, transform .2s;
+}
+.v2 .erp2-price-factors li:hover { border-color: color-mix(in srgb, var(--prod-accent) 50%, var(--rule)); transform: translateY(-2px); }
+.v2 .erp2-price-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--prod-accent) 16%, transparent);
+  color: #8fb3ff;
+}
+.v2 .erp2-price-n {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 12px;
+  color: var(--text-55, rgba(255, 255, 255, .4));
+  font-variant-numeric: tabular-nums;
+}
+.v2 .erp2-price-factors p { font-size: 14.5px; line-height: 1.45; color: var(--text, #f2f0ec); }
+@media (max-width: 980px) {
+  .v2 .erp2-price { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 560px) {
+  .v2 .erp2-price-card { padding: 18px; }
+  .v2 .erp2-price-factors { grid-template-columns: 1fr; }
+  .v2 .erp2-price-factors li { flex-direction: row; align-items: center; padding: 14px 16px; }
+  .v2 .erp2-price-n { position: static; order: 3; margin-left: auto; }
+  .v2 .erp2-price-factors p { flex: 1; }
+  .v2 .erp2-price-steps { flex-wrap: nowrap; gap: 6px; }
+  .v2 .erp2-price-steps li { gap: 6px; font-size: 13px; white-space: nowrap; }
+  .v2 .erp2-price-steps li + li::before { width: 12px; }
+}

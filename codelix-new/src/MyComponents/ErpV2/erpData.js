@@ -19,7 +19,7 @@ import {
   Receipt, Package, Cog, ScanLine, Handshake, UsersRound, FolderCog, HardHat, Brain,
   Sparkles, ShieldAlert, TrendingUp, Bot, Factory, Shirt, Grid2x2, Layers,
   Boxes, Truck as Dispatch, PackageCheck, AlertTriangle,
-  Anvil, Droplets, Globe, IndianRupee, ShoppingBag,
+  Anvil, Droplets, Globe, IndianRupee, ShoppingBag, Database, GraduationCap, LifeBuoy,
   BadgeCheck, MapPin, Building2, Cloud, Smartphone,
 } from "lucide-react";
 
@@ -98,14 +98,15 @@ const HOW_IT_WORKS = [
 /* no prices on these pages, by choice: what a quote depends on */
 const PRICING = {
   heading: "What it costs depends on what you need.",
-  body: "We don't sell one fixed package. After a free demo we send a written quote based on:",
+  body: "We don't sell one fixed package. After a free demo we send a written quote, built only from what your business needs.",
+  steps: ["Free demo", "Written quote", "Go live"],
   factors: [
-    "The edition and the modules you choose",
-    "How many users, sites or plants",
-    "Customisation for the way you work",
-    "Data migration from Tally, Excel or other software",
-    "Training and go-live support",
-    "The annual support plan (AMC)",
+    { icon: Layers, text: "The edition and the modules you choose" },
+    { icon: UsersRound, text: "How many users, sites or plants" },
+    { icon: Sparkles, text: "Customisation for the way you work" },
+    { icon: Database, text: "Data migration from Tally, Excel or other software" },
+    { icon: GraduationCap, text: "Training and go-live support" },
+    { icon: LifeBuoy, text: "The annual support plan (AMC)" },
   ],
 };
 
