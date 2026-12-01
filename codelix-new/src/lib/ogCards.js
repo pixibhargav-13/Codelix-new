@@ -8,6 +8,7 @@ export const OG_CARDS = {
   "/products/4bitx": "/og/4bitx.png",
   "/products/codelix-erp": "/og/codelix-erp.png",
   "/products/codelix-erp/construction": "/og/codelix-erp-construction.png",
+  "/products/codelix-erp/brass": "/og/codelix-erp-brass.png",
   "/products/codelix-erp/manufacturing": "/og/codelix-erp-manufacturing.png",
   "/products/codelix-erp/ceramic": "/og/codelix-erp-ceramic.png",
   "/products/codelix-erp/textile": "/og/codelix-erp-textile.png",

@@ -19,7 +19,7 @@ import {
   Receipt, Package, Cog, ScanLine, Handshake, UsersRound, FolderCog, HardHat, Brain,
   Sparkles, ShieldAlert, TrendingUp, Bot, Factory, Shirt, Grid2x2, Layers,
   Boxes, Truck as Dispatch, PackageCheck, AlertTriangle,
-  Anvil, Droplets, Globe, IndianRupee, ShoppingBag,
+  Anvil, Droplets, Globe, IndianRupee, ShoppingBag, Database, GraduationCap, LifeBuoy,
   BadgeCheck, MapPin, Building2, Cloud, Smartphone,
 } from "lucide-react";
 
@@ -98,14 +98,15 @@ const HOW_IT_WORKS = [
 /* no prices on these pages, by choice: what a quote depends on */
 const PRICING = {
   heading: "What it costs depends on what you need.",
-  body: "We don't sell one fixed package. After a free demo we send a written quote based on:",
+  body: "We don't sell one fixed package. After a free demo we send a written quote, built only from what your business needs.",
+  steps: ["Free demo", "Written quote", "Go live"],
   factors: [
-    "The edition and the modules you choose",
-    "How many users, sites or plants",
-    "Customisation for the way you work",
-    "Data migration from Tally, Excel or other software",
-    "Training and go-live support",
-    "The annual support plan (AMC)",
+    { icon: Layers, text: "The edition and the modules you choose" },
+    { icon: UsersRound, text: "How many users, sites or plants" },
+    { icon: Sparkles, text: "Customisation for the way you work" },
+    { icon: Database, text: "Data migration from Tally, Excel or other software" },
+    { icon: GraduationCap, text: "Training and go-live support" },
+    { icon: LifeBuoy, text: "The annual support plan (AMC)" },
   ],
 };
 
@@ -435,7 +436,7 @@ export const ERP_INDUSTRIES = [
       ],
       note: "On the computer and on the mobile. Same data, live, on both.",
     },
-    trust: { value: "₹1000+ Cr", body: "Combined project value of the construction clients who trust Codelix, across India." },
+    trust: { kicker: "Trusted across India", value: "₹1000+ Cr", body: "Combined project value of the construction clients who trust Codelix, across India.", points: ["Government tender contractors", "Private builders", "Sites across India"] },
     howItWorks: HOW_IT_WORKS,
     pricing: PRICING,
     faq: [
@@ -684,7 +685,7 @@ export const ERP_INDUSTRIES = [
       ],
       note: "On the computer, the tablet and the phone. Same data, live, on every screen.",
     },
-    trust: { value: "₹750+ Cr", body: "Combined turnover of the 30+ brass and manufacturing clients who trust Codelix." },
+    trust: { kicker: "Trusted in brass and manufacturing", value: "₹750+ Cr", body: "Combined turnover of the 30+ brass and manufacturing clients who trust Codelix.", points: ["30+ clients", "Forging, plating and job work units", "Domestic and export sellers"] },
     howItWorks: HOW_IT_WORKS,
     pricing: PRICING,
     faq: [

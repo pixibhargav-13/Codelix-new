@@ -507,12 +507,26 @@ export default function ErpPageV2() {
         </section>
       )}
 
-      {/* ══════════ TRUST (construction) ══════════ */}
+      {/* ══════════ TRUST: the client number as a proof card ══════════ */}
       {page.trust && (
         <section className="v2-section erp2-trust">
           <div className="v2-container">
-            <p className="erp2-trust-value pd2-reveal">{page.trust.value}</p>
-            <p className="erp2-trust-body pd2-reveal">{page.trust.body}</p>
+            <div className="erp2-proof pd2-reveal">
+              <div className="erp2-proof-num">
+                <span className="erp2-proof-kicker"><i aria-hidden="true" />{page.trust.kicker}</span>
+                <p className="erp2-proof-value">{page.trust.value}</p>
+              </div>
+              <div className="erp2-proof-copy">
+                <p className="erp2-proof-body">{page.trust.body}</p>
+                <ul className="erp2-proof-points">
+                  {page.trust.points.map((pt) => <li key={pt}><Check size={14} strokeWidth={2.5} />{pt}</li>)}
+                </ul>
+              </div>
+              <Link className="v2-btn v2-btn--filled erp2-proof-cta" to="/contact">
+                <span>Book a free demo</span>
+                <i className="v2-btn-arrow">→</i>
+              </Link>
+            </div>
           </div>
         </section>
       )}
@@ -556,16 +570,32 @@ export default function ErpPageV2() {
       {/* ══════════ PRICING: what a quote depends on ══════════ */}
       <section className="v2-section erp2-pricing">
         <div className="v2-container">
-          <span className="v2-label pd2-reveal">Pricing</span>
-          <h2 className="v2-heading pd2-reveal">{page.pricing.heading}</h2>
-          <p className="v2-lede pd2-reveal">{page.pricing.body}</p>
-          <ul className="erp2-factors pd2-reveal">
-            {page.pricing.factors.map((f) => <li key={f}><Check size={15} strokeWidth={2.5} />{f}</li>)}
-          </ul>
-          <Link className="v2-btn v2-btn--filled pd2-reveal erp2-pricing-cta" to="/contact">
-            <span>Book a free demo for a quote</span>
-            <i className="v2-btn-arrow">→</i>
-          </Link>
+          <div className="erp2-price">
+            <div className="erp2-price-copy">
+              <span className="v2-label pd2-reveal">Pricing</span>
+              <h2 className="v2-heading pd2-reveal">{page.pricing.heading}</h2>
+              <p className="v2-lede pd2-reveal">{page.pricing.body}</p>
+              <ol className="erp2-price-steps pd2-reveal">
+                {page.pricing.steps.map((st, i) => <li key={st}><span>{i + 1}</span>{st}</li>)}
+              </ol>
+              <Link className="v2-btn v2-btn--filled pd2-reveal erp2-pricing-cta" to="/contact">
+                <span>Book a free demo for a quote</span>
+                <i className="v2-btn-arrow">→</i>
+              </Link>
+            </div>
+            <div className="erp2-price-card pd2-reveal">
+              <p className="erp2-price-card-title">Your quote is built from</p>
+              <ul className="erp2-price-factors">
+                {page.pricing.factors.map((f, i) => (
+                  <li key={f.text}>
+                    <span className="erp2-price-icon"><f.icon size={18} strokeWidth={1.75} /></span>
+                    <span className="erp2-price-n">{String(i + 1).padStart(2, "0")}</span>
+                    <p>{f.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
