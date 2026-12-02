@@ -17,7 +17,6 @@ const CASE_STUDY_KEYWORDS = {
   "car-marketplace-case-study": "car marketplace app, buy and sell cars app, used car marketplace development, React Native marketplace app, automotive app development, marketplace case study",
   "school-management-case-study": "school management app, school management system, Flutter school app, education app development, parent teacher app, school ERP",
   "smart-society-management-case-study": "society management app, apartment management software, housing society app, residential community app, Flutter society app, visitor management system",
-  "internal-ops-erp-case-study": "internal operations ERP, ERP for SaaS company, B2B ERP software, operations management system, Spring Boot ERP, custom ERP case study",
 };
 
 export const caseStudyKeywordsFor = (slug, tags = []) => {

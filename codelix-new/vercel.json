@@ -26,6 +26,7 @@
   ],
   "redirects": [
     { "source": "/:slug([a-z0-9-]+-case-study)", "destination": "/case-study/:slug", "permanent": true },
+    { "source": "/case-study/internal-ops-erp-case-study", "destination": "/case-study", "permanent": true },
     { "source": "/terms", "destination": "/terms-of-service", "permanent": true },
     { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
     { "source": "/products/4bitx", "destination": "/products/codelix-erp", "permanent": true },
