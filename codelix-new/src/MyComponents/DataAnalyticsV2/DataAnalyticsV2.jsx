@@ -143,7 +143,7 @@ const SENTENCE = [
 import ServicePageV2 from "../ServiceDetailV2/ServicePageV2";
 
 const PAGE = {
-  related: { slugs: ["internal-ops-erp-case-study", "book-collections-case-study", "freight-shipping-case-study"] },
+  related: { slugs: ["smart-business-case-study", "book-collections-case-study", "freight-shipping-case-study"] },
   estType: "dashboard",
   estScale: "m",
   estAddons: [],

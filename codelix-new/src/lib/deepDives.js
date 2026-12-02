@@ -149,7 +149,7 @@ export const DEEP_DIVES = {
       points: [
         { title: "ERP and CRM", body: "Inventory, sales, purchase, production and accounts in one system, with Tally sync and GST e-invoicing.", links: [{ label: "ERP case study", href: "/case-study/erp-case-study" }, { label: "ERP & CRM development", href: "/services/erp-crm-development" }] },
         { title: "HR and payroll", body: "Attendance, leave, payroll runs and employee self-service.", links: [{ label: "HR portal case study", href: "/case-study/hr-portal-case-study" }, { label: "Payroll case study", href: "/case-study/payroll-case-study" }] },
-        { title: "Operations tools", body: "Internal dashboards and workflows built around how your team already works.", links: [{ label: "Internal ops ERP case study", href: "/case-study/internal-ops-erp-case-study" }] },
+        { title: "Operations tools", body: "Internal dashboards and workflows built around how your team already works.", links: [{ label: "Business operations case study", href: "/case-study/smart-business-case-study" }] },
         { title: "Customer and partner portals", body: "Ordering, tracking and self-service for the people outside your company." },
       ],
       more: [
@@ -558,7 +558,7 @@ export const DEEP_DIVES = {
       points: [
         { title: "Product features", body: "New modules, integrations and dashboards built by a team that works in your repository.", links: [{ label: "SaaS product development", href: "/services/saas-product-development" }] },
         { title: "Billing and subscriptions", body: "Plans, trials, upgrades and invoices through Razorpay or Stripe.", links: [{ label: "Payment integration", href: "/services/payment-integration-services" }] },
-        { title: "Internal operations", body: "Billing reconciliation, onboarding and escalation moved out of spreadsheets.", links: [{ label: "Internal ops ERP case study", href: "/case-study/internal-ops-erp-case-study" }] },
+        { title: "Internal operations", body: "Billing reconciliation, onboarding and escalation moved out of spreadsheets.", links: [{ label: "Business operations case study", href: "/case-study/smart-business-case-study" }] },
         { title: "AI features", body: "Search, summaries and assistants inside the product.", links: [{ label: "Generative AI solutions", href: "/services/generative-ai-solutions" }] },
       ],
     },

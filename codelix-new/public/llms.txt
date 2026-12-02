@@ -112,7 +112,6 @@ Cost guides and comparisons. Prices quoted are Codelix's own published ranges.
 Projects Codelix has delivered: the problem, the build, and the outcome.
 
 - [A custom ERP for industrial and financial workflows](https://www.codelixitsolutions.com/case-study/erp-case-study)
-- [Internal operations ERP for a B2B SaaS company](https://www.codelixitsolutions.com/case-study/internal-ops-erp-case-study)
 - [Custom payroll management system, web and mobile](https://www.codelixitsolutions.com/case-study/payroll-case-study)
 - [Smart business operations system](https://www.codelixitsolutions.com/case-study/smart-business-case-study)
 - [HR portal for employee benefits](https://www.codelixitsolutions.com/case-study/hr-portal-case-study)

@@ -33,7 +33,6 @@ const CASE_STUDY_SEO_TITLES = {
   "elegant-creative-agency-case-study": "Elegant Creative Agency Website – UI/UX Design | Codelix",
   "freight-shipping-case-study": "Freight & Shipping Web Platform: Case Study | Codelix",
   "hr-portal-case-study": "HR Benefits Portal Development: Case Study | Codelix",
-  "internal-ops-erp-case-study": "Internal Operations ERP for a B2B SaaS Company | Codelix",
   "makhana-store-case-study": "Makhana E-Commerce Store Development: Case Study | Codelix",
   "modern-creative-agency-case-study": "Modern Website UI/UX Design for a Creative Agency | Codelix",
   "nextgen-case-study": "NextGen – Modern Fashion E-Commerce Website | Codelix",
