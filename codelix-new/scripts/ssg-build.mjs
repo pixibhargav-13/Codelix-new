@@ -10,6 +10,7 @@ import { INTRO_MEDIA, INTRO_SEEN_KEY } from "../src/lib/introGate.js";
 import { createRouteCss } from "./route-css.mjs";
 import { createPageDates } from "./page-dates.mjs";
 import { caseStudyFromRow } from "../src/lib/caseStudyRow.js";
+import { LOCAL_CASE_STUDIES } from "../src/data/localCaseStudies.js";
 import { localMedia } from "../src/lib/media.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -53,7 +54,11 @@ async function build() {
     .order("published_at", { ascending: false });
 
   /* storage images served from our own domain through /media (see src/lib/media.js) */
-  const caseStudiesRaw = caseStudiesRows?.map((r) => localMedia(r, supabaseUrl));
+  /* the code-defined studies first, as useCaseStudies lists them */
+  const caseStudiesRaw = caseStudiesRows && [
+    ...LOCAL_CASE_STUDIES,
+    ...caseStudiesRows.filter((r) => !LOCAL_CASE_STUDIES.some((l) => l.slug === r.slug)).map((r) => localMedia(r, supabaseUrl)),
+  ];
   if (caseStudiesError) {
     console.error("❌ Error fetching case studies:", caseStudiesError.message);
   } else {

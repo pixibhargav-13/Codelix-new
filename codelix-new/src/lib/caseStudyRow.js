@@ -54,6 +54,25 @@ export function caseStudyFromRow(cs) {
     constraints: cs.constraints?.length ? cs.constraints : undefined,
     pairResults: cs.pair_results?.length ? cs.pair_results : undefined,
     screens: cs.screens?.length ? cs.screens : undefined,
+    /* optional page copy: hero eyebrow and stat strip, a highlight line under
+       the problem table, the module list, a study's own
+       closing call to action and search title/description */
+    eyebrow: cs.eyebrow || undefined,
+    heroStats: cs.hero_stats?.length ? cs.hero_stats : undefined,
+    highlight: cs.highlight || undefined,
+    modules: cs.modules?.length ? cs.modules : undefined,
+    cta: cs.cta_line ? { line: cs.cta_line, body: cs.cta_body || "" } : undefined,
+    /* optional: the hero's second link, and the problem table's own label,
+       heading and column names ({ label, heading, cols: [3] }) */
+    heroLink: cs.hero_link || undefined,
+    pairsHeads: cs.pairs_heads || undefined,
+    modulesTitle: cs.modules_title || undefined,
+    /* optional hero banner image (a path), shown instead of the cover screenshot */
+    heroIllustration: cs.hero_illustration || undefined,
+    /* optional extra section: { intro, steps: [{ title, text }], moved: [{ value, what }] } */
+    movingDay: cs.moving_day?.steps?.length ? cs.moving_day : undefined,
+    seoTitle: cs.seo_title || undefined,
+    metaDescription: cs.meta_description || undefined,
   };
 }
 

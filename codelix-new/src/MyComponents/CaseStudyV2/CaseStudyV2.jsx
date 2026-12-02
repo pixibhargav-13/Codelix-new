@@ -104,7 +104,7 @@ export default function CaseStudyV2() {
               </nav>
 
               <div className="v2-hero-top sv2-hero-reveal">
-                <span className="v2-hero-status"><i /> {allProjects.length} documented projects</span>
+                <span className="v2-hero-status"><i /> {allProjects.length} documented project{allProjects.length === 1 ? "" : "s"}</span>
                 <h1 className="v2-hero-eyebrow">Software Development Case Studies</h1>
               </div>
               <h2 className="sd2-hero-title">
