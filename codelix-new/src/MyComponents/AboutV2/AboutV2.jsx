@@ -192,7 +192,7 @@ export default function AboutV2() {
 
               <div className="v2-hero-top sv2-hero-reveal">
                 <span className="v2-hero-status"><i /> Est. 2024 · Ahmedabad</span>
-                <h1 className="v2-hero-eyebrow">About Codelix IT Solutions — IT Company in Ahmedabad</h1>
+                <h1 className="v2-hero-eyebrow">About Codelix IT Solutions — Software Company in Ahmedabad</h1>
               </div>
               <h2 className="sd2-hero-title">
                 <span className="line"><span>A small team that</span></span>{" "}

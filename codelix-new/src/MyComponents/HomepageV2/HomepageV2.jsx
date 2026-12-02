@@ -656,7 +656,7 @@ export default function HomepageV2() {
               <span className="v2-hero-status">
                 <i /> Available for new projects
               </span>
-              <h1 className="v2-hero-eyebrow">AI-Powered IT Company in Ahmedabad</h1>
+              <h1 className="v2-hero-eyebrow">AI-Powered Software Company in Ahmedabad</h1>
             </div>
             <h2 className="v2-hero-title">
               <span className="line"><span>We build</span></span>{" "}

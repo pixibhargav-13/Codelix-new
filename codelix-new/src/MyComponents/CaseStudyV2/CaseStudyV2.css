@@ -88,12 +88,36 @@
 }
 .csv2-card:hover { border-color: var(--rule-strong); box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .6); }
 
-.csv2-card-media { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #0a0a0d; }
-.csv2-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-expo); }
-.csv2-card:hover .csv2-card-media img { transform: scale(1.06); }
+/* the picture sits inside the card with space on every side, like a framed
+   screen, on a soft blue backdrop */
+.csv2-card-media {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(62, 125, 252, .22), transparent 70%), #0d111c;
+}
+/* the whole picture is shown, never cropped: it keeps its own shape and is
+   centred in the frame */
+.csv2-card-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 40px -16px rgba(0, 0, 0, .7);
+  transform-origin: center bottom;
+  transition: transform .6s var(--ease-expo);
+}
+.csv2-card:hover .csv2-card-media img { transform: scale(1.02); }
+@media (max-width: 560px) { .csv2-card-media { padding: 16px; } }
 .csv2-card-cat {
   position: absolute;
-  bottom: 12px; left: 12px;
+  bottom: 36px; left: 36px;
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: .06em;

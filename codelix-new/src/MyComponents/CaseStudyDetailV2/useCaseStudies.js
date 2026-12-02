@@ -3,19 +3,25 @@ import { selectRows } from "../../lib/supabaseRest";
 import { InitialDataContext } from "../../lib/initialDataContext";
 import { caseStudyFromRow, caseStudyCard } from "../../lib/caseStudyRow";
 import { localMedia } from "../../lib/media.js";
+import { LOCAL_CASE_STUDIES } from "../../data/localCaseStudies.js";
 
+
+/* the code-defined studies (src/data/localCaseStudies.js) come first, then
+   every published Supabase study that isn't one of them */
+const LOCAL = LOCAL_CASE_STUDIES.map(caseStudyFromRow);
+const LOCAL_SLUGS = new Set(LOCAL.map((cs) => cs.slug));
+const withLocal = (rows) => [...LOCAL, ...rows.filter((cs) => !LOCAL_SLUGS.has(cs.slug))];
 
 export function useCaseStudies() {
   const initialContext = useContext(InitialDataContext);
   /* every study is in Supabase (edited in the admin panel), newest first */
-  const [studies, setStudies] = useState(() => initialContext?.caseStudies || []);
+  const [studies, setStudies] = useState(() => withLocal(initialContext?.caseStudies || []));
 
   /* in flight until the Supabase read settles — a study published from the
      admin panel exists only there, so an unknown slug may still be arriving */
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-
     let active = true;
     selectRows("case_studies", { eq: { published: true }, order: { column: "published_at", ascending: false } })
       .then(({ data, error }) => {
@@ -29,7 +35,7 @@ export function useCaseStudies() {
           console.error("Supabase case_studies fetch error:", error);
           return;
         }
-        setStudies((data || []).map((r) => caseStudyFromRow(localMedia(r))));
+        setStudies(withLocal((data || []).map((r) => caseStudyFromRow(localMedia(r)))));
       })
       .catch(() => { if (active) setLoading(false); });
     return () => { active = false; };

@@ -1,7 +1,13 @@
 import React, { useEffect, useRef } from "react";
 import FooterV2 from "../Shared/FooterV2";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, X, Check, Briefcase, Building2, UserPlus } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, X, Check, Briefcase, Building2, UserPlus,
+  LayoutDashboard, ListOrdered, FileText, BellRing, Users, Boxes, Package, ShoppingCart, CircleX,
+  Hammer, Flame, ArrowLeftRight, Recycle, Zap, Wallet, ShieldCheck,
+  Tags, Warehouse, Globe, PackageCheck, Receipt, ReceiptText, Droplets, Truck, Clock, Contact,
+  MonitorSmartphone, Settings, FileSignature, FolderKanban, Construction, Landmark, ListChecks,
+  BadgeCheck, FolderOpen, History, Gauge, Newspaper, Target, ConciergeBell, CalendarDays,
+  CalendarCheck, UserRound, BedDouble, Wrench, UtensilsCrossed, Banknote, Moon } from "lucide-react";
 import { SEO } from "../../components/SEO";
 import BreadcrumbSchema from "../../components/BreadcrumbSchema";
 import { caseStudyKeywordsFor } from "../../lib/caseStudyKeywords";
@@ -76,6 +82,26 @@ const HIRE_LABEL = {
 /* the stack tags show each tool by its proper name ("Nodejs" → "Node.js") */
 const TOOL_NAME = { nodejs: "Node.js", reactjs: "React", expressjs: "Express", postgres: "PostgreSQL", mongodb: "MongoDB", mysql: "MySQL", aws: "AWS" };
 const toolName = (t) => TOOL_NAME[String(t).toLowerCase()] || t;
+
+/* module name → icon on the module tiles; unknown names get a box */
+const MODULE_ICON = {
+  Dashboard: LayoutDashboard, Orders: ListOrdered, Invoices: FileText, "Payment Reminder": BellRing,
+  "Party Master": Users, Inventory: Boxes, "Item Master": Package, Purchase: ShoppingCart,
+  Rejection: CircleX, Forging: Hammer, Casting: Flame, "Subcontracting and Chrome Plating": ArrowLeftRight,
+  Scrap: Recycle, Electric: Zap, Cashflow: Wallet, "Users and Roles": ShieldCheck,
+  "Category Master": Tags, "Stock Master": Warehouse, "Export Invoices": Globe, "Packing Invoice": PackageCheck,
+  "Purchase Bills": Receipt, "Sales Bills": ReceiptText, "Job Work": ArrowLeftRight, "In-house Plating": Droplets,
+  "Outside Job Work": Truck, "Attendance and Payroll": Clock, "Client Management": Contact,
+  "Client Portal": MonitorSmartphone, Settings,
+  Tenders: FileSignature, Projects: FolderKanban, Procurement: ShoppingCart, Warehouse,
+  "Equipment and Assets": Construction, Payroll: Wallet, Accounts: Landmark, Tasks: ListChecks,
+  Approvals: BadgeCheck, Files: FolderOpen, Audit: History, "Users and roles": ShieldCheck,
+  Performance: Gauge, "Flash Report": Newspaper, Targets: Target, "Front Desk": ConciergeBell,
+  "Room Calendar": CalendarDays, Reservations: CalendarCheck, "Group Bookings": Users, Guests: UserRound,
+  Housekeeping: BedDouble, Maintenance: Wrench, "Restaurant POS": UtensilsCrossed, "Cash Shifts": Banknote,
+  Purchasing: ShoppingCart, "Accounts and GST": Landmark, "Company Accounts": Building2,
+  "Night Audit": Moon, Setup: Settings, "Audit Log": History, "Booking Website": Globe,
+};
 
 const projectInfo = (cs) => ({ category: cs.category, industry: cs.industry });
 
@@ -180,7 +206,7 @@ export default function CaseStudyDetailV2() {
         const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
         el.textContent = isDecimal
           ? (target * eased).toFixed(1)
-          : Math.round(target * eased).toString();
+          : Math.round(target * eased).toLocaleString("en-IN"); // 172000 -> 1,72,000
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -235,16 +261,17 @@ export default function CaseStudyDetailV2() {
      falls back to the first paragraph as the "before" */
   const overview = cs.overview || [];
   const beforeText = overview.length >= 3 ? overview[1] : overview[0];
-  const pairs = Array.from({ length: Math.max(cs.challenges?.length || 0, cs.solutions?.length || 0) }, (_, i) => [cs.challenges?.[i], cs.solutions?.[i]]).slice(0, 4);
-  const cta = CATEGORY_CTA[cs.category] || CATEGORY_CTA.default;
+  const pairs = Array.from({ length: Math.max(cs.challenges?.length || 0, cs.solutions?.length || 0) }, (_, i) => [cs.challenges?.[i], cs.solutions?.[i]]).slice(0, cs.pairResults?.length || (cs.pairsHeads ? undefined : 4));
+  const heads = cs.pairsHeads || { label: `Problem → What We Did${cs.pairResults ? " → Result" : ""}`, heading: "What was broken, and how we fixed it.", cols: ["The problem", "What we did", "The result"] };
+  const cta = cs.cta || CATEGORY_CTA[cs.category] || CATEGORY_CTA.default;
 
   return (
     <div className="v2" ref={rootRef}>
       <BreadcrumbSchema lastName={cs.title} />
       <SEO
-        title={caseStudySeoTitleFor(cs.slug) || fitTitle(cs.title, [" | Case Study | Codelix", " | Codelix"])}
+        title={cs.seoTitle || caseStudySeoTitleFor(cs.slug) || fitTitle(cs.title, [" | Case Study | Codelix", " | Codelix"])}
         ogTitle={cs.title}
-        description={cs.description || `Read about how we solved ${cs.title} at Codelix IT Solutions.`}
+        description={cs.metaDescription || cs.description || `Read about how we solved ${cs.title} at Codelix IT Solutions.`}
         keywords={caseStudyKeywordsFor(cs.slug, cs.tags)}
         image={cs.coverImage}
         type={cs.publishedAt ? "article" : undefined}
@@ -278,7 +305,7 @@ export default function CaseStudyDetailV2() {
               </nav>
 
               <div className="v2-hero-top sv2-hero-reveal">
-                <span className="v2-hero-status"><i /> Case Study{cs.isConcept ? " · Concept" : ""}</span>
+                <span className="v2-hero-status"><i /> {cs.eyebrow || "Case Study"}{cs.isConcept ? " · Concept" : ""}</span>
               </div>
               <h1 key={slug} className="sd2-hero-title csd2-title">
                 {/* the separator matters: without a whitespace text node
@@ -292,7 +319,18 @@ export default function CaseStudyDetailV2() {
                 ))}
               </h1>
               <p className="sd2-hero-sub sv2-hero-reveal">{cs.description}</p>
-              {glanceRows.length > 0 && (
+              {cs.heroStats && (
+                <dl className="csd2-herostats sv2-hero-reveal">
+                  {cs.heroStats.map((s) => (
+                    <div key={s.label}>
+                      <dt>{s.label}</dt>
+                      <dd>{s.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {/* a study with hero stats gets its snapshot as a band under the hero instead */}
+              {glanceRows.length > 0 && !(cs.heroStats && cs.snapshot) && (
                 <dl
                   className={`csd2-glance sv2-hero-reveal${cs.snapshot ? " csd2-glance--snapshot" : ""}`}
                   style={cs.snapshot ? { "--cols": glanceRows.length <= 4 ? glanceRows.length : 3 } : undefined}
@@ -311,18 +349,29 @@ export default function CaseStudyDetailV2() {
                 </p>
               )}
               <div className="sd2-hero-cta sv2-hero-reveal">
+                {/* "Book" in the label makes this open the booking modal (bookingTrigger.js) */}
                 <Link className="v2-btn v2-btn--filled" to="/contact">
-                  <span>Start a similar project</span>
+                  <span>Book a 30-minute call</span>
                   <i className="v2-btn-arrow">→</i>
                 </Link>
-                <Link className="v2-hero-secondary" to="/case-study">
-                  <ArrowLeft size={15} strokeWidth={2} />
-                  <span className="v2-hero-secondary-label">All case studies</span>
-                </Link>
+                {cs.heroLink || cs.screens ? (
+                  <a className="v2-hero-secondary" href={cs.heroLink?.href || "#screens"}>
+                    <span className="v2-hero-secondary-label">{cs.heroLink?.label || "See the screens"}</span>
+                  </a>
+                ) : (
+                  <Link className="v2-hero-secondary" to="/case-study">
+                    <ArrowLeft size={15} strokeWidth={2} />
+                    <span className="v2-hero-secondary-label">All case studies</span>
+                  </Link>
+                )}
               </div>
             </div>
 
-            {cs.image && (
+            {cs.heroIllustration ? (
+              /* the hero banner supplied for this study */
+              <img className="csd2-hero-illus sv2-hero-reveal" src={cs.heroIllustration}
+                alt={`${cs.cardTitle || cs.title}: dashboard built for this client`} width="1672" height="941" fetchPriority="high" decoding="async" />
+            ) : cs.image && (
               <div className="csd2-hero-media sv2-hero-reveal">
                 {/* the hero art is the largest thing on the page and the heaviest
                     request on the site - the biggest is 2.4 MB. Chrome does
@@ -336,6 +385,19 @@ export default function CaseStudyDetailV2() {
         </div>
       </header>
 
+      {cs.heroStats && cs.snapshot && (
+        <section className="v2-section v2-section--void csd2-band" aria-label="Project snapshot">
+          <dl className="csd2-snapshot csd2-snapshot--band" style={{ "--cols": cs.snapshot.length }}>
+            {cs.snapshot.map((x) => (
+              <div className="csd2-snapshot-item" key={x.label}>
+                <dt className="csd2-snapshot-k">{x.label}</dt>
+                <dd className="csd2-snapshot-v">{x.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {/* ══════════ 1c · RESULTS — straight after the hero, because the
           numbers are what a visitor came to check; shown as large figures
           (the small rings were hard to read at a glance) ══════════ */}
@@ -347,7 +409,7 @@ export default function CaseStudyDetailV2() {
             {cs.outcomes.slice(0, 3).map((o, i) => (
               <div className="csd2-result" key={i}>
                 <span className="csd2-result-num">
-                  <span className="sd2-bench-value" data-target={o.value}>{o.value}</span>
+                  <span className="sd2-bench-value" data-target={o.value}>{typeof o.value === "number" ? o.value.toLocaleString("en-IN") : o.value}</span>
                   <span className="csd2-result-suffix">{o.suffix}</span>
                 </span>
                 <span className="csd2-result-label">{o.label}</span>
@@ -365,19 +427,19 @@ export default function CaseStudyDetailV2() {
           when a study has confirmed results per row ══════════ */}
       {pairs.length > 0 && (
         <section className="v2-section v2-section--void" id="challenges">
-          <p className="v2-label">Problem → What We Did{cs.pairResults ? " → Result" : ""}</p>
-          <h2 className="v2-heading">What was broken, and how we fixed it.</h2>
+          <p className="v2-label">{heads.label}</p>
+          <h2 className="v2-heading">{heads.heading}</h2>
           {beforeText && <p className="csd2-before-lead">{beforeText}</p>}
           <div className={`csd2-pairs${cs.pairResults ? " csd2-pairs--results" : ""}`} role="table" aria-label="Problems, what we did about each, and the result">
             <div className="csd2-pair csd2-pair--head" role="row">
-              <span role="columnheader">The problem</span>
-              <span role="columnheader">What we did</span>
-              {cs.pairResults && <span role="columnheader">The result</span>}
+              <span role="columnheader">{heads.cols[0]}</span>
+              <span role="columnheader">{heads.cols[1]}</span>
+              {cs.pairResults && <span role="columnheader">{heads.cols[2]}</span>}
             </div>
             {pairs.map(([problem, fix], i) => (
               <div className="csd2-pair" role="row" key={i}>
                 <div className="csd2-pair-cell csd2-pair-cell--problem" role="cell">
-                  <span className="csd2-issue-icon"><X size={13} strokeWidth={2.6} /></span>
+                  {!cs.pairsHeads && <span className="csd2-issue-icon"><X size={13} strokeWidth={2.6} /></span>}
                   <span className="csd2-issue-n">{String(i + 1).padStart(2, "0")}</span>
                   <p>{problem}</p>
                 </div>
@@ -393,6 +455,7 @@ export default function CaseStudyDetailV2() {
               </div>
             ))}
           </div>
+          {cs.highlight && <p className="csd2-highlight">{cs.highlight}</p>}
           {!cs.screens && cs.tools?.length > 0 && (
             <div className="csd2-builtwith">
               <span className="csd2-builtwith-k">Built with</span>
@@ -404,15 +467,43 @@ export default function CaseStudyDetailV2() {
         </section>
       )}
 
+      {/* ══════════ 3b · MOVING DAY — a study's one extra section: how the old
+          data came across, then what came across ══════════ */}
+      {cs.movingDay && (
+        <section className="v2-section" id="moving-day">
+          <p className="v2-label">Moving Day</p>
+          <h2 className="v2-heading">How the old data came across.</h2>
+          <p className="csd2-before-lead">{cs.movingDay.intro}</p>
+          <ol className="csd2-move-steps">
+            {cs.movingDay.steps.map((st, i) => (
+              <li key={st.title}>
+                <span className="csd2-move-n">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+          <h3 className="csd2-system-k csd2-moved-k">What came across</h3>
+          <dl className="csd2-moved">
+            {cs.movingDay.moved.map((m) => (
+              <div key={m.what}>
+                <dd>{m.value}</dd>
+                <dt>{m.what}</dt>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {/* ══════════ 4 · SCREENS + STACK — 2–3 screenshots with the stack
           as tags underneath; without screenshots, the tags alone ══════════ */}
       {cs.screens && (
         <section className="v2-section" id="screens">
           <p className="v2-label">Screens &amp; Stack</p>
           <h2 className="v2-heading">What the team uses every day.</h2>
-          <div className="csd2-screens">
+          <div className={`csd2-screens`}>
             {cs.screens.slice(0, 3).map((sc, i) => (
-              <figure className={`csd2-screen${i === 0 ? " is-wide" : ""}`} key={i}>
+              <figure className={`csd2-screen${i === 0 && cs.screens.length % 2 ? " is-wide" : ""}`} key={i}>
                 <div className="csd2-screen-frame">
                   <img src={sc.src} alt={sc.alt || sc.caption || sc.title} loading="lazy" />
                 </div>
@@ -423,7 +514,33 @@ export default function CaseStudyDetailV2() {
               </figure>
             ))}
           </div>
-          {cs.tools?.length > 0 && (
+          {cs.modules ? (
+            /* one panel: system size, the module list, the stack */
+            <div className="csd2-system">
+              <div className="csd2-system-block">
+                <h3 className="csd2-system-k">{cs.modulesTitle || `${cs.modules.length} modules, one login`}</h3>
+                <ul className="csd2-modules" aria-label="Modules">
+                  {cs.modules.map((m) => {
+                    const Icon = MODULE_ICON[m] || Package;
+                    return (
+                      <li key={m}>
+                        <span className="csd2-module-icon"><Icon size={17} strokeWidth={1.7} /></span>
+                        {m}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              {cs.tools?.length > 0 && (
+                <div className="csd2-system-block csd2-system-stack">
+                  <h3 className="csd2-system-k">Built with</h3>
+                  <ul className="csd2-stack" aria-label="Tech stack">
+                    {cs.tools.map((t) => <li key={t}>{toolName(t)}</li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+          ) : cs.tools?.length > 0 && (
             <ul className="csd2-stack" aria-label="Tech stack">
               {cs.tools.map((t) => <li key={t}>{toolName(t)}</li>)}
             </ul>
@@ -483,7 +600,7 @@ export default function CaseStudyDetailV2() {
       )}
 
       {/* ══════════ 6 · MORE CASE STUDIES ══════════ */}
-      <section className="v2-section" id="more">
+      {more.length > 0 && <section className="v2-section" id="more">
         <p className="v2-label">More Work</p>
         <h2 className="v2-heading">Other real projects.</h2>
         <div className="csd2-more">
@@ -502,7 +619,7 @@ export default function CaseStudyDetailV2() {
             </Link>
           ))}
         </div>
-      </section>
+      </section>}
 
       {/* ══════════ 7 · CTA ══════════ */}
       <CtaSection className="v2-section--void  csd2-cta-shell">
@@ -510,8 +627,7 @@ export default function CaseStudyDetailV2() {
           <p className="v2-label">Start Here</p>
           <h2 className="v2-cta-headline">
             {cta.line}
-            <br />
-            <span className="v2-cta-accent">{cta.accent}</span>
+            {cta.accent && <><br /><span className="v2-cta-accent">{cta.accent}</span></>}
           </h2>
           <p className="v2-cta-body">{cta.body}</p>
           <div className="v2-cta-actions">
