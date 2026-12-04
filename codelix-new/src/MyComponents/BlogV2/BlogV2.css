@@ -144,11 +144,77 @@
 .v2 .bv2-more-btn:hover svg { transform: translateY(3px); }
 
 
-/* plain list of every article under the grid — see BlogV2.jsx */
-.bv2-index { margin-top: 72px; padding-top: 32px; border-top: 1px solid rgba(242, 240, 236, .1); }
-.v2 .bv2-index-title { margin: 0 0 18px; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-55); }
-.v2 .bv2-index ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 48px; }
-.bv2-index li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid rgba(242, 240, 236, .06); }
-.bv2-index a { font-size: 15px; line-height: 1.45; color: var(--text-70, rgba(242, 240, 236, .7)); text-decoration: none; transition: color .2s; }
-.bv2-index a:hover { color: var(--text); }
-@media (max-width: 700px) { .v2 .bv2-index ul { columns: 1; } }
+/* every post, grouped by topic into cards: each shows its four newest titles
+   until "Show all", and every title stays in the page as a link, because the
+   nine-card grid above loads the rest on a click crawlers never make */
+.bv2-index { margin-top: 88px; padding-top: 48px; border-top: 1px solid rgba(242, 240, 236, .1); }
+.v2 .bv2-index-title { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--text-55); }
+.v2 .bv2-index-heading { margin: 10px 0 32px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; color: var(--text); }
+/* rows fill the width: four across on wide screens, fewer as it narrows */
+.bv2-index-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+.bv2-index-card {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 8px;
+  border: 1px solid rgba(242, 240, 236, .08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .02);
+}
+.v2 .bv2-index-topic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8fb3ff;
+}
+.bv2-index-count {
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: rgba(124, 155, 255, .14);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-align: center;
+  color: #c7d7ff;
+}
+.v2 .bv2-index-card ul { list-style: none; margin: 0; padding: 0; flex: 1; }
+.bv2-index-card li + li { border-top: 1px solid rgba(242, 240, 236, .06); }
+.bv2-index-card:not(.is-open) li:nth-child(n + 5) { display: none; }
+.bv2-index-card a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--text-70, rgba(242, 240, 236, .72));
+  text-decoration: none;
+  transition: color .2s;
+}
+.bv2-index-card a svg { flex: none; margin-top: 3px; opacity: 0; transform: translate(-4px, 4px); transition: opacity .2s, transform .2s; color: #8fb3ff; }
+.bv2-index-card a:hover { color: var(--text); }
+.bv2-index-card a:hover svg, .bv2-index-card a:focus-visible svg { opacity: 1; transform: none; }
+.v2 .bv2-index-more {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 9px 0;
+  border: 1px solid rgba(242, 240, 236, .1);
+  border-radius: 100px;
+  background: none;
+  color: #c7d7ff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.v2 .bv2-index-more:hover { border-color: rgba(124, 155, 255, .5); }
+@media (max-width: 700px) {
+  .bv2-index { margin-top: 64px; padding-top: 36px; }
+}
