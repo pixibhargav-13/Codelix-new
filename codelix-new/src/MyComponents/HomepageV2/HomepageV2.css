@@ -4221,6 +4221,11 @@
     font-size: 12px;
   }
 
+  /* it wraps to two lines on phones; .v2 h1's 1.15 left the lines nearly touching */
+  .v2 .v2-hero-eyebrow {
+    line-height: 1.7;
+  }
+
   /* Keep CTA buttons side-by-side on mobile */
   .v2-hero-cta {
     flex-wrap: nowrap !important;
@@ -4329,3 +4334,60 @@
     animation: none;
   }
 }
+
+/* ── mobile menu: Products as product rows, ERP editions as chips ── */
+.v2-drawer-products {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 18px;
+}
+.v2-drawer-product {
+  border: .8px solid rgba(255, 255, 255, .07);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .02);
+  overflow: hidden;
+}
+.v2-drawer-sublinks a.v2-drawer-product-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  color: var(--text);
+}
+.v2-drawer-product-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff;
+}
+.v2-drawer-product-logo img { max-width: 32px; max-height: 32px; object-fit: contain; }
+.v2-drawer-product-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.v2-drawer-product-name { font-size: 16px; font-weight: 500; line-height: 1.2; }
+.v2-drawer-product-tagline {
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgba(242, 240, 236, .55);
+}
+.v2-drawer-editions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+.v2-drawer-sublinks a.v2-drawer-edition {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: .8px solid rgba(255, 255, 255, .1);
+  border-radius: 10px;
+  font-size: 14px;
+  color: rgba(242, 240, 236, .78);
+}
+/* an odd last chip takes the whole row */
+.v2-drawer-sublinks a.v2-drawer-edition:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.v2-drawer-sublinks a.v2-drawer-edition:active { border-color: var(--accent, #7c9bff); color: var(--text); }
