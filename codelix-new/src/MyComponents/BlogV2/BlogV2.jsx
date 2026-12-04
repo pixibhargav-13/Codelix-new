@@ -29,7 +29,7 @@ export default function BlogV2() {
   const [category, setCategory] = useState("All Articles");
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(9);
-  /* topics expanded in the index (phones show six titles per topic until opened) */
+  /* topics expanded in the index (each shows its four newest titles until opened) */
   const [openTopics, setOpenTopics] = useState(() => new Set());
 
   const rootRef = useRef(null);
@@ -200,7 +200,7 @@ export default function BlogV2() {
             </div>
             <div className="bv2-index-grid">
               {byTopic.map(([topic, posts]) => (
-                <section className={`bv2-index-card ${posts.length > 8 ? "is-big" : ""} ${openTopics.has(topic) ? "is-open" : ""}`} key={topic} aria-label={topic}>
+                <section className={`bv2-index-card ${openTopics.has(topic) ? "is-open" : ""}`} key={topic} aria-label={topic}>
                   <h3 className="bv2-index-topic">
                     <span>{topic}</span>
                     <span className="bv2-index-count">{posts.length}</span>
@@ -215,7 +215,7 @@ export default function BlogV2() {
                       </li>
                     ))}
                   </ul>
-                  {posts.length > 6 && (
+                  {posts.length > 4 && (
                     <button
                       type="button"
                       className="bv2-index-more"
