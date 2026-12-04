@@ -29,6 +29,8 @@ export default function BlogV2() {
   const [category, setCategory] = useState("All Articles");
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(9);
+  /* topics expanded in the index (phones show six titles per topic until opened) */
+  const [openTopics, setOpenTopics] = useState(() => new Set());
 
   const rootRef = useRef(null);
 
@@ -47,6 +49,17 @@ export default function BlogV2() {
   }, [blogs, category, search]);
 
   const visible = filtered.slice(0, visibleCount);
+
+  /* every post, grouped by its category (the tag its card shows), biggest group first */
+  const byTopic = useMemo(() => {
+    const groups = new Map();
+    blogs.forEach((b) => {
+      const t = b.tags[1] || b.tags[0];
+      if (!groups.has(t)) groups.set(t, []);
+      groups.get(t).push(b);
+    });
+    return [...groups].sort((a, z) => z[1].length - a[1].length);
+  }, [blogs]);
 
   /* reveal-on-enter, re-runs whenever the visible list changes so newly
      matched cards animate in fresh */
@@ -181,14 +194,40 @@ export default function BlogV2() {
             first nine had no link from the blog at all. */}
         {blogs.length > 0 && (
           <nav className="bv2-index" aria-label="All articles">
-            <h2 className="bv2-index-title">All articles</h2>
-            <ul>
-              {blogs.map((b) => (
-                <li key={b.id}>
-                  <Link to={`/blog/${b.slug || slugify(b.title)}`}>{b.title}</Link>
-                </li>
+            <div className="bv2-index-head">
+              <p className="bv2-index-title">All articles</p>
+              <h2 className="bv2-index-heading">Browse all {blogs.length} articles by topic.</h2>
+            </div>
+            <div className="bv2-index-grid">
+              {byTopic.map(([topic, posts]) => (
+                <section className={`bv2-index-card ${posts.length > 8 ? "is-big" : ""} ${openTopics.has(topic) ? "is-open" : ""}`} key={topic} aria-label={topic}>
+                  <h3 className="bv2-index-topic">
+                    <span>{topic}</span>
+                    <span className="bv2-index-count">{posts.length}</span>
+                  </h3>
+                  <ul>
+                    {posts.map((b) => (
+                      <li key={b.id}>
+                        <Link to={`/blog/${b.slug || slugify(b.title)}`}>
+                          <span>{b.title}</span>
+                          <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {posts.length > 6 && (
+                    <button
+                      type="button"
+                      className="bv2-index-more"
+                      aria-expanded={openTopics.has(topic)}
+                      onClick={() => setOpenTopics((s) => { const n = new Set(s); n.has(topic) ? n.delete(topic) : n.add(topic); return n; })}
+                    >
+                      {openTopics.has(topic) ? "Show fewer" : `Show all ${posts.length}`}
+                    </button>
+                  )}
+                </section>
               ))}
-            </ul>
+            </div>
           </nav>
         )}
       </section>
