@@ -4221,6 +4221,11 @@
     font-size: 12px;
   }
 
+  /* it wraps to two lines on phones; .v2 h1's 1.15 left the lines nearly touching */
+  .v2 .v2-hero-eyebrow {
+    line-height: 1.7;
+  }
+
   /* Keep CTA buttons side-by-side on mobile */
   .v2-hero-cta {
     flex-wrap: nowrap !important;
