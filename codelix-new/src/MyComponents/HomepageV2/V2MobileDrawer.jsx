@@ -129,19 +129,25 @@ export default function V2MobileDrawer({ open, onClose }) {
               </button>
 
               <div className={`v2-drawer-sublinks ${productsOpen ? "open" : ""}`}>
-                <div className="v2-drawer-sublink-category">
+                <div className="v2-drawer-products">
                   {LISTED_PRODUCTS.map((p) => (
-                    <React.Fragment key={p.slug}>
-                      <Link to={`/products/${p.slug}`} onClick={onClose} className="v2-drawer-sublink-item">
-                        {p.name}
+                    <div className="v2-drawer-product" key={p.slug} style={{ "--accent": p.accent }}>
+                      <Link to={`/products/${p.slug}`} onClick={onClose} className="v2-drawer-product-link">
+                        <span className="v2-drawer-product-logo"><img src={p.logo} alt="" /></span>
+                        <span className="v2-drawer-product-text">
+                          <span className="v2-drawer-product-name">{p.name}</span>
+                          <span className="v2-drawer-product-tagline">{p.tagline}</span>
+                        </span>
                       </Link>
-                      {/* Codelix ERP's editions, indented under it */}
-                      {p.editions?.map((ed) => (
-                        <Link key={ed.path} to={ed.path} onClick={onClose} className="v2-drawer-sublink-item" style={{ paddingLeft: "32px" }}>
-                          {ed.name}
-                        </Link>
-                      ))}
-                    </React.Fragment>
+                      {/* Codelix ERP's editions: grouped under it, not listed as products */}
+                      {p.editions && (
+                        <div className="v2-drawer-editions" aria-label={`${p.name} editions`}>
+                          {p.editions.map((ed) => (
+                            <Link key={ed.path} to={ed.path} onClick={onClose} className="v2-drawer-edition">{ed.name}</Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   ))}
                 </div>
               </div>
