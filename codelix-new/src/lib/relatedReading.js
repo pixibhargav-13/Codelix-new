@@ -41,6 +41,8 @@ export const POST = {
   endToEnd: { label: "End-to-end web development", path: "/blog/how-end-to-end-web-development-delivers-better-results", body: "Why one accountable team usually beats several vendors." },
   digitalPresence: { label: "Why digital presence matters", path: "/blog/why-digital-presence-matters-more-than-ever-in-2025", body: "What a useful online presence includes and what it costs to keep up." },
   wordpressAdvanced: { label: "Advanced WordPress", path: "/blog/mastering-wordpress-advanced-cms-techniques", body: "Custom post types, speed and security, and when to go headless." },
+  /* near-orphans in the 5 Dec 2026 audit (3 or fewer pages linked in) */
+  bsuid: { label: "WhatsApp usernames for business (BSUID)", path: "/blog/whatsapp-usernames-for-business-bsuid", body: "The new customer ID and what to change in your CRM, ERP or chatbot." },
   laravelReasons: { label: "5 reasons to choose Laravel", path: "/blog/top-5-reasons-to-choose-laravel-for-faster-web-app-development", body: "Why Laravel speeds up PHP web apps, and when another framework fits better." },
 };
 const PAGE = {
@@ -94,16 +96,17 @@ export const RELATED_READING = {
   "/services/application-development": [POST.appCost, POST.flutterRn, POST.pwa, POST.appTrends, PAGE.hireFlutter, PAGE.hireReactNative],
   "/hire-developers": [PAGE.dedicatedTeams, POST.inHouse, PAGE.calculator],
   "/services/dedicated-development-teams": [PAGE.hireHub, POST.inHouse, PAGE.calculator],
+  "/pricing": [POST.webCost, POST.appCost, POST.ecomCost, POST.erpCost, POST.customCost, POST.chatbotCost],
   "/software-development-cost-calculator": [POST.webCost, POST.appCost, POST.ecomCost, POST.erpCost, POST.customCost],
-  "/services/web-development": [POST.webCost, POST.laravelNode, POST.endToEnd, POST.digitalPresence, PAGE.calculator],
-  "/services/e-commerce-solutions": [POST.ecomCost, POST.ecomPlatforms, POST.rule14b, PAGE.hireShopify, PAGE.calculator],
+  "/services/web-development": [POST.webCost, POST.laravelNode, POST.endToEnd, POST.digitalPresence, POST.wordpressAdvanced, POST.pwa, PAGE.calculator],
+  "/services/e-commerce-solutions": [POST.ecomCost, POST.ecomPlatforms, POST.rule14b, POST.wordpressAdvanced, PAGE.hireShopify, PAGE.calculator],
   /* the AI pages had no Related Reading, so the AI chatbot cost guide had no
      link from any money page. Search Console (Oct 2026) showed the AI service
      page and the AI agent page splitting "ai agent development services", so
      agent searches are handed to the agent page from both of the others. */
   "/services/ai-development": [PAGE.aiAgent, POST.chatbotCost, POST.aiForBusiness, PAGE.calculator],
   "/services/generative-ai-solutions": [POST.chatbotCost, PAGE.aiAgent, PAGE.aiDev, PAGE.calculator],
-  "/services/ai-agent-development": [POST.chatbotCost, PAGE.aiDev, PAGE.calculator],
+  "/services/ai-agent-development": [POST.chatbotCost, POST.bsuid, PAGE.aiDev, PAGE.calculator],
   "/services/security-maintenance": [POST.dpdp, PAGE.customSoftware],
   /* the e-commerce cost guide ranks 13-20 and had one link in from a money
      page; the ERP service page fell from 25 to 58 with three pages splitting
@@ -112,9 +115,9 @@ export const RELATED_READING = {
   "/industries/food-beverages": [POST.ecomCost, PAGE.erp],
   "/industries/fintech": [PAGE.customSoftware, POST.dpdp],
   "/industries/real-estate-construction": [POST.constructionErp, PAGE.erp, PAGE.codelixErp],
-  "/services/ui-ux-design": [POST.uxConversions, POST.designSystems],
+  "/services/ui-ux-design": [POST.uxConversions, POST.designSystems, POST.pwa],
   "/services/erp-crm-development": [POST.erpCost, POST.tally, POST.ceramicErp, POST.constructionErp, POST.textileErp, PAGE.codelixErp],
-  "/services/workflow-automation": [POST.waReminders, POST.aiForBusiness],
+  "/services/workflow-automation": [POST.waReminders, POST.bsuid, POST.aiForBusiness],
   "/services/saas-product-development": [POST.saasOnPrem, POST.customCost],
   "/services/cloud-solutions-migration": [POST.saasOnPrem],
   "/products/audytee": [POST.caPms],

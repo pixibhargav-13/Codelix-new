@@ -134,6 +134,9 @@ export default function HireDeveloperDetailV2() {
         <section className="v2-section" id="overview">
           <p className="v2-label">Why Teams Hire {role.tech} Developers</p>
           <h2 className="v2-heading">Dedicated {role.tech} developers, working as part of your team.</h2>
+          {/* a self-contained answer for snippets and AI answers, from facts
+              this page already states (NDA, 48-hour proposal, interview first) */}
+          <p className="hd2-inshort"><strong>In short:</strong> Codelix IT Solutions provides dedicated {role.tech} developers from its team in Ahmedabad, India: one developer full-time on your product, a team extension, or a fixed-scope project. An NDA is signed before we see your code, you get a written proposal within 48 hours, and you interview and approve the developer before work starts.</p>
           <p className="hd2-intro">{role.intro}</p>
         </section>
 

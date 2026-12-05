@@ -15,6 +15,7 @@ import NavbarV2 from "../Shared/NavbarV2";
 import PricingHeroVisual from "./PricingHeroVisual";
 import FaqSection from '../Shared/FaqSection';
 import DeepDive from "../Shared/DeepDive";
+import RelatedReading from "../Shared/RelatedReading";
 import CtaSection from '../Shared/CtaSection';
 import ClientStrip from '../Shared/ClientStrip';
 import { BASE_ESTIMATES, COMPLEXITY } from "../../lib/pricingBands.js";
@@ -279,6 +280,9 @@ export default function PricingV2() {
 
       {/* ══════════ 4 · FAQ ══════════ */}
       <FaqSection faqs={FAQS} heading="Questions about pricing and billing." />
+
+      {/* the cost guides, each linked with the phrase it ranks for */}
+      <RelatedReading />
 
       {/* ══════════ 6 · CTA ══════════ */}
       <CtaSection className="v2-section--void">
