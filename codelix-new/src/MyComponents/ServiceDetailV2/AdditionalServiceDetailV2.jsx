@@ -286,7 +286,7 @@ export default function AdditionalServiceDetailV2() {
   const deliverables = svc.deliverables || [];
 
   return (
-    <main className="v2 sd2" ref={rootRef}>
+    <div className="v2 sd2" ref={rootRef}>
       <SEO title={svc.seoTitle || `${svc.title} | Codelix IT Solutions`} description={svc.seoDescription || svc.description} keywords={svc.keywords} />
       <StructuredData type="Service" data={serviceInfo(`/services/${svc.slug}`, svc.seoDescription || svc.description)} />
       <div className="v2-progress" aria-hidden="true"><span /></div>
@@ -294,6 +294,7 @@ export default function AdditionalServiceDetailV2() {
       {/* ══════════ NAV ══════════ */}
       <NavbarV2 />
 
+      <main>
 
 
       {/* ══════════ 1 · HERO ══════════ */}
@@ -705,8 +706,10 @@ export default function AdditionalServiceDetailV2() {
           <Link className="v2-btn" to="/contact">Book a consultation →</Link></div>
       </CtaSection>
 
+      </main>
+
       {/* ══════════ FOOTER ══════════ */}
       <FooterV2 />
-    </main>
+    </div>
   );
 }

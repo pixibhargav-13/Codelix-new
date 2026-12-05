@@ -168,7 +168,7 @@ export const DEEP_DIVES = {
       points: [
         { title: "Chatbots on your own data", body: "Answers drawn from your documents, product catalogue or policies, on your website or WhatsApp, with a hand-off to a person.", links: [{ label: "AI chatbot cost in India", href: `${SITE_BLOG}ai-chatbot-cost-in-india` }] },
         { title: "Document and email automation", body: "Reading invoices, orders and forms, extracting the fields, and entering them into your systems for review." },
-        { title: "AI agents", body: "Software that takes multi-step actions across your tools with approval steps.", links: [{ label: "AI agent development", href: "/services/ai-agent-development" }] },
+        { title: "AI agents", body: "Software that takes multi-step actions across your tools with approval steps.", links: [{ label: "AI agent development services", href: "/services/ai-agent-development" }] },
         { title: "AI features in your product", body: "Search, summaries, recommendations or drafting built into an existing app.", links: [{ label: "Generative AI solutions", href: "/services/generative-ai-solutions" }] },
       ],
     },
@@ -203,8 +203,8 @@ export const DEEP_DIVES = {
     {
       id: "agent-what",
       label: "AI Agents, Explained",
-      question: "What is an AI agent, and what can it do for a business?",
-      answer: "An AI agent is software that uses a language model to decide on and carry out a sequence of steps across your tools: reading an email, looking up the order, drafting a reply and updating the CRM. Unlike a chatbot, it acts. Business agents work best on repetitive, rule-heavy tasks, with a person approving anything that spends money or contacts a customer.",
+      question: "What do AI agent development services include?",
+      answer: "AI agent development means building software that uses a language model to decide on and carry out a sequence of steps across your tools: reading an email, looking up the order, drafting a reply and updating the CRM. Unlike a chatbot, it acts. Business agents work best on repetitive, rule-heavy tasks, with a person approving anything that spends money or contacts a customer.",
       points: [
         { title: "Sales", body: "Qualifying inbound leads, enriching records and drafting follow-ups for a rep to send." },
         { title: "Support", body: "Answering from your knowledge base, checking order status and escalating with a summary." },

@@ -18,6 +18,18 @@
   margin: 0;
 }
 
+.v2 .hd2-inshort {
+  max-width: 68ch;
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  border-left: 3px solid #3f80ff;
+  background: rgba(63, 128, 255, 0.08);
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+.v2 .hd2-inshort strong { color: #fff; }
+
 /* .v2-scoped: the shared `.v2 p, .v2 ul { margin: 0 }` reset is more
    specific than a lone class and was wiping out the gap above the pills */
 .v2 .hd2-skills {

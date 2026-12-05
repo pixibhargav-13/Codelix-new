@@ -6,7 +6,7 @@ import { FileText, Check, Lock } from 'lucide-react';
    (COMPLEXITY), scope locked before work starts (Fixed-Scope Project), a free
    discovery call and proposal (FAQ), and payment as a deposit followed by
    milestone instalments (Milestone-Based Billing / FAQ). No prices — the
-   page is explicit that there is no public rate card. */
+   page publishes ranges by project type; the exact figure comes in a quote. */
 const SCOPE = [
   { item: 'Discovery & written proposal', tag: 'Free', free: true },
   { item: 'Design & build', tag: 'In scope' },

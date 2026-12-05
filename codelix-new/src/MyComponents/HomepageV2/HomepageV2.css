@@ -1078,7 +1078,9 @@
 }
 
 .v2-drawer-sublinks.open {
-  max-height: 800px;
+  /* the Services list (26 links in 7 groups) is ~1,500px tall on a phone;
+     an 800px cap cut it off mid-list. Big enough for every submenu. */
+  max-height: 3000px;
   padding: 10px 0 00px 0;
 }
 

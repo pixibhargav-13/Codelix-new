@@ -144,6 +144,8 @@ const RAW = [
     keywords: "AI agent development, AI agents for business, autonomous AI agents, LLM agent development, AI assistant development, AI agent development company India",
     icon: Bot,
     title: "AI Agent Development",
+    /* H1 matches the title and the query it ranks for (Search Console: "ai agent development company india" at 14) */
+    h1: "AI Agent Development Company in India",
     description: "Custom AI agents, autonomous workflows, AI copilots, and intelligent assistants for businesses.",
     relatedCategory: "AI Development",
     problems: pains([
@@ -162,6 +164,7 @@ const RAW = [
     keywords: "generative AI solutions, generative AI development, LLM integration, ChatGPT integration, AI chatbot development, RAG development, generative AI company India",
     icon: Sparkles,
     title: "Generative AI Solutions",
+    h1: "Generative AI Development Services in India",
     description: "LLM-powered applications, AI chatbots, content generation, RAG systems, and AI-powered search.",
     relatedCategory: "AI Development",
     problems: pains([

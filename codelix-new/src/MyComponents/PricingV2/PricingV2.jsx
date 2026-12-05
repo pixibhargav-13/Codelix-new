@@ -15,6 +15,7 @@ import NavbarV2 from "../Shared/NavbarV2";
 import PricingHeroVisual from "./PricingHeroVisual";
 import FaqSection from '../Shared/FaqSection';
 import DeepDive from "../Shared/DeepDive";
+import RelatedReading from "../Shared/RelatedReading";
 import CtaSection from '../Shared/CtaSection';
 import ClientStrip from '../Shared/ClientStrip';
 import { BASE_ESTIMATES, COMPLEXITY } from "../../lib/pricingBands.js";
@@ -157,7 +158,7 @@ export default function PricingV2() {
               </nav>
 
               <div className="v2-hero-top sv2-hero-reveal">
-                <span className="v2-hero-status"><i /> Scope-based, not a rate card</span>
+                <span className="v2-hero-status"><i /> Scope-based pricing</span>
                 <h1 className="v2-hero-eyebrow">Software Development Cost &amp; Pricing in India</h1>
               </div>
               <h2 className="sd2-hero-title">
@@ -165,8 +166,8 @@ export default function PricingV2() {
                 <span className="line"><span className="v2-hero-accent">actually works.</span></span>
               </h2>
               <p className="sd2-hero-sub sv2-hero-reveal">
-                No public rate card — pricing follows scope and complexity. Get a
-                ballpark below, then a written quote after a free scoping call.
+                Published price ranges by project type — your exact figure comes in
+                a written quote. Get a ballpark below, then book a free scoping call.
               </p>
               {/* the only page hero without a call to action: on a phone nothing
                   in the first screen led anywhere */}
@@ -279,6 +280,9 @@ export default function PricingV2() {
 
       {/* ══════════ 4 · FAQ ══════════ */}
       <FaqSection faqs={FAQS} heading="Questions about pricing and billing." />
+
+      {/* the cost guides, each linked with the phrase it ranks for */}
+      <RelatedReading />
 
       {/* ══════════ 6 · CTA ══════════ */}
       <CtaSection className="v2-section--void">
