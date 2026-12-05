@@ -13,11 +13,13 @@ const BLOG_SEO_TITLES = {
   "laravel-vs-node-js-for-business-web-apps": "Laravel vs Node.js for Business Web Apps | Codelix",
   "custom-software-vs-off-the-shelf-software": "Custom vs Off-the-Shelf Software | Codelix",
   "whatsapp-payment-reminders-for-invoices": "WhatsApp Payment Reminders for Invoices | Codelix",
-  "building-scalable-web-applications-with-modern-frameworks": "Building Scalable Web Applications: A Guide | Codelix",
+  "building-scalable-web-applications-with-modern-frameworks": "How to Build a Scalable Web Application (2026 Guide)",
   "optimizing-user-experience-through-better-uiux-design": "How Better UI/UX Design Improves Conversions | Codelix",
   "saas-vs-on-premise-whats-best-for-your-business": "SaaS vs On-Premise Software: Which to Choose? | Codelix",
   "when-to-move-from-tally-to-erp": "When to Move From Tally to ERP Software | Codelix",
   "why-digital-presence-matters-more-than-ever-in-2025": "Why Digital Presence Matters for Indian Businesses",
+  "rule-14b-gst-registration-for-ecommerce-sellers": "Rule 14B GST Registration: Who Qualifies & How to Apply",
+  "e-invoicing-for-reverse-charge-january-2027": "Reverse Charge E-Invoicing from 1 Jan 2027: Who Must Comply",
 };
 
 const CASE_STUDY_SEO_TITLES = {

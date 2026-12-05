@@ -158,7 +158,7 @@ export const ERP_OVERVIEW = {
   name: "Codelix Custom ERP",
   title: "Codelix Custom ERP",
   badge: "ERP for every industry",
-  seoTitle: "Codelix ERP: Construction, Brass, Manufacturing, Ceramic & Textile",
+  seoTitle: "Codelix ERP: Construction, Brass, Manufacturing & Ceramic",
   seoDescription: "One ERP for Indian contractors, manufacturers, brass, ceramic and textile units: projects, production, inventory, purchase, payroll, accounts and GST, web and mobile.",
   keywords: "Codelix ERP, ERP software India, construction ERP, manufacturing ERP, ceramic ERP, textile ERP, ERP for SMEs, ERP software Ahmedabad, ERP software Gujarat, ERP with GST, ERP mobile app",
   tagline: "One ERP for your whole business, set up for how your industry actually works. On the web in the office, and on the phone at the site or on the floor.",
