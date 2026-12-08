@@ -19,6 +19,10 @@ const BLOG_SEO_TITLES = {
   "when-to-move-from-tally-to-erp": "When to Move From Tally to ERP Software | Codelix",
   "why-digital-presence-matters-more-than-ever-in-2025": "Why Digital Presence Matters for Indian Businesses",
   "rule-14b-gst-registration-for-ecommerce-sellers": "Rule 14B GST Registration: Who Qualifies & How to Apply",
+  /* the <title> repeated the H1 word for word
+     (Semrush "H1 and title tags have duplicate content", 8 Dec 2026) */
+  "e-commerce-website-development-cost-in-india": "E-commerce Website Development Cost in India | Codelix",
+  "progressive-web-apps-pwas-as-the-new-standard": "PWA vs Native App: When a Progressive Web App Wins",
   "e-invoicing-for-reverse-charge-january-2027": "Reverse Charge E-Invoicing from 1 Jan 2027: Who Must Comply",
 };
 
