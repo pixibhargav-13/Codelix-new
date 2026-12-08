@@ -19,6 +19,7 @@ import './MyComponents/ServicesV2/ServicesV2.css'
 import './MyComponents/ServiceDetailV2/ServiceDetailV2.css'
 import App, { preloadRoute } from './App.jsx'
 import { onCLS, onINP, onLCP } from 'web-vitals'
+import { initContactClickTracking } from './lib/analytics'
 
 const initialData = typeof window !== 'undefined' && window.__INITIAL_DATA__ ? window.__INITIAL_DATA__ : null;
 const rootElement = document.getElementById('root');
@@ -53,6 +54,7 @@ if (!isAdmin) {
   onCLS(sendVital);
   onINP(sendVital);
   onLCP(sendVital);
+  initContactClickTracking();
 }
 
 /* The prerendered head carries copies of the page's title, meta and
