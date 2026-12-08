@@ -72,21 +72,25 @@ export const StructuredData = ({ type = 'Organization', data = null }) => {
         "acceptedAnswer": { "@type": "Answer", "text": a },
       })),
     };
-  } else if (type === 'SoftwareApplication' && data) {
+  } else if (type === 'SoftwareProduct' && data) {
     /* The products. Built by the product page from its own data, so every
-       field here is something the page itself states. Google only shows a
-       rich result for software with ratings, which these do not publish;
-       the point is that an assistant asked what Audytee is or costs can read
-       the answer rather than infer it. */
+       field here is something the page itself states, so an assistant asked
+       what Audytee is or costs can read the answer rather than infer it.
+       Marked up as a Service, not SoftwareApplication: Google validates
+       SoftwareApplication as a rich result that requires ratings and a
+       price, which these products do not publish, so Search Console listed
+       all 8 product pages as errors (Dec 2026). Service carries the same
+       name, description, image and offers without a rich-result check. */
     const path = location.pathname.replace(/\/+$/, "");
+    const { operatingSystem, serviceType, ...rest } = data;
     schemaObj = {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": "Service",
       "@id": `${siteUrl}${path}#software`,
-      "applicationCategory": "BusinessApplication",
-      "publisher": ORG_REF,
-      "creator": ORG_REF,
-      ...data,
+      "serviceType": serviceType || "Business software",
+      "provider": ORG_REF,
+      ...rest,
+      ...(operatingSystem ? { "availableChannel": { "@type": "ServiceChannel", "name": `${operatingSystem} app` } } : {}),
       "url": `${siteUrl}${path}`,
     };
   } else if (type === 'Service' && data) {

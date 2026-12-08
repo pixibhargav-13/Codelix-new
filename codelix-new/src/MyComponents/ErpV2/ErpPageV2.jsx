@@ -159,11 +159,11 @@ export default function ErpPageV2() {
     <div className="v2 pd2-root erp2" ref={rootRef} style={{ "--prod-accent": ERP_ACCENT }}>
       <SEO title={page.seoTitle} description={page.seoDescription} keywords={page.keywords} image={`/og/${ogKey}.png`} />
       <StructuredData
-        type="SoftwareApplication"
+        type="SoftwareProduct"
         data={{
           name: isOverview ? ERP_OVERVIEW.name : `${ERP_OVERVIEW.name} for ${page.name}`,
           description: page.seoDescription,
-          applicationCategory: "BusinessApplication",
+          serviceType: "ERP software",
           image: `${SITE}/og/${ogKey}.png`,
           url: `${SITE}${path}`,
         }}

@@ -23,7 +23,7 @@ export const INDUSTRIES = [
       { q: "Can we keep Tally for accounts?", a: "Yes. Codelix ERP includes accounting and GST, but it can also connect to Tally through its XML interface if your accountant prefers to stay on Tally." },
       { q: "How long does it take to go live?", a: "Codelix ERP typically goes live in 4 to 12 weeks, depending on modules, workflow and data migration. A fully custom ERP is rolled out module by module over 3 to 6 months." },
     ],
-    seoTitle: "Manufacturing Software Development Company in India",
+    seoTitle: "Manufacturing Software Development in India | Codelix",
     h1: "Manufacturing Software Development Company in India",
     keywords: "manufacturing ERP software, manufacturing software development, production planning software, inventory management software, shop floor management system, factory automation software, manufacturing ERP Ahmedabad, custom ERP for manufacturers",
     seoDescription:

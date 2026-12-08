@@ -64,6 +64,8 @@ function productSchema(p) {
   return {
     "name": p.name,
     "description": p.seoDescription || p.tagline,
+    // the badge the page shows, e.g. "Practice Management Software"
+    ...(p.badge ? { "serviceType": p.badge } : {}),
     "image": `${SITE}/og/${p.slug}.png`,
     ...(p.website ? { "sameAs": [p.website] } : {}),
     // only the platform the page says it is actually live on
@@ -165,7 +167,7 @@ export default function ProductDetailV2() {
         keywords={p.keywords}
         image={`/og/${p.slug}.png`}
       />
-      <StructuredData type="SoftwareApplication" data={productSchema(p)} />
+      <StructuredData type="SoftwareProduct" data={productSchema(p)} />
       <div className="v2-progress" aria-hidden="true"><span /></div>
       <NavbarV2 />
 
