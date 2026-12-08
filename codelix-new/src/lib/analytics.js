@@ -39,3 +39,24 @@ export function trackLead(source, extra = {}) {
   send("generate_lead", { lead_source: source, ...extra });
 }
 
+
+/* Taps on the phone numbers and sales/info email addresses (footer, contact
+   page) are leads too, but nothing counted them. One listener on the
+   document covers every such link, including ones rendered later. Sent as
+   its own event, not generate_lead, so form leads stay a clean count; the hr@
+   address is for job seekers and is skipped. */
+export function contactMethod(href) {
+  if (/^tel:/i.test(href)) return "phone";
+  if (/^mailto:/i.test(href) && !/^mailto:hr@/i.test(href)) return "email";
+  if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) return "whatsapp";
+  return null;
+}
+
+export function initContactClickTracking() {
+  if (!isBrowser()) return;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("a[href]");
+    const method = a && contactMethod(a.getAttribute("href"));
+    if (method) send("contact_click", { method, link_url: a.getAttribute("href"), page_path: window.location.pathname });
+  }, { capture: true });
+}
