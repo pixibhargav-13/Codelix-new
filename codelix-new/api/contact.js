@@ -72,6 +72,46 @@ function originAllowed(req) {
   }
 }
 
+/* Where the enquiry came from (src/lib/leadSource.js). It is browser input,
+   so only known keys survive, as short plain strings; anything else is
+   dropped. It describes the visit, never the person. */
+const CHANNELS = ["Direct", "Search", "AI assistant", "Social", "Referral", "Paid search", "Paid", "Email", "Campaign"];
+const cleanText = (v, n) => [...String(v ?? "")].filter((c) => c >= " " && c !== "\u007f" && c !== "<" && c !== ">").join("").trim().slice(0, n);
+function cleanTouch(t) {
+  if (!t || typeof t !== "object") return null;
+  const channel = CHANNELS.includes(t.channel) ? t.channel : null;
+  if (!channel) return null;
+  const out = { channel };
+  const site = cleanText(t.site, 80), landing = cleanText(t.landing, 160), campaign = cleanText(t.campaign, 80);
+  if (site) out.site = site;
+  if (landing.startsWith("/")) out.landing = landing;
+  if (campaign) out.campaign = campaign;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t.at)) out.at = t.at;
+  return out;
+}
+export function cleanLeadSource(s) {
+  if (!s || typeof s !== "object") return null;
+  const first = cleanTouch(s.first), visit = cleanTouch(s.visit);
+  if (!first && !visit) return null;
+  const pages = Math.max(1, Math.min(999, Math.floor(Number(s.pages)) || 1));
+  const device = ["mobile", "tablet", "desktop"].includes(s.device) ? s.device : null;
+  const page = cleanText(s.page, 160);
+  return { first: first || visit, visit: visit || first, pages, ...(device ? { device } : {}), ...(page.startsWith("/") ? { page } : {}) };
+}
+const describeTouch = (t) =>
+  t ? [t.channel, t.site && `(${t.site})`, t.campaign && `campaign "${t.campaign}"`, t.at && `on ${t.at}`].filter(Boolean).join(" ") : "";
+const sourceRows = (s) =>
+  s
+    ? [
+        row("Found us via", describeTouch(s.first)),
+        row("First page they saw", s.first.landing),
+        ...(JSON.stringify(s.first) !== JSON.stringify(s.visit) ? [row("This visit came from", `${describeTouch(s.visit)}${s.visit.landing ? ` → ${s.visit.landing}` : ""}`)] : []),
+        row("Pages read this visit", String(s.pages)),
+        row("Sent from page", s.page),
+        row("Device", s.device),
+      ]
+    : [];
+
 const row = (label, value) => `
   <tr>
     <td style="padding:10px 12px;color:#64748b;font-weight:600;width:150px;vertical-align:top;">${esc(label)}</td>
@@ -100,6 +140,7 @@ function buildEmail(formType, d) {
             row("Requested date", d.bookingDate),
             row("Requested time", d.bookingTime),
             row("Message", d.message),
+            ...sourceRows(d.leadSource),
           ]
         : [
             row("Name", d.name),
@@ -112,6 +153,7 @@ function buildEmail(formType, d) {
             row("Budget", d.budget),
             row("Timeline", d.timeline),
             row("How they heard about us", d.referral),
+            ...sourceRows(d.leadSource),
           ];
 
   return `
@@ -181,7 +223,7 @@ async function persist(formType, d) {
   const supabase = supa();
   if (!supabase) return { stored: false, reason: "supabase env not set" };
 
-  const { error } = await supabase.from("enquiries").insert({
+  const record = {
     form_type: formType,
     name: d.name,
     email: d.email,
@@ -197,7 +239,14 @@ async function persist(formType, d) {
     booking_date: d.bookingDate || null,
     booking_time: d.bookingTime || null,
     referral: d.referral || null,
-  });
+  };
+  let { error } = await supabase.from("enquiries").insert(d.leadSource ? { ...record, lead_source: d.leadSource } : record);
+  /* PGRST204: the lead_source column hasn't been added yet (supabase/schema.sql).
+     Save the enquiry without it rather than lose it; the email still has the source. */
+  if (error?.code === "PGRST204" && d.leadSource) {
+    console.error("contact: lead_source column missing, saved without it");
+    ({ error } = await supabase.from("enquiries").insert(record));
+  }
   return { stored: !error, reason: error?.message, code: error?.code };
 }
 
@@ -227,6 +276,8 @@ export default async function handler(req, res) {
   if (d._hp) return res.status(200).json({ message: "ok" });
 
   const formType = ["contact", "careers", "booking"].includes(d.formType) ? d.formType : "contact";
+  /* job applications are not sales leads */
+  d.leadSource = formType === "careers" ? null : cleanLeadSource(d.leadSource);
 
   if (!d.name || !d.email) {
     return res.status(400).json({ error: "Please provide at least a name and an email address." });

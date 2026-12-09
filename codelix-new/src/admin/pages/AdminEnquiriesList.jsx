@@ -14,6 +14,19 @@ import { supabase } from "../../lib/supabaseClient";
    is nothing to edit, and no delete button — losing enquiries is the problem
    this table exists to solve. */
 
+/* lead_source is a small object (src/lib/leadSource.js); the detail panel
+   shows text, so turn it into two readable lines when the rows load. */
+const touchText = (t) => (t ? [t.channel, t.site && `(${t.site})`, t.at && `on ${t.at}`].filter(Boolean).join(" ") : "");
+function withSource(r) {
+  const s = r.lead_source;
+  if (!s || typeof s !== "object") return r;
+  return {
+    ...r,
+    source_found: [touchText(s.first), s.first?.landing && `first page ${s.first.landing}`].filter(Boolean).join(" · "),
+    source_visit: [`${s.pages || 1} page${s.pages === 1 ? "" : "s"} read`, s.device, s.page && `sent from ${s.page}`].filter(Boolean).join(" · "),
+  };
+}
+
 const VIEWS = {
   contact: {
     eyebrow: "Enquiries",
@@ -31,6 +44,8 @@ const VIEWS = {
       ["Designation", "designation"],
       ["Timeline", "timeline"],
       ["How they heard", "referral"],
+      ["Found us via", "source_found"],
+      ["This visit", "source_visit"],
       ["About the project", "message"],
     ],
   },
@@ -48,6 +63,8 @@ const VIEWS = {
     detail: [
       ["Company", "company"],
       ["Service", "service"],
+      ["Found us via", "source_found"],
+      ["This visit", "source_visit"],
       ["Message", "message"],
     ],
   },
@@ -107,7 +124,7 @@ export default function AdminEnquiriesList({ type = "contact" }) {
       .then(({ data, error: err }) => {
         if (!active) return;
         if (err) setError(err.message);
-        else setRows(data);
+        else setRows(data.map(withSource));
       });
     return () => { active = false; };
   }, [type]);

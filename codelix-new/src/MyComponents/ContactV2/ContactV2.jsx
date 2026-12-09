@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { trackLead } from "../../lib/analytics";
+import { trackLead, trackEvent } from "../../lib/analytics";
+import { getLeadSource } from "../../lib/leadSource";
 import FooterV2 from "../Shared/FooterV2";
 import {
   Search, ShieldCheck, Wallet, Handshake, Rocket,
@@ -64,6 +65,14 @@ export default function ContactV2() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  /* first time the visitor touches a field: the form was started */
+  const started = useRef(false);
+  const markStarted = () => {
+    if (started.current) return;
+    started.current = true;
+    trackEvent("form_start", { form: "contact_form" });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
@@ -85,6 +94,7 @@ export default function ContactV2() {
           budget: formData.budget,
           timeline: formData.timeline,
           referral: formData.howHeard,
+          leadSource: getLeadSource(),
           _hp: e.target._hp?.value || "",
         }),
       });
@@ -102,9 +112,11 @@ export default function ContactV2() {
           budget: "Select", timeline: "Select", howHeard: "",
         });
       } else {
+        trackEvent("form_error", { form: "contact_form", reason: `http_${response.status}` });
         setError(data.error || "Something went wrong. Please try again.");
       }
     } catch {
+      trackEvent("form_error", { form: "contact_form", reason: "network" });
       setError("Network error. Please check your connection and try again.");
     } finally {
       setSending(false);
@@ -260,7 +272,7 @@ export default function ContactV2() {
                 <button className="v2-btn" onClick={() => setSubmitted(false)}>Send another →</button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="contact-form">
+              <form onSubmit={handleSubmit} onFocusCapture={markStarted} className="contact-form">
                 {/* honeypot: hidden from people, bots fill it and the server
                     silently discards the submission */}
                 <input type="text" name="_hp" tabIndex={-1} autoComplete="off"
