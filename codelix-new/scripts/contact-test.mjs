@@ -3,19 +3,27 @@
 import http from "node:http";
 import assert from "node:assert/strict";
 
-let taken = [], insertError = null;
+let taken = [], insertError = null, noSourceColumn = false, inserted = [];
 const db = http.createServer((req, res) => {
-  req.resume().on("end", () => {
+  let raw = "";
+  req.on("data", (c) => (raw += c)).on("end", () => {
     res.setHeader("content-type", "application/json");
     if (req.method === "GET") return res.end(JSON.stringify(taken.map((t) => ({ booking_time: t }))));
     if (insertError) { res.statusCode = 409; return res.end(JSON.stringify(insertError)); }
+    const row = JSON.parse(raw || "{}");
+    if (noSourceColumn && "lead_source" in row) {
+      res.statusCode = 400;
+      return res.end(JSON.stringify({ code: "PGRST204", message: "Could not find the 'lead_source' column" }));
+    }
+    inserted.push(row);
     res.statusCode = 201; res.end("[]");
   });
 }).listen(5197);
 
 Object.assign(process.env, { SUPABASE_URL: "http://localhost:5197", SUPABASE_SERVICE_ROLE_KEY: "test",
   SMTP_HOST: "127.0.0.1", SMTP_PORT: "1", SMTP_EMAIL: "x@example.test", SALES_RECEIVER: "y@example.test" });
-const { default: handler } = await import("../api/contact.js");
+const { default: handler, cleanLeadSource } = await import("../api/contact.js");
+const { classify } = await import("../src/lib/leadSource.js");
 
 const call = (method, body, query = {}) => new Promise((done) => handler(
   { method, query, body, headers: { origin: "http://localhost" }, socket: { remoteAddress: Math.random() + "" } },
@@ -42,6 +50,39 @@ insertError = null;
 const [code, body] = await book(day(ok));
 assert.equal(code, 200, "free slot is saved even when email fails");
 assert.equal(body.stored, true);
+
+// where a visit came from
+const H = "www.codelixitsolutions.com";
+assert.deepEqual(classify("", "", H), { channel: "Direct", site: "" });
+assert.equal(classify("https://www.google.co.in/", "", H).channel, "Search");
+assert.equal(classify("https://chatgpt.com/", "", H).channel, "AI assistant");
+assert.equal(classify("https://www.linkedin.com/feed/", "", H).channel, "Social");
+assert.equal(classify("https://clutch.co/profile/x", "", H).channel, "Referral");
+assert.equal(classify("https://www.codelixitsolutions.com/services", "", H), null, "own pages are not an arrival");
+assert.equal(classify("", "?gclid=abc", H).channel, "Paid search");
+assert.deepEqual(classify("https://www.google.com/", "?utm_source=newsletter&utm_medium=email&utm_campaign=dec", H),
+  { channel: "Email", site: "newsletter", campaign: "dec" }, "link tags win over the referrer");
+
+// browser input is cleaned before it is emailed or stored
+const touch = { channel: "Search", site: "google.co.in", landing: "/hire-developers/laravel", at: "2026-12-01" };
+assert.deepEqual(cleanLeadSource({ first: touch, visit: touch, pages: 4, device: "mobile", page: "/contact" }),
+  { first: touch, visit: touch, pages: 4, device: "mobile", page: "/contact" });
+assert.equal(cleanLeadSource({ first: { channel: "<script>" } }), null, "unknown channel is dropped");
+const dirty = cleanLeadSource({ first: { channel: "Referral", site: "<b>x</b>\u0000.com", landing: "javascript:alert(1)", at: "soon" }, pages: 1e9, device: "fridge" });
+assert.deepEqual(dirty, { first: { channel: "Referral", site: "bx/b.com" }, visit: { channel: "Referral", site: "bx/b.com" }, pages: 999 });
+assert.equal(cleanLeadSource("nope"), null);
+
+// the source is saved with the enquiry, and the enquiry is still saved before the column exists
+const contact = (leadSource) => call("POST", { formType: "contact", name: "T", email: "t@example.test", leadSource });
+inserted = [];
+assert.equal((await contact({ first: touch, visit: touch, pages: 3 }))[1].stored, true);
+assert.deepEqual(inserted[0].lead_source.first, touch, "lead_source stored");
+noSourceColumn = true; inserted = [];
+assert.equal((await contact({ first: touch, visit: touch, pages: 3 }))[1].stored, true, "saved without the missing column");
+assert.equal("lead_source" in inserted[0], false);
+noSourceColumn = false; inserted = []; process.env.HR_RECEIVER = "h@example.test";
+await call("POST", { formType: "careers", name: "T", email: "t@example.test", leadSource: { first: touch } });
+assert.equal("lead_source" in inserted[0], false, "job applications carry no lead source");
 
 db.close();
 console.log("contact-test: all passed");

@@ -239,6 +239,10 @@ create table if not exists enquiries (
   booking_time text
 );
 
+-- where the enquiry came from: channel, site, first page, pages read, device
+-- (src/lib/leadSource.js → api/contact.js). Run once in the Supabase SQL editor.
+alter table enquiries add column if not exists lead_source jsonb;
+
 alter table enquiries enable row level security;
 
 drop policy if exists "Authenticated can read enquiries" on enquiries;

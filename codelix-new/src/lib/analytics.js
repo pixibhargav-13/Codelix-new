@@ -33,6 +33,11 @@ export function trackPageView(path, title) {
   });
 }
 
+/* Any other event (funnel steps: form_start, form_error, booking_open). */
+export function trackEvent(name, params = {}) {
+  send(name, params);
+}
+
 /* GA4's recommended event name for a lead, so it shows up in the standard
    reports rather than only as a custom event. */
 export function trackLead(source, extra = {}) {
@@ -56,7 +61,12 @@ export function initContactClickTracking() {
   if (!isBrowser()) return;
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.("a[href]");
-    const method = a && contactMethod(a.getAttribute("href"));
-    if (method) send("contact_click", { method, link_url: a.getAttribute("href"), page_path: window.location.pathname });
+    if (!a) return;
+    const href = a.getAttribute("href");
+    const method = contactMethod(href);
+    if (method) send("contact_click", { method, link_url: href, page_path: window.location.pathname });
+    /* the "Book a consultation" / "Start a project" buttons: the first step of the funnel */
+    else if (/^\/contact(?:[?#]|$)/.test(href) && window.location.pathname !== "/contact")
+      send("cta_click", { cta_text: (a.textContent || "").trim().slice(0, 60), page_path: window.location.pathname });
   }, { capture: true });
 }

@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
-import { trackLead } from "../../lib/analytics";
+import React, { useState, useEffect, useRef } from "react";
+import { trackLead, trackEvent } from "../../lib/analytics";
+import { getLeadSource } from "../../lib/leadSource";
 import { X, Calendar as CalendarIcon, Clock, ChevronRight, ChevronLeft, CheckCircle2 } from "lucide-react";
 import { useLenis } from 'lenis/react';
 import "./BookingModal.css";
@@ -45,6 +46,13 @@ export default function BookingModal({ openOnMount = false }) {
   const [loadingSlots, setLoadingSlots] = useState(false);
   
   const lenis = useLenis();
+  /* first field touched in this opening of the popup: the booking form was started */
+  const started = useRef(false);
+  const markStarted = () => {
+    if (started.current) return;
+    started.current = true;
+    trackEvent("form_start", { form: "consultation_booking" });
+  };
 
   const [formData, setFormData] = useState({
     name: "",
@@ -59,6 +67,8 @@ export default function BookingModal({ openOnMount = false }) {
   useEffect(() => {
     // Listen for custom event or clicks on specific links
     const handleOpen = () => {
+      trackEvent("booking_open", { page_path: window.location.pathname });
+      started.current = false;
       setIsOpen(true);
       setStep(1);
       setSelectedDate(null);
@@ -220,6 +230,7 @@ export default function BookingModal({ openOnMount = false }) {
           bookingDate: formatDate(selectedDate),
           bookingDateIso: isoOf(selectedDate),
           bookingTime: selectedTime,
+          leadSource: getLeadSource(),
           _hp: e.target._hp?.value || "",
         }),
       });
@@ -230,10 +241,12 @@ export default function BookingModal({ openOnMount = false }) {
         setTaken(Array.isArray(data.taken) ? data.taken : [...taken, selectedTime]);
         setSelectedTime(null);
         setStep(1);
+        trackEvent("form_error", { form: "consultation_booking", reason: "slot_taken" });
         setError(data.error || "That time was just booked. Please pick another slot.");
         return;
       }
       if (!response.ok) {
+        trackEvent("form_error", { form: "consultation_booking", reason: `http_${response.status}` });
         setError(data.error || "We could not confirm that booking. Please try again.");
         return;
       }
@@ -242,6 +255,7 @@ export default function BookingModal({ openOnMount = false }) {
       trackLead("consultation_booking", { booking_time: selectedTime || undefined });
       setStep(3);
     } catch {
+      trackEvent("form_error", { form: "consultation_booking", reason: "network" });
       setError("Network error. Please check your connection and try again.");
     } finally {
       setSending(false);
@@ -335,7 +349,7 @@ export default function BookingModal({ openOnMount = false }) {
                 </div>
               </div>
 
-              <form className="booking-form" onSubmit={handleBook}>
+              <form className="booking-form" onSubmit={handleBook} onFocusCapture={markStarted}>
                 {/* honeypot: hidden from people, bots fill it and the server
                     silently discards the submission */}
                 <input type="text" name="_hp" tabIndex={-1} autoComplete="off"

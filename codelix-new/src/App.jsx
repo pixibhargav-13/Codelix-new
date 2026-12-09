@@ -3,6 +3,7 @@ import { lazy } from "./lib/lazyRoute";
 import { Routes, Route, useLocation, Navigate, matchRoutes, createRoutesFromChildren } from "react-router-dom";
 import { ReactLenis, useLenis } from 'lenis/react';
 import { trackPageView } from "./lib/analytics";
+import { recordPageView } from "./lib/leadSource";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BreadcrumbSchema from "./components/BreadcrumbSchema";
@@ -168,6 +169,9 @@ const AnalyticsRouteTracker = () => {
   const firstRoute = useRef(true);
 
   useEffect(() => {
+    /* every page counts for the lead source, the first one most of all:
+       it is where the visit arrived (src/lib/leadSource.js) */
+    recordPageView(location.pathname);
     if (firstRoute.current) {
       firstRoute.current = false;
       return;
