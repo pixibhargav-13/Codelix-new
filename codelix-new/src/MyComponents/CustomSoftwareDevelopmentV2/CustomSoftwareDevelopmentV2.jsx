@@ -120,7 +120,7 @@ const PROCESS = [
   { n: "03", title: "Design", time: "1–2 weeks", body: "High-fidelity screens for every key workflow, reviewed with you until the direction is signed off." },
   { n: "04", title: "Build", time: "4–12 weeks", body: "Modules built in sprints, with a staging environment you can check and test against real workflows at any point." },
   { n: "05", title: "QA & Launch", time: "1–2 weeks", body: "Functional, security, and load testing against your real use cases — then deployment and data migration." },
-  { n: "06", title: "Support", time: "Ongoing", body: "Post-launch fixes, monitoring, and improvements. You keep the code either way." },
+  { n: "06", title: "Support", time: "Ongoing", body: "Post-launch fixes, monitoring, and improvements. The source code stays with Codelix; your data and accounts stay yours." },
 ];
 
 const FAQS = [

@@ -29,7 +29,7 @@ const MISSION_WORDS = [
   "NOT DECKS.",
   "NOT PROMISES.",
   "WORKING SOFTWARE,",
-  "OWNED BY YOU.",
+  "MAINTAINED BY US.",
 ];
 
 const STATS = [
@@ -70,7 +70,7 @@ const PROCESS = [
   { n: "03", title: "Design & Architecture", time: "1–2 weeks", body: "The technical approach and any interface work, reviewed with you until the direction is signed off." },
   { n: "04", title: "Build", time: "2–8 weeks", body: "Built in short cycles with visible progress — you see it working early and often, not just at the end." },
   { n: "05", title: "QA & Launch", time: "1–2 weeks", body: "Tested against real conditions before it goes live, then deployed with a rollback plan in place." },
-  { n: "06", title: "Support", time: "Ongoing", body: "Post-launch fixes, monitoring, and improvements. You keep everything either way." },
+  { n: "06", title: "Support", time: "Ongoing", body: "Post-launch fixes, monitoring, and improvements. The source code stays with us; your data and accounts stay yours." },
 ];
 
 
