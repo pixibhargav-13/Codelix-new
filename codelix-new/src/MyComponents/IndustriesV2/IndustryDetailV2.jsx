@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { inlineName } from "../../lib/text";
 import { SEO } from "../../components/SEO";
 import { StructuredData } from "../../components/StructuredData";
 import { useParams, Link } from "react-router-dom";
@@ -58,7 +59,7 @@ const TICKER_FACTS = [
    industry name in, not by inventing sector-specific specifics we don't
    have. Card front = the question, back = why we ask it. */
 const firstCallQuestions = (title) => [
-  { q: `What's actually broken in your ${title.toLowerCase()} workflow today?`, a: "Not what should be broken — what's actually costing you time or money right now. That's where real scoping starts." },
+  { q: `What's actually broken in your ${inlineName(title)} workflow today?`, a: "Not what should be broken — what's actually costing you time or money right now. That's where real scoping starts." },
   { q: "Who touches this system day to day?", a: "The people using it daily notice friction a stakeholder brief never mentions. We talk to them directly whenever we can." },
   { q: "What's the one thing this absolutely can't get wrong?", a: "Every project has a non-negotiable — a compliance rule, a peak-load moment, a data type. We scope around that first, not last." },
   { q: "What happens if you do nothing?", a: "Sometimes the honest answer is 'not much yet.' We'd rather tell you that than invent urgency to close a deal." },
@@ -395,7 +396,7 @@ export default function IndustryDetailV2() {
       {matchedWork.length > 0 && (
         <section className="v2-section v2-section--void" id="sector-work">
           <p className="v2-label">Real Work</p>
-          <h2 className="v2-heading">Already shipped in {svc.title.toLowerCase()}.</h2>
+          <h2 className="v2-heading">Already shipped in {inlineName(svc.title)}.</h2>
           <div className="ind2-work-row">
             {matchedWork.map((w) => (
               <Link className="ind2-work-card" to={w.href} key={w.href}>
@@ -445,7 +446,7 @@ export default function IndustryDetailV2() {
       <section className="v2-section" id="blueprint">
         <p className="v2-label">The Build</p>
         <h2 className="v2-heading">What actually goes into this, layer by layer.</h2>
-        <p className="v2-lede">Scroll to trace how the real services below combine for {svc.title.toLowerCase()}.</p>
+        <p className="v2-lede">Scroll to trace how the real services below combine for {inlineName(svc.title)}.</p>
 
         <div className="ind2-bp-wrap" ref={blueprintWrapRef}>
           <svg className="ind2-bp-spine" viewBox={`0 0 2 ${blueprintServices.length * 200}`} preserveAspectRatio="none" aria-hidden="true">
@@ -512,7 +513,7 @@ export default function IndustryDetailV2() {
       </section>
 
       {/* ══════════ 9 · FAQ, then related reading ══════════ */}
-      <FaqSection faqs={faqs} className="v2-section--void" heading={`Questions about software for ${svc.title.toLowerCase()}.`} />
+      <FaqSection faqs={faqs} className="v2-section--void" heading={`Questions about software for ${inlineName(svc.title)}.`} />
 
       <RelatedReading />
 
@@ -540,7 +541,7 @@ export default function IndustryDetailV2() {
         
           <p className="v2-label">Start Here</p>
           <h2 className="v2-cta-headline">
-            Tell us about your {svc.title.toLowerCase()} project.<br />We'll tell you how we'd build it.
+            Tell us about your {inlineName(svc.title)} project.<br />We'll tell you how we'd build it.
           </h2>
           <p className="v2-cta-body">
             A structured conversation about your sector's real constraints —

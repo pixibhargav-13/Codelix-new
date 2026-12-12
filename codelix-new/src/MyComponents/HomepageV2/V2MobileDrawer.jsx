@@ -133,7 +133,7 @@ export default function V2MobileDrawer({ open, onClose }) {
                   {LISTED_PRODUCTS.map((p) => (
                     <div className="v2-drawer-product" key={p.slug} style={{ "--accent": p.accent }}>
                       <Link to={`/products/${p.slug}`} onClick={onClose} className="v2-drawer-product-link">
-                        <span className="v2-drawer-product-logo"><img src={p.logo} alt="" /></span>
+                        <span className="v2-drawer-product-logo"><img src={p.logo} alt="" loading="lazy" decoding="async" /></span>
                         <span className="v2-drawer-product-text">
                           <span className="v2-drawer-product-name">{p.name}</span>
                           <span className="v2-drawer-product-tagline">{p.tagline}</span>

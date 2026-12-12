@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { withArticle, capitalize } from "../../lib/text";
 import { useParams, Link } from "react-router-dom";
 import { Phone, FileText, UserCheck, PlayCircle, UserRound, Users, FileSignature } from "lucide-react";
 import { SEO } from "../../components/SEO";
@@ -33,7 +34,7 @@ const STEP_ICONS = [Phone, FileText, UserCheck, PlayCircle];
    developers india", which the page didn't address anywhere. */
 const INDIA_POINTS = [
   { title: "Working hours overlap", body: () => "We work 10:00–19:00 IST (UTC+5:30), Monday to Saturday. That covers the UK and European morning and the Gulf working day; US teams get a fixed daily call slot." },
-  { title: "Cost agreed up front", body: (tech) => `A ${tech} developer is billed monthly, or a fixed price for a defined scope. The written proposal states the cost before anything starts.` },
+  { title: "Cost agreed up front", body: (tech) => `${capitalize(withArticle(tech))} developer is billed monthly, or a fixed price for a defined scope. The written proposal states the cost before anything starts.` },
   { title: "NDA before we start", body: () => "An NDA is signed before we see any of your code or documents." },
   { title: "Personal data handled in writing", body: () => "If the work touches customer or staff data, the contract sets out how it is stored, accessed and deleted, in line with India's DPDP Act." },
 ];
@@ -48,7 +49,6 @@ export default function HireDeveloperDetailV2() {
   /* an unknown slug is a real 404 (noindex), not an empty template */
   if (!role) return <NotFound />;
 
-  const techLower = role.tech.toLowerCase();
   /* real shipped work only: case studies whose own tool list names this
      stack. A role with no match (AI, for now) skips the section. */
   const seen = new Set();
@@ -63,7 +63,7 @@ export default function HireDeveloperDetailV2() {
   const guides = HIRE_GUIDES[role.slug] || [POST.inHouse, POST.customCost];
   const faqs = [
     ...role.faqs,
-    { q: `How quickly can a ${role.tech} developer start?`, a: "You get a written proposal within 48 hours of the first call. Once you have interviewed and approved the developer, work starts as soon as you give access to your repository and tools." },
+    { q: `How quickly can ${withArticle(role.tech)} developer start?`, a: "You get a written proposal within 48 hours of the first call. Once you have interviewed and approved the developer, work starts as soon as you give access to your repository and tools." },
     /* working hours are already answered in "Hiring From India"
        on this page; the hub keeps the full shared set */
     ...SHARED_HIRE_FAQS.filter((f) => !/^(What are your working hours)/.test(f.q)),
@@ -148,7 +148,7 @@ export default function HireDeveloperDetailV2() {
               <p className="v2-label">What They Build</p>
               <h2 className="v2-heading">What our {role.tech} developers work on.</h2>
             </div>
-            <p className="v2-lede">The work clients most often bring to a {techLower} developer.</p>
+            <p className="v2-lede">The work clients most often bring to {withArticle(role.tech)} developer.</p>
           </div>
           <div className={`sd2-case-grid${role.builds.length === 4 ? " sd2-case-grid--four" : ""}`}>
             {role.builds.map((b, i) => (
@@ -168,7 +168,7 @@ export default function HireDeveloperDetailV2() {
         <section className="v2-section" id="skills">
           <p className="v2-label">Skills</p>
           <h2 className="v2-heading">{role.tech} skills you get.</h2>
-          <p className="v2-lede">The tools and libraries our {techLower} developers use day to day.</p>
+          <p className="v2-lede">The tools and libraries our {role.tech} developers use day to day.</p>
           <ul className="hd2-skills">
             {role.skills.map((s) => <li key={s}>{s}</li>)}
           </ul>
@@ -324,7 +324,7 @@ export default function HireDeveloperDetailV2() {
         <CtaSection className="v2-section--void">
           <p className="v2-label">Start Here</p>
           <h2 className="v2-cta-headline">
-            Tell us what you're building.<br />We'll match you with a {role.tech} developer.
+            Tell us what you're building.<br />We'll match you with {withArticle(role.tech)} developer.
           </h2>
           <p className="v2-cta-body">
             A 30-minute call, then a written proposal with the developer's profile

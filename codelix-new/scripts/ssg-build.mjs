@@ -389,7 +389,10 @@ async function build() {
              organisation node in index.html */
           mainEntity: url === "/team"
             ? [{ "@id": "https://www.codelixitsolutions.com/team#manas-vadodaria" }, { "@id": "https://www.codelixitsolutions.com/team#kushal-mungalpara" }]
-            : undefined,
+            /* service, industry and product pages: the page is about its Service node */
+            : html.includes(`"${pageUrl}#service"`) || html.includes(`"${pageUrl}#software"`)
+              ? { "@id": `${pageUrl}${html.includes(`"${pageUrl}#service"`) ? "#service" : "#software"}` }
+              : undefined,
         };
         html = html.replace(
           "</head>",
@@ -470,6 +473,7 @@ ${sitemapRoutes
   console.log("✅ Sitemap generated");
 
   writeLlmsFull(sitemapRoutes);
+  writeLlmsIndex(sitemapRoutes);
 
   fs.rmSync(manifestDir, { recursive: true, force: true });
 
@@ -493,19 +497,54 @@ function writeLlmsFull(routes) {
     .replace(/<[^>]+>/g, " "))
     .split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
   const parts = ["# Codelix IT Solutions: full site text", "", "Every page of https://www.codelixitsolutions.com in plain text. The short index is /llms.txt.", ""];
-  let written = 0;
+  const pages = [];
   for (const url of routes.filter((u) => !u.startsWith("/best-"))) {
     const file = path.join(dist, url === "/" ? "index.html" : `${url.slice(1)}/index.html`);
     if (!fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, "utf8");
     const title = decode((html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || url);
     const main = (html.match(/<main[\s\S]*<\/main>/i) || [""])[0];
-    if (!main) continue;
-    parts.push(`## ${title}`, `URL: https://www.codelixitsolutions.com${url}`, "", text(main), "", "---", "");
-    written++;
+    if (main) pages.push({ url, title, lines: text(main).split("\n") });
   }
+  /* short lines repeated on 20+ pages are site chrome ("Book a consultation →",
+     section labels), and bare step numbers say nothing on their own: about a
+     fifth of the file, enough that AI fetchers cut it off before the content */
+  const seen = new Map();
+  for (const p of pages) for (const l of new Set(p.lines)) seen.set(l, (seen.get(l) || 0) + 1);
+  const chrome = (l) => /^\d{1,2}$/.test(l) || (l.length < 90 && (seen.get(l) || 0) >= 20);
+  for (const p of pages)
+    parts.push(`## ${p.title}`, `URL: https://www.codelixitsolutions.com${p.url}`, "", p.lines.filter((l) => !chrome(l)).join("\n"), "", "---", "");
   fs.writeFileSync(path.join(dist, "llms-full.txt"), parts.join("\n"));
-  console.log(`✅ llms-full.txt: ${written} pages`);
+  console.log(`✅ llms-full.txt: ${pages.length} pages`);
+}
+
+/* llms.txt: the hand-written index in public/llms.txt, plus every guide, case
+   study and service it doesn't already link, from each page's own title and
+   description. New posts then appear after the next build instead of waiting
+   for someone to edit the file. City pages stay out. */
+function writeLlmsIndex(routes) {
+  const dist = path.resolve(__dirname, "../dist");
+  const file = path.join(dist, "llms.txt");
+  if (!fs.existsSync(file)) return;
+  const decode = (s) => s.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  const SITE = "https://www.codelixitsolutions.com";
+  const base = fs.readFileSync(file, "utf8").replace(/\s+$/, "");
+  const out = [base, "", "## Complete index", "", "Every guide, case study and service page not listed above."];
+  let added = 0;
+  for (const [heading, prefix] of [["Guides", "/blog/"], ["Case studies", "/case-study/"], ["Services", "/services/"]]) {
+    const rows = [];
+    for (const url of routes.filter((u) => u.startsWith(prefix) && u.length > prefix.length)) {
+      const page = path.join(dist, `${url.slice(1)}/index.html`);
+      if (base.includes(`${SITE}${url})`) || !fs.existsSync(page)) continue;
+      const html = fs.readFileSync(page, "utf8");
+      const title = decode((html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || url).replace(/\s*\|\s*Codelix( IT Solutions)?$/, "");
+      const desc = decode((html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/i) || [])[1] || "");
+      rows.push(`- [${title}](${SITE}${url})${desc ? `: ${desc}` : ""}`);
+    }
+    if (rows.length) { out.push("", `### ${heading}`, "", ...rows); added += rows.length; }
+  }
+  fs.writeFileSync(file, out.join("\n") + "\n");
+  console.log(`✅ llms.txt: ${added} pages added to the hand-written index`);
 }
 
 /* The global stylesheet (~120KB: index.css plus the homepage, services and

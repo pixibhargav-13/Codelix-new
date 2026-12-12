@@ -192,6 +192,7 @@ export const DEEP_DIVES = {
         ],
       },
       more: [
+        { label: "GST-compliant ERP checklist", href: `${SITE_BLOG}gst-compliant-erp-checklist` },
         { label: "ERP software development cost in India", href: `${SITE_BLOG}erp-software-development-cost-in-india` },
         { label: "When to move from Tally to ERP", href: `${SITE_BLOG}when-to-move-from-tally-to-erp` },
         { label: "ERP for the ceramic industry", href: `${SITE_BLOG}erp-for-ceramic-industry` },
