@@ -110,6 +110,8 @@ export const StructuredData = ({ type = 'Organization', data = null }) => {
       "url": `${siteUrl}${path}`,
       "provider": ORG_REF,
       "areaServed": data.areaServed || "Worldwide",
+      /* the published starting rate, where the page states one (hire pages) */
+      ...(data.offers ? { "offers": data.offers } : {}),
     };
   } else if (type === 'VideoObject' && data) {
     /* a product demo video; every field comes from the page's own data */

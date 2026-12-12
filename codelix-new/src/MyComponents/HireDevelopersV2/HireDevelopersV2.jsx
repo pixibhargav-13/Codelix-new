@@ -9,6 +9,7 @@ import CtaSection from "../Shared/CtaSection";
 import ClientStrip from "../Shared/ClientStrip";
 import { HIRE_ROLES, ENGAGEMENT_MODELS, SHARED_HIRE_FAQS } from "./hireDevelopersData";
 import { useHirePageMotion } from "./useHirePageMotion";
+import { HIRE_HOURLY, HIRE_MONTHLY } from "../../lib/pricingBands.js";
 
 import "../HomepageV2/HomepageV2.css";
 import "../ServicesV2/ServicesV2.css";
@@ -20,7 +21,7 @@ const MODEL_ICONS = [UserRound, Users, FileSignature];
 /* The hub for the per-technology hire pages: it is what links them together
    and ranks for the broad "hire dedicated developers India" query on its own. */
 const FAQS = [
-  { q: "How much does it cost to hire a developer from Codelix?", a: "It depends on the technology, seniority and whether you hire a dedicated developer, a team or a fixed-scope project. After a short call you get a written proposal with the exact cost within 48 hours." },
+  { q: "How much does it cost to hire a developer from Codelix?", a: `From ${HIRE_HOURLY}. A full-time dedicated developer (160 hours a month) starts at about ${HIRE_MONTHLY}. The exact rate depends on the technology, seniority and whether you hire a dedicated developer, a team or a fixed-scope project, and you get it in a written proposal within 48 hours of a short call.` },
   { q: "Can I interview the developer before hiring?", a: "Yes. You talk to the developer directly and can give them a technical task before you approve them." },
   { q: "Do I hire freelancers or Codelix employees?", a: "Codelix developers, working from our office in Ahmedabad, with a project lead you can escalate to." },
   { q: "What is the difference between a dedicated developer, team extension and a fixed-scope project?", a: "A dedicated developer works full-time on your product, in your tools and stand-ups, billed monthly. Team extension adds several developers (plus design or QA if needed) who report to your lead, also monthly. A fixed-scope project is a defined piece of work with a written scope, price and timeline agreed before anything is built." },
@@ -35,7 +36,7 @@ const MODEL_ROWS = [
   ["Best for", "Ongoing work and a long backlog", "Adding capacity next to your in-house team", "A defined piece of work"],
   ["Who directs the work", "You, in your tools and stand-ups", "Your lead; the developers report to them", "The written scope agreed before work starts"],
   ["People", "One full-time developer", "Several developers, plus design or QA if needed", "As the written scope sets out"],
-  ["Billing", "Monthly", "Monthly", "Fixed price"],
+  ["Billing", `Monthly, from ${HIRE_MONTHLY}`, `Monthly, from ${HIRE_HOURLY} per developer`, "Fixed price"],
 ];
 
 export default function HireDevelopersV2() {
@@ -84,6 +85,7 @@ export default function HireDevelopersV2() {
               <aside className="sd2-facts sv2-hero-reveal">
                 {[
                   ["Technologies", `${HIRE_ROLES.length} stacks`],
+                  ["Rate", `From ${HIRE_HOURLY}`],
                   ["Proposal", "Within 48 hours"],
                 ].map(([k, v]) => (
                   <div className="sd2-fact" key={k}>

@@ -10,7 +10,7 @@
    bands, timelines, case studies) or that carry a source checked on
    1 November 2026. Anything time-sensitive says "as of" and names the
    source, so it can be re-checked. */
-import { BASE_ESTIMATES, COST_FAMILIES } from "./pricingBands";
+import { BASE_ESTIMATES, COST_FAMILIES, HIRE_HOURLY, HIRE_MONTHLY } from "./pricingBands.js";
 import { HIRE_ROLES } from "../MyComponents/HireDevelopersV2/hireDevelopersData";
 import { HIRE_DEEP_DIVES } from "./hireDeepDives";
 
@@ -337,7 +337,7 @@ export const DEEP_DIVES = {
       id: "team-shapes",
       label: "Team Shapes",
       question: "What does a dedicated development team in India look like?",
-      answer: "A dedicated IT team works only on your product, in your tools and stand-ups, and is billed monthly. It can be a single developer joining your team, a small pod, or a full squad that owns a product, and it can grow or shrink as the roadmap changes.",
+      answer: `A dedicated development team works only on your product, in your tools and stand-ups, and is billed monthly, from ${HIRE_HOURLY} per developer (about ${HIRE_MONTHLY} full-time). It can be a single developer joining your team, a small pod, or a full squad that owns a product, and it can grow or shrink as the roadmap changes.`,
       table: {
         highlight: 2,
         cols: ["Shape", "Who is in it", "Best for"],

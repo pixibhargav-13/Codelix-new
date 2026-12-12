@@ -19,7 +19,7 @@ import RelatedReading from "../Shared/RelatedReading";
 import { inlineName } from "../../lib/text";
 import CtaSection from '../Shared/CtaSection';
 import ClientStrip from '../Shared/ClientStrip';
-import { BASE_ESTIMATES, COMPLEXITY } from "../../lib/pricingBands.js";
+import { BASE_ESTIMATES, COMPLEXITY, HIRE_RATE, HIRE_HOURLY, HIRE_MONTHLY } from "../../lib/pricingBands.js";
 
 
 /* the published bands live in src/lib/pricingBands.js, shared with the
@@ -72,7 +72,13 @@ const ESTIMATE_MAP = {
   "Cloud Solutions & Migration": BASE_ESTIMATES["Support"],
   "Cloud Infrastructure Services": BASE_ESTIMATES["Support"],
   "Security & Maintenance": BASE_ESTIMATES["Support"],
-  "Dedicated Development Teams": BASE_ESTIMATES["Support"],
+  /* dedicated developers are priced by the published hire rate, not the
+     maintenance band: one developer, two to three, or a custom team */
+  "Dedicated Development Teams": [
+    `$${(HIRE_RATE.hourly * HIRE_RATE.hoursPerMonth).toLocaleString("en-US")} / mo (1 developer)`,
+    `$${(HIRE_RATE.hourly * HIRE_RATE.hoursPerMonth * 2).toLocaleString("en-US")} - $${(HIRE_RATE.hourly * HIRE_RATE.hoursPerMonth * 3).toLocaleString("en-US")} / mo (2–3 developers)`,
+    "Custom team",
+  ],
 };
 
 /* real engagement structure, grounded in what's already stated on
@@ -277,6 +283,11 @@ export default function PricingV2() {
             </article>
           ))}
         </div>
+        <p className="v2-lede" style={{ marginTop: 28 }}>
+          Need developers on your own team instead? Dedicated developers start
+          from {HIRE_HOURLY}, about {HIRE_MONTHLY} for a full-time developer.{" "}
+          <Link to="/hire-developers">See hire developers →</Link>
+        </p>
       </section>
 
       {/* ══════════ 4 · FAQ ══════════ */}

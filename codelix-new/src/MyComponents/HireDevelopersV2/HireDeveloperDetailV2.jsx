@@ -18,12 +18,20 @@ import {
 } from "./hireDevelopersData";
 import { useHirePageMotion } from "./useHirePageMotion";
 import { HIRE_GUIDES, POST } from "../../lib/relatedReading";
+import { HIRE_HOURLY, HIRE_MONTHLY, HIRE_OFFER } from "../../lib/pricingBands.js";
 
 import "../HomepageV2/HomepageV2.css";
 import "../ServicesV2/ServicesV2.css";
 import "../ServiceDetailV2/ServiceDetailV2.css";
 import "./HireDevelopersV2.css";
 import { keepWords } from "../../lib/keepWords.js";
+
+/* the starting rate in the search snippet when it still fits in 160 characters
+   (SEO.jsx would otherwise cut the description back to whole sentences) */
+const withRate = (desc) => {
+  const add = ` From ${HIRE_HOURLY}.`;
+  return desc.length + add.length <= 160 ? desc + add : desc;
+};
 
 const MODEL_ICONS = [UserRound, Users, FileSignature];
 const STEP_ICONS = [Phone, FileText, UserCheck, PlayCircle];
@@ -34,7 +42,7 @@ const STEP_ICONS = [Phone, FileText, UserCheck, PlayCircle];
    developers india", which the page didn't address anywhere. */
 const INDIA_POINTS = [
   { title: "Working hours overlap", body: () => "We work 10:00–19:00 IST (UTC+5:30), Monday to Saturday. That covers the UK and European morning and the Gulf working day; US teams get a fixed daily call slot." },
-  { title: "Cost agreed up front", body: (tech) => `${capitalize(withArticle(tech))} developer is billed monthly, or a fixed price for a defined scope. The written proposal states the cost before anything starts.` },
+  { title: "Cost agreed up front", body: (tech) => `${capitalize(withArticle(tech))} developer starts from ${HIRE_HOURLY}, about ${HIRE_MONTHLY} full-time (160 hours), or a fixed price for a defined scope. The written proposal states the exact cost before anything starts.` },
   { title: "NDA before we start", body: () => "An NDA is signed before we see any of your code or documents." },
   { title: "Personal data handled in writing", body: () => "If the work touches customer or staff data, the contract sets out how it is stored, accessed and deleted, in line with India's DPDP Act." },
 ];
@@ -63,6 +71,7 @@ export default function HireDeveloperDetailV2() {
   const guides = HIRE_GUIDES[role.slug] || [POST.inHouse, POST.customCost];
   const faqs = [
     ...role.faqs,
+    { q: `How much does it cost to hire ${withArticle(role.tech)} developer?`, a: `From ${HIRE_HOURLY}. A full-time dedicated developer (160 hours a month) starts at about ${HIRE_MONTHLY}. The exact rate depends on seniority and the engagement model, and it's fixed in the written proposal before work starts.` },
     { q: `How quickly can ${withArticle(role.tech)} developer start?`, a: "You get a written proposal within 48 hours of the first call. Once you have interviewed and approved the developer, work starts as soon as you give access to your repository and tools." },
     /* working hours are already answered in "Hiring From India"
        on this page; the hub keeps the full shared set */
@@ -74,12 +83,12 @@ export default function HireDeveloperDetailV2() {
       <SEO
         title={role.seoTitle}
         ogTitle={`${role.title} — Codelix IT Solutions`}
-        description={role.seoDescription}
+        description={withRate(role.seoDescription)}
         keywords={role.keywords}
       />
       <StructuredData
         type="Service"
-        data={{ name: `${role.tech} developers for hire`, description: role.seoDescription }}
+        data={{ name: `${role.tech} developers for hire`, description: role.seoDescription, offers: HIRE_OFFER }}
       />
       <div className="v2-progress" aria-hidden="true"><span /></div>
 
@@ -118,6 +127,7 @@ export default function HireDeveloperDetailV2() {
               <aside className="sd2-facts sv2-hero-reveal">
                 {[
                   ["Based in", "Ahmedabad, India"],
+                  ["Rate", `From ${HIRE_HOURLY}`],
                   ["Proposal", "Within 48 hours"],
                   ["Engagement", "Dedicated, team or fixed scope"],
                 ].map(([k, v]) => (
@@ -136,7 +146,7 @@ export default function HireDeveloperDetailV2() {
           <h2 className="v2-heading">Dedicated {role.tech} developers, working as part of your team.</h2>
           {/* a self-contained answer for snippets and AI answers, from facts
               this page already states (NDA, 48-hour proposal, interview first) */}
-          <p className="hd2-inshort"><strong>In short:</strong> Codelix IT Solutions provides dedicated {role.tech} developers from its team in Ahmedabad, India: one developer full-time on your product, a team extension, or a fixed-scope project. An NDA is signed before we see your code, you get a written proposal within 48 hours, and you interview and approve the developer before work starts.</p>
+          <p className="hd2-inshort"><strong>In short:</strong> Codelix IT Solutions provides dedicated {role.tech} developers from its team in Ahmedabad, India: one developer full-time on your product, a team extension, or a fixed-scope project. Rates start from {HIRE_HOURLY}, about {HIRE_MONTHLY} for a full-time developer. An NDA is signed before we see your code, you get a written proposal within 48 hours, and you interview and approve the developer before work starts.</p>
           <p className="hd2-intro">{role.intro}</p>
         </section>
 

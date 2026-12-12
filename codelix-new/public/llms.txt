@@ -33,7 +33,7 @@ Hours: Monday to Saturday, 10:00–19:00 IST. Closed Sunday.
 
 ## Hire developers
 
-Dedicated developers from the Ahmedabad team, hired monthly, as a team extension or for a fixed-scope project. Proposal within 48 hours; clients interview the developer first.
+Dedicated developers from the Ahmedabad team, hired monthly, as a team extension or for a fixed-scope project. Rates start from $20/hour (about $3,200/month for a full-time developer, 160 hours). Proposal within 48 hours; clients interview the developer first.
 
 - [Hire dedicated developers](https://www.codelixitsolutions.com/hire-developers): All technologies and engagement models.
 - [Hire React developers](https://www.codelixitsolutions.com/hire-developers/react)

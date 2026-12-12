@@ -358,7 +358,7 @@ const RAW = [
   },
   {
     slug: "dedicated-development-teams",
-    seoTitle: "Dedicated Development & IT Team in India | Codelix",
+    seoTitle: "Dedicated Development Team in India | Codelix",
     seoDescription: "Hire a dedicated development team from India: developers, designers and QA working only on your product, in your tools and sprints, managed from Ahmedabad.",
     keywords: "dedicated development team, hire dedicated developers, offshore development team India, hire developers in India, remote development team, staff augmentation",
     icon: Users,
