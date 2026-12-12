@@ -33,7 +33,7 @@ const MISSION_WORDS = [
 ];
 
 const STATS = [
-  { value: 3, suffix: "+", label: "Years building software", note: "Since day one, same team", ring: 45 },
+  { value: 2, suffix: "+", label: "Years building software", note: "Since day one, same team", ring: 45 },
   { value: 75, suffix: "+", label: "Clients served", note: "Across web, mobile & AI", ring: 92 },
   { value: 11, suffix: "", label: "Industries served", note: "Not one narrow niche", ring: 88 },
 ];

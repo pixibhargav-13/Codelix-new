@@ -224,7 +224,7 @@ export default function IndustryDetailV2() {
      published project. */
   const faqs = [
     ...(svc.faqs || []),
-    { schema: false, q: "We're not exactly this sector — can you still help?", a: "Almost certainly. This page describes where we have the deepest repeat experience, not a hard boundary. Tell us what you're building and we'll tell you honestly if it's a fit." },
+    { schema: false, q: "We're not exactly this sector — can you still help?", a: "Almost certainly. This page describes how we approach this sector, not a hard boundary. Tell us what you're building and we'll tell you honestly if it's a fit." },
     { schema: false, q: "What happens after launch?", a: "Every project includes a post-launch support window for fixes. After that, you can keep us on a monthly retainer for updates, fixes, and support." },
   ];
 

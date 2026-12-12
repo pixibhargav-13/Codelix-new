@@ -74,7 +74,7 @@ Software Codelix designs, builds and runs itself, alongside client work.
 
 ## Industries
 
-- [Industries overview](https://www.codelixitsolutions.com/industries): Eleven sectors we have repeat experience in.
+- [Industries overview](https://www.codelixitsolutions.com/industries): Eleven sectors we build for, and how we approach each.
 - [FinTech](https://www.codelixitsolutions.com/industries/fintech): Where compliance and trust can't be an afterthought.
 - [Healthcare](https://www.codelixitsolutions.com/industries/healthcare): Privacy and accessibility as first-class requirements.
 - [Manufacturing](https://www.codelixitsolutions.com/industries/manufacturing): Operational systems that connect the shop floor to the office.

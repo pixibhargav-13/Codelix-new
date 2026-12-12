@@ -356,7 +356,7 @@ export default function ServicesV2() {
             <div className="sv2-hero-left">
               <div className="v2-hero-top sv2-hero-reveal">
                 <span className="v2-hero-status"><i /> Seven services · One delivery standard</span>
-                <h1 className="v2-hero-eyebrow">IT Services &amp; Software Development in Ahmedabad</h1>
+                <h1 className="v2-hero-eyebrow">Software Development Services in Ahmedabad</h1>
               </div>
               <h2 className="sv2-hero-title sv2-hero-reveal">
                 Everything we build,<br />
