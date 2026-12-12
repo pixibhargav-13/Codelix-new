@@ -43,6 +43,14 @@ export const POST = {
   wordpressAdvanced: { label: "Advanced WordPress", path: "/blog/mastering-wordpress-advanced-cms-techniques", body: "Custom post types, speed and security, and when to go headless." },
   /* near-orphans in the 5 Dec 2026 audit (3 or fewer pages linked in) */
   bsuid: { label: "WhatsApp usernames for business (BSUID)", path: "/blog/whatsapp-usernames-for-business-bsuid", body: "The new customer ID and what to change in your CRM, ERP or chatbot." },
+  /* ERP, GST and CRM spokes the hubs didn't link (audit, 10 Dec 2026) */
+  manufacturingErp: { label: "ERP for a manufacturing company", path: "/blog/erp-for-manufacturing-company", body: "How to choose an ERP for a manufacturing company." },
+  brassErp: { label: "ERP for the brass industry", path: "/blog/erp-for-brass-industry", body: "A guide for brass parts makers in Jamnagar." },
+  gstChecklist: { label: "GST-compliant ERP checklist", path: "/blog/gst-compliant-erp-checklist", body: "Eight things to check in your ERP before the 2027 GST changes." },
+  crmSmb: { label: "CRM for small business in India", path: "/blog/crm-for-small-business-in-india", body: "How a small business in India chooses a CRM." },
+  b2bPortal: { label: "B2B ordering portal for manufacturers", path: "/blog/b2b-ordering-portal-for-manufacturers", body: "Buy, add on or build an ordering portal for your customers." },
+  inventorySmb: { label: "Inventory software for small business", path: "/blog/inventory-management-software-for-small-business", body: "Choosing inventory software for a small business." },
+  webMaintenance: { label: "Website maintenance cost in India", path: "/blog/website-maintenance-cost-in-india", body: "What website maintenance costs, and what it covers." },
   laravelReasons: { label: "5 reasons to choose Laravel", path: "/blog/top-5-reasons-to-choose-laravel-for-faster-web-app-development", body: "Why Laravel speeds up PHP web apps, and when another framework fits better." },
 };
 const PAGE = {
@@ -53,6 +61,10 @@ const PAGE = {
   /* Codelix ERP is the ERP product; /products/4bitx redirects to its
      overview page */
   codelixErp: { label: "Codelix Custom ERP", path: "/products/codelix-erp", body: "Our own ERP, with editions for construction, manufacturing, brass, ceramic and textile." },
+  erpBrass: { label: "Codelix ERP for brass", path: "/products/codelix-erp/brass", body: "Our ERP edition for brass forging, casting, plating and export units." },
+  erpConstruction: { label: "Codelix ERP for construction", path: "/products/codelix-erp/construction", body: "Our ERP edition for tender contractors and builders." },
+  csParmeshwari: { label: "Case study: brass manufacturing ERP", path: "/case-study/parmeshwari-brass-erp", body: "The ERP that runs both factory floors of a Jamnagar brass fittings maker." },
+  csHitech: { label: "Case study: construction ERP", path: "/case-study/hitech-construction-erp", body: "Tenders, sites, payroll and accounts for a Rajkot contractor, in one system." },
   erpManufacturing: { label: "Codelix Custom ERP for manufacturing", path: "/products/codelix-erp/manufacturing", body: "Our own manufacturing ERP, with GST e-invoice and e-way bills." },
   manufacturing: { label: "Software for manufacturing", path: "/industries/manufacturing", body: "Production, inventory and dispatch systems for factories." },
   hireHub: { label: "Hire dedicated developers", path: "/hire-developers", body: "Developers by technology, full-time on your product." },
@@ -85,12 +97,12 @@ export const HIRE_GUIDES = {
 };
 
 export const RELATED_READING = {
-  "/services/custom-software-development": [POST.customCost, POST.timeline, POST.customVsOts, POST.chooseAhmedabad, PAGE.erp, PAGE.calculator],
+  "/services/custom-software-development": [POST.customCost, POST.timeline, POST.customVsOts, POST.chooseAhmedabad, POST.saasOnPrem, PAGE.erp, PAGE.calculator],
   "/industries/manufacturing": [PAGE.erpManufacturing, PAGE.erp, POST.tally],
-  "/products/codelix-erp": [POST.erpCost, POST.tally, POST.eInvoiceRcm, PAGE.erp],
-  "/products/codelix-erp/construction": [POST.constructionErp, POST.erpCost, POST.customVsOts, PAGE.erp],
-  "/products/codelix-erp/manufacturing": [POST.tally, POST.erpCost, PAGE.manufacturing],
-  "/products/codelix-erp/brass": [POST.tally, POST.erpCost, PAGE.manufacturing],
+  "/products/codelix-erp": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp, POST.brassErp, POST.ceramicErp, POST.textileErp, POST.gstChecklist, PAGE.erp],
+  "/products/codelix-erp/construction": [PAGE.csHitech, POST.constructionErp, POST.erpCost, POST.customVsOts, PAGE.erp],
+  "/products/codelix-erp/manufacturing": [POST.manufacturingErp, POST.b2bPortal, POST.tally, POST.erpCost, PAGE.manufacturing],
+  "/products/codelix-erp/brass": [PAGE.csParmeshwari, POST.brassErp, POST.tally, POST.erpCost, PAGE.manufacturing],
   "/products/codelix-erp/ceramic": [POST.ceramicErp, POST.tally, POST.erpCost, PAGE.manufacturing],
   "/products/codelix-erp/textile": [POST.textileErp, POST.tally, POST.erpCost, PAGE.manufacturing],
   "/services/application-development": [POST.appCost, POST.flutterRn, POST.pwa, POST.appTrends, PAGE.hireFlutter, PAGE.hireReactNative],
@@ -98,7 +110,7 @@ export const RELATED_READING = {
   "/services/dedicated-development-teams": [PAGE.hireHub, POST.inHouse, PAGE.calculator],
   "/pricing": [POST.webCost, POST.appCost, POST.ecomCost, POST.erpCost, POST.customCost, POST.chatbotCost],
   "/software-development-cost-calculator": [POST.webCost, POST.appCost, POST.ecomCost, POST.erpCost, POST.customCost],
-  "/services/web-development": [POST.webCost, POST.laravelNode, POST.endToEnd, POST.digitalPresence, POST.wordpressAdvanced, POST.pwa, PAGE.calculator],
+  "/services/web-development": [POST.webCost, POST.laravelNode, POST.endToEnd, POST.digitalPresence, POST.wordpressAdvanced, POST.pwa, POST.webMaintenance, PAGE.calculator],
   "/services/e-commerce-solutions": [POST.ecomCost, POST.ecomPlatforms, POST.rule14b, POST.wordpressAdvanced, PAGE.hireShopify, PAGE.calculator],
   /* the AI pages had no Related Reading, so the AI chatbot cost guide had no
      link from any money page. Search Console (Oct 2026) showed the AI service
@@ -116,7 +128,10 @@ export const RELATED_READING = {
   "/industries/fintech": [PAGE.customSoftware, POST.dpdp],
   "/industries/real-estate-construction": [POST.constructionErp, PAGE.erp, PAGE.codelixErp],
   "/services/ui-ux-design": [POST.uxConversions, POST.designSystems, POST.pwa],
-  "/services/erp-crm-development": [POST.erpCost, POST.tally, POST.ceramicErp, POST.constructionErp, POST.textileErp, PAGE.codelixErp],
+  "/services/erp-crm-development": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.brassErp, POST.ceramicErp, POST.constructionErp, POST.textileErp, POST.b2bPortal, POST.crmSmb, POST.inventorySmb, PAGE.codelixErp],
+  /* the two ERP case studies link back to their editions */
+  "/case-study/parmeshwari-brass-erp": [PAGE.erpBrass, POST.brassErp, PAGE.erp],
+  "/case-study/hitech-construction-erp": [PAGE.erpConstruction, POST.constructionErp, PAGE.erp],
   "/services/workflow-automation": [POST.waReminders, POST.bsuid, POST.aiForBusiness],
   "/services/saas-product-development": [POST.saasOnPrem, POST.customCost],
   "/services/cloud-solutions-migration": [POST.saasOnPrem],

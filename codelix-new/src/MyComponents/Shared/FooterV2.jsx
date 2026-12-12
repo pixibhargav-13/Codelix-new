@@ -10,7 +10,8 @@ export default function FooterV2() {
       {/* tagline header */}
       <div className="v2-footer-tagline">
         <h2 className="v2-footer-wordmark-small">
-          WE LIVE
+          {/* the space keeps "WE LIVE IN IT" readable to search and AI tools; <br> alone reads "LIVEIN" */}
+          WE LIVE{" "}
           <br />
           IN <span className="v2-footer-wordmark-accent">IT</span>
         </h2>

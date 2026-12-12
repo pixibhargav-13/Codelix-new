@@ -413,7 +413,7 @@
   padding-left: 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
   font-size: 15px;
 }
 
@@ -421,7 +421,11 @@
   color: rgba(180, 200, 230, .6);
 }
 
+/* padding instead of the list gap: each contents link is a 30px+ tap
+   target on phones (it was 18px; WCAG 2.2 AA asks for at least 24px) */
 .bdv2-toc a {
+  display: block; /* block, not inline-block: keeps the number on a wrapped item's first line */
+  padding: 5px 0;
   color: var(--text-55);
   text-decoration: none;
 }
@@ -808,6 +812,11 @@
   margin: 2px 0 6px;
   font-size: 13.5px;
   color: var(--text-55);
+}
+
+.bdv2-author-link {
+  display: inline-block;
+  padding: 6px 0;
 }
 
 .bdv2-author-link,

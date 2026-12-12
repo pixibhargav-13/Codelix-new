@@ -16,6 +16,7 @@ import PricingHeroVisual from "./PricingHeroVisual";
 import FaqSection from '../Shared/FaqSection';
 import DeepDive from "../Shared/DeepDive";
 import RelatedReading from "../Shared/RelatedReading";
+import { inlineName } from "../../lib/text";
 import CtaSection from '../Shared/CtaSection';
 import ClientStrip from '../Shared/ClientStrip';
 import { BASE_ESTIMATES, COMPLEXITY } from "../../lib/pricingBands.js";
@@ -238,7 +239,7 @@ export default function PricingV2() {
             </div>
             <p className="pv2-result-note">
               Based on {complexity === 0 ? "a simple" : complexity === 1 ? "a standard" : "a complex"}{" "}
-              {projectType.toLowerCase()} project. Your exact quote depends on the specifics we cover
+              {inlineName(projectType)} project. Your exact quote depends on the specifics we cover
               on a scoping call.
             </p>
             <Link className="v2-btn v2-btn--filled" to="/contact">

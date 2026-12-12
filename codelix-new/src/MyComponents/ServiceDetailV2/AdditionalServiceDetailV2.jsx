@@ -23,6 +23,7 @@ import { useCaseStudies } from "../CaseStudyDetailV2/useCaseStudies";
 import { ADDITIONAL_SERVICES, additionalServiceBySlug } from "./additionalServicesData";
 import { pickRelated } from "../../lib/pickRelated";
 import NavbarV2 from "../Shared/NavbarV2";
+import { inlineName, withArticle } from "../../lib/text";
 import FaqSection from "../Shared/FaqSection";
 import DeepDive from "../Shared/DeepDive";
 import RelatedReading from "../Shared/RelatedReading";
@@ -63,7 +64,7 @@ const PROCESS = [
    per-service specifics to report, but the questions themselves and one
    dedicated "does this cover..." item are now service-specific. */
 const getFaqs = (svc) => {
-  const name = svc.title.toLowerCase();
+  const name = inlineName(svc.title);
   const firstCover = svc.covers?.[0]?.title || svc.covers?.[0];
   /* questions written for this service (additionalServicesContent.js), then
      the two that hold for every engagement — pricing and after launch */
@@ -366,7 +367,7 @@ export default function AdditionalServiceDetailV2() {
       {svc.overview && (
         <section className="v2-section" id="overview">
           <p className="v2-label">In Short</p>
-          <h2 className="v2-heading">What {svc.title.toLowerCase()} involves.</h2>
+          <h2 className="v2-heading">What {inlineName(svc.title)} involves.</h2>
           <p className="sd2-overview-text">{svc.overview}</p>
         </section>
       )}
@@ -380,7 +381,7 @@ export default function AdditionalServiceDetailV2() {
       {/* ══════════ 3 · WHAT'S INCLUDED ══════════ */}
       <section className="v2-section" id="included">
         <p className="v2-label">What's Included</p>
-        <h2 className="v2-heading">What {svc.title.toLowerCase()} covers.</h2>
+        <h2 className="v2-heading">What {inlineName(svc.title)} covers.</h2>
         <p className="v2-lede">Each part, and what it means in practice. Your written quote lists the parts your project needs.</p>
         <div className="sd2-inc-showcase">
           <div className="sd2-inc-nav" role="tablist" aria-label="What's included" ref={incNavRef}>
@@ -436,7 +437,7 @@ export default function AdditionalServiceDetailV2() {
         <div className="sd2-case-head">
           <div>
             <p className="v2-label">Who It's For</p>
-            <h2 className="v2-heading">Who asks us for {svc.title.toLowerCase()}.</h2>
+            <h2 className="v2-heading">Who asks us for {inlineName(svc.title)}.</h2>
           </div>
           <p className="v2-lede">The situations people are usually in when they ask us for this.</p>
         </div>
@@ -595,7 +596,7 @@ export default function AdditionalServiceDetailV2() {
         <div className="v2-tech-head">
           <div>
             <p className="v2-label">{stack.length ? "Tools We Use" : "Our Broader Stack"}</p>
-            <h2 className="v2-heading">{stack.length ? `What we use for ${svc.title.toLowerCase()}.` : "What we build with."}</h2>
+            <h2 className="v2-heading">{stack.length ? `What we use for ${inlineName(svc.title)}.` : "What we build with."}</h2>
           </div>
           <p className="v2-lede">
             Chosen per project, not by habit — the right tool for your scale,
@@ -620,7 +621,7 @@ export default function AdditionalServiceDetailV2() {
         <div className="sd2-case-head">
           <div>
             <p className="v2-label">What You Receive</p>
-            <h2 className="v2-heading">What you receive from a {svc.title.toLowerCase()} project.</h2>
+            <h2 className="v2-heading">What you receive from {withArticle(inlineName(svc.title))} project.</h2>
           </div>
           <p className="v2-lede">
             What lands in your accounts when the project closes.
@@ -667,7 +668,7 @@ export default function AdditionalServiceDetailV2() {
       )}
 
       {/* ══════════ 14 · FAQ ══════════ */}
-      <FaqSection faqs={faqs} className="v2-section--void" heading={`Questions about ${svc.title.toLowerCase()}.`} />
+      <FaqSection faqs={faqs} className="v2-section--void" heading={`Questions about ${inlineName(svc.title)}.`} />
 
       <RelatedReading />
 
@@ -698,7 +699,7 @@ export default function AdditionalServiceDetailV2() {
           Tell us what you're building.<br />We'll tell you how we'd build it.
         </h2>
         <p className="v2-cta-body">
-          A structured conversation about {svc.title.toLowerCase()} — your users, your goals,
+          A structured conversation about {inlineName(svc.title)} — your users, your goals,
           your constraints. We scope what should be built first, what can wait,
           and what it takes to ship it.
         </p>

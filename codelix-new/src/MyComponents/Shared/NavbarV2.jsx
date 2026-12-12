@@ -143,7 +143,8 @@ export default function NavbarV2() {
       <nav className={`v2-nav ${navScrolled ? "scrolled" : ""} ${navHidden ? "nav-hidden" : ""}`}>
         <div className="v2-nav-inner">
           <Link to="/" className="v2-nav-logo" aria-label="Codelix — home">
-            <img src={codelixLogo} alt="Codelix" width="544" height="188" />
+            {/* low priority: on blog pages the hero image is the LCP and should be fetched first */}
+            <img src={codelixLogo} alt="Codelix" width="544" height="188" fetchPriority="low" />
           </Link>
           <div className="v2-nav-links">
             <div className="v2-nav-dropdown">
@@ -237,7 +238,7 @@ export default function NavbarV2() {
                       const card = (
                         <>
                           <span className="v2-nav-product-link-top">
-                            <span className="v2-nav-product-link-logo"><img src={p.logo} alt={`${p.name} logo`} /></span>
+                            <span className="v2-nav-product-link-logo"><img src={p.logo} alt={`${p.name} logo`} loading="lazy" decoding="async" /></span>
                             <span className="v2-nav-product-link-name" style={{ color: p.accent }}>{p.name}</span>
                             <ChevronRight className="v2-nav-industry-link-arrow" size={16} strokeWidth={2} />
                           </span>
