@@ -118,7 +118,7 @@ const PROCESS = [
   { n: "03", title: "Design", time: "1–2 weeks", body: "High-fidelity screens for every key template, reviewed with you until the direction is signed off." },
   { n: "04", title: "Build", time: "3–8 weeks", body: "Front-end, checkout, and integrations built in sprints, with a staging link you can check at any point." },
   { n: "05", title: "QA & Launch", time: "1–2 weeks", body: "Cross-browser, cross-device, load, and payment-flow testing — then deployment and DNS cutover." },
-  { n: "06", title: "Support", time: "Ongoing", body: "Post-launch fixes, monitoring, and improvements. You keep the code either way." },
+  { n: "06", title: "Support", time: "Ongoing", body: "Post-launch fixes, monitoring, and improvements. The source code stays with Codelix; your domain, payment account and customer data stay yours." },
 ];
 
 const FAQS = [

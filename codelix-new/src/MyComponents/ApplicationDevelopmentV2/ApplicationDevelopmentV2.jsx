@@ -117,7 +117,7 @@ const PROCESS = [
   { n: "03", title: "Design", time: "1–2 weeks", body: "High-fidelity screens for every key flow, reviewed with you until the direction is signed off." },
   { n: "04", title: "Build", time: "3–10 weeks", body: "Front-end and backend built in sprints, with a test build you can install on your own device at any point." },
   { n: "05", title: "QA & Store Submission", time: "1–2 weeks", body: "Device testing, crash monitoring, and store-guideline review — then submission and release." },
-  { n: "06", title: "Support", time: "Ongoing", body: "Post-launch fixes, monitoring, and OS-update compatibility. You keep the code either way." },
+  { n: "06", title: "Support", time: "Ongoing", body: "Post-launch fixes, monitoring, and OS-update compatibility. The source code stays with Codelix; your store listings and data stay yours." },
 ];
 
 const FAQS = [

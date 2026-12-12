@@ -114,7 +114,7 @@ const PROCESS = [
   { n: "03", title: "Design", time: "1 week", body: "The interaction flow for whoever uses the system — reviewed with you until the direction is signed off." },
   { n: "04", title: "Build", time: "3–8 weeks", body: "Built in sprints, with a staging link you can test against your own real cases at any point." },
   { n: "05", title: "QA & Launch", time: "1–2 weeks", body: "Accuracy, reliability, and edge-case testing against your real data — then deployment." },
-  { n: "06", title: "Support", time: "Ongoing", body: "Monitoring, tuning, and improvements as your data and needs evolve. You keep the code either way." },
+  { n: "06", title: "Support", time: "Ongoing", body: "Monitoring, tuning, and improvements as your data and needs evolve. The source code stays with Codelix; your data stays yours." },
 ];
 
 const FAQS = [
