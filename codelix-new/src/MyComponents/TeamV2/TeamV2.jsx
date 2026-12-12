@@ -21,8 +21,8 @@ const LEADERSHIP = [
 ];
 
 const HOW_WE_LEAD = [
-  { key: "Direct", icon: Compass, claim: "You work with the founders, not a layer beneath them.", body: "No account manager standing between you and the people making decisions. Every project runs through Manas and Kushal directly." },
-  { key: "Accountable", icon: Users, claim: "Two people, one shared responsibility.", body: "No hiding behind a team of ten when something goes wrong. If it ships under Codelix, one of us is directly accountable for it." },
+  { key: "Direct", icon: Compass, claim: "Senior oversight on every project.", body: "A founder reviews the scope, the architecture and every release, so decisions don't get lost between layers of management." },
+  { key: "Accountable", icon: Users, claim: "One accountable lead on every project.", body: "Every project has a named lead and a founder who signs off. If it ships under Codelix, someone senior is directly accountable for it." },
   { key: "Consistent", icon: ShieldCheck, claim: "The same standard, project after project.", body: "Fixed pricing and the same delivery process — whether it's client one or client fifty." },
 ];
 
@@ -108,9 +108,9 @@ export default function TeamV2() {
                 <span className="line"><span className="v2-hero-accent">what Codelix ships.</span></span>
               </h2>
               <p className="sd2-hero-sub sv2-hero-reveal">
-                No account managers, no anonymous contractors — every project
-                is scoped and delivered by the two people who founded this
-                studio.
+                Developers, designers and QA engineers working as one team, with a
+                founder overseeing every project from scoping to launch. No
+                anonymous contractors, no hand-offs to strangers.
               </p>
               <div className="sd2-hero-cta sv2-hero-reveal">
                 <Link className="v2-btn v2-btn--filled" to="/contact">
@@ -134,7 +134,7 @@ export default function TeamV2() {
       {/* ══════════ 2 · LEADERSHIP ══════════ */}
       <section className="v2-section v2-section--void" id="leadership">
         <p className="v2-label">Leadership</p>
-        <h2 className="v2-heading">Two founders, one team.</h2>
+        <h2 className="v2-heading">Leadership that stays close to every project.</h2>
         <div className="team-lead-grid">
           {/* each card's id is the fragment of that founder's schema @id
               (src/lib/people.js), so /team#manas-vadodaria lands here */}
@@ -235,7 +235,7 @@ export default function TeamV2() {
           Talk to the founders,<br />not an account manager.
         </h2>
         <p className="v2-cta-body">
-          Every engagement starts and ends with the same two people.
+          Every engagement starts with a scoping call with our founders.
           Tell us what you're building.
         </p>
         <div className="v2-cta-actions">

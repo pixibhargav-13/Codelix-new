@@ -151,7 +151,7 @@ const ENGAGEMENTS = [
     icon: Users,
     key: "Dedicated team",
     claim: "Engineers who work only on you.",
-    body: "A small team on a monthly rate, working your priorities. You scale them up when things get busy, scale them down when they don't.",
+    body: "A dedicated team on a monthly rate, working your priorities. You scale them up when things get busy, scale them down when they don't.",
   },
   {
     n: "03",

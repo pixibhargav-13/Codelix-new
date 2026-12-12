@@ -20,13 +20,13 @@ import FaqSection from '../Shared/FaqSection';
 import CtaSection from '../Shared/CtaSection';
 
 
-/* same honest small-team working style already stated on TeamV2 — Codelix
-   is a small, founder-led studio, not a large org with an HR department,
-   so this page doesn't invent headcount, fixed job listings, or a formal
-   multi-stage interview funnel that don't exist */
+/* the working style stated on TeamV2: senior-led, a named lead on every
+   project, no anonymous bench. The owner doesn't want Codelix to read as a
+   two-person shop (12 Dec 2026), and this page still doesn't invent
+   headcount, fixed job listings or an interview funnel that don't exist */
 const HOW_WE_WORK = [
   { key: "Direct", icon: Compass, claim: "You work with the founders, not a layer beneath them.", body: "No account manager standing between you and the people making decisions. If you join, you're working alongside Manas and Kushal directly." },
-  { key: "Small on purpose", icon: Users, claim: "We stay small enough to stay accountable.", body: "There's no anonymous bench here. Every person on a project has their name on it — that includes you." },
+  { key: "Named on the work", icon: Users, claim: "Every person on a project is named on it.", body: "There's no anonymous bench here. Every person on a project has their name on it — that includes you." },
   { key: "Ownership", icon: ShieldCheck, claim: "You ship real client work, not busywork.", body: "What you build goes live for real businesses. No make-work assignments to keep you occupied between 'real' projects." },
 ];
 
@@ -45,7 +45,7 @@ const DISCIPLINES = [
 const WHAT_WE_LOOK_FOR = [
   { n: "01", title: "Shipped work over credentials", body: "A portfolio of real, finished projects tells us more than a resume. Show us what you've actually built." },
   { n: "02", title: "Comfortable with direct feedback", body: "We work in tight, fast loops with clients and each other. That only works if you can give and take feedback plainly." },
-  { n: "03", title: "Ownership over instructions", body: "We're small enough that nobody's handing you a spec to execute blindly. You'll be expected to flag problems, not just implement." },
+  { n: "03", title: "Ownership over instructions", body: "Nobody here hands you a spec to execute blindly. You'll be expected to flag problems, not just implement." },
 ];
 
 const FAQS = [
@@ -161,7 +161,7 @@ export default function CareersV2() {
               </nav>
 
               <div className="v2-hero-top sv2-hero-reveal">
-                <span className="v2-hero-status"><i /> Small team, real client work</span>
+                <span className="v2-hero-status"><i /> Real client work from day one</span>
                 <h1 className="v2-hero-eyebrow">Careers — IT Jobs in Ahmedabad</h1>
               </div>
               <h2 className="sd2-hero-title">
@@ -170,7 +170,7 @@ export default function CareersV2() {
               </h2>
               <p className="sd2-hero-sub sv2-hero-reveal">
                 No account managers, no anonymous bench. If you join, you're
-                shipping real client projects alongside the founders.
+                shipping real client projects alongside our team and the founders.
               </p>
               <div className="sd2-hero-cta sv2-hero-reveal">
                 <a className="v2-btn v2-btn--filled" href="#apply">
