@@ -30,7 +30,7 @@ const STATS = [
 ];
 
 const FAQS = [
-  { q: "We're not in one of the industries listed — can you still help?", a: "Almost certainly. These are the sectors we have the deepest repeat experience in, not a hard boundary. Tell us what you're building and we'll tell you honestly if it's a fit." },
+  { q: "We're not in one of the industries listed — can you still help?", a: "Almost certainly. These are the sectors we focus on, not a hard boundary. Tell us what you're building and we'll tell you honestly if it's a fit." },
   { q: "Do you handle industry-specific compliance requirements?", a: "We design with privacy and accessibility as requirements for regulated sectors like healthcare and finance. For specific certifications your business needs (HIPAA, PCI-DSS, etc.), we'll work with your compliance team rather than claim expertise we'd need to verify case by case." },
   { q: "Does industry experience change your pricing?", a: "No — pricing is based on scope and complexity, the same estimator and process regardless of sector." },
 ];
@@ -122,7 +122,7 @@ export default function IndustriesV2() {
               </nav>
 
               <div className="v2-hero-top sv2-hero-reveal">
-                <span className="v2-hero-status"><i /> Eleven sectors, real repeat experience</span>
+                <span className="v2-hero-status"><i /> Eleven sectors we build for</span>
                 <h1 className="v2-hero-eyebrow">Industries We Serve — Software Development by Sector</h1>
               </div>
               <h2 className="sd2-hero-title">
@@ -132,7 +132,7 @@ export default function IndustriesV2() {
               <p className="sd2-hero-sub sv2-hero-reveal">
                 The stack, the compliance posture, and the structure change
                 depending on who's using the site and what they came to do.
-                Here's where we have the deepest repeat experience.
+                Here's how we approach each one.
               </p>
               <div className="sd2-hero-cta sv2-hero-reveal">
                 <Link className="v2-btn v2-btn--filled" to="/contact">
@@ -171,7 +171,7 @@ export default function IndustriesV2() {
             </p>
             <ul className="ind-scroll-points">
               <li>Sector-specific compliance designed in, not bolted on</li>
-              <li>Real repeat experience, not a first attempt at your industry</li>
+              <li>Sector-specific workflows, roles and reports planned from the start</li>
               <li>Faster onboarding — fewer "actually, in our industry…" surprises</li>
               <li>Same process and pricing, tuned per sector</li>
             </ul>
