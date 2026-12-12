@@ -1622,227 +1622,6 @@
   }
 }
 
-/* ───────────── SYSTEM MAP strip (void band, matches .explorer-strip) ───────────── */
-.v2-map {
-  background: var(--void);
-  padding: 60px 0 60px var(--pad-x);
-}
-
-.v2-map-header {
-  display: grid;
-  gap: 20px;
-  padding-right: var(--pad-x);
-  margin-bottom: 64px;
-}
-
-@media (min-width: 900px) {
-  .v2-map-header {
-    grid-template-columns: 1fr 400px;
-    align-items: end;
-  }
-}
-
-.v2-map-label {
-  font-size: 10px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--text-38);
-  margin-bottom: 16px;
-}
-
-.v2-map-headline {
-  font-size: clamp(34px, 4.6vw, 54px);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -.022em;
-  color: var(--text);
-}
-
-.v2-map-body {
-  font-size: 15px;
-  line-height: 1.75;
-  color: var(--text-55);
-  margin-bottom: 20px;
-}
-
-.v2-map-link {
-  font-size: 12px;
-  letter-spacing: .08em;
-  color: var(--text-55);
-  border-bottom: .8px solid var(--rule-strong);
-  padding-bottom: 3px;
-  transition: color .3s ease, border-color .3s ease;
-}
-
-.v2-map-link:hover {
-  color: var(--text);
-  border-color: var(--text);
-}
-
-.v2-map-scroll {
-  padding: 0 var(--pad-x) 0 0;
-}
-
-/* a fixed 4×2 grid — four columns, two rows, no scrollbar to drag */
-.v2-map-track {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-@media (max-width: 1000px) {
-  .v2-map-track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .v2-map-track {
-    grid-template-columns: 1fr;
-  }
-}
-
-.v2-map-card {
-  position: relative;
-  min-width: 0;
-  background: linear-gradient(165deg, #16161b, #131317);
-  border: .8px solid rgba(242, 240, 236, .15);
-  padding: 22px 18px 24px;
-  opacity: 0;
-  overflow: hidden;
-  isolation: isolate;
-  transition:
-    border-color .5s var(--ease-expo),
-    background .5s var(--ease-expo),
-    box-shadow .5s var(--ease-expo),
-    transform .5s var(--ease-expo);
-}
-
-/* accent rail wipes down the left edge on hover, with a soft glow instead of
-   a flat line */
-.v2-map-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: rgba(180, 200, 230, .85);
-  box-shadow: 0 0 12px 1px rgba(180, 200, 230, .55);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform .6s var(--ease-expo);
-}
-
-.v2-map-card:hover::before {
-  transform: scaleY(1);
-}
-
-.v2-map-card:hover {
-  border-color: rgba(242, 240, 236, .49);
-  background: linear-gradient(165deg, #1d1d24, #17171c);
-  transform: translateY(-8px) scale(1.015);
-  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .55);
-}
-
-/* the row reads left-to-right as a sequence, so each card settles in a beat
-   after the one before it instead of all seven arriving at once */
-.v2-map-card:nth-child(1) {
-  transition-delay: 0s;
-}
-
-.v2-map-card:nth-child(2) {
-  transition-delay: .06s;
-}
-
-.v2-map-card:nth-child(3) {
-  transition-delay: .12s;
-}
-
-.v2-map-card:nth-child(4) {
-  transition-delay: .18s;
-}
-
-.v2-map-card:nth-child(5) {
-  transition-delay: .24s;
-}
-
-.v2-map-card:nth-child(6) {
-  transition-delay: .3s;
-}
-
-.v2-map-card:nth-child(7) {
-  transition-delay: .36s;
-}
-
-.v2-map-card:nth-child(8) {
-  transition-delay: .42s;
-}
-
-.v2-map-id {
-  display: block;
-  font-size: 10px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--text-45);
-  margin-bottom: 14px;
-  transition: color .45s ease, transform .5s var(--ease-expo);
-}
-
-.v2-map-card:hover .v2-map-id {
-  color: var(--text);
-  transform: translateX(3px);
-}
-
-.v2-map-cluster {
-  display: block;
-  font-size: 9px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: rgba(180, 200, 230, .7);
-  margin-bottom: 14px;
-  transition: letter-spacing .55s var(--ease-expo), color .45s ease;
-}
-
-.v2-map-card:hover .v2-map-cluster {
-  letter-spacing: .18em;
-  color: rgba(180, 200, 230, 1);
-}
-
-.v2-map-title {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.25;
-  color: var(--text);
-  transition: transform .5s var(--ease-expo), color .4s ease;
-}
-
-/* compound selector needed to out-specificity the base ".v2 h4 { margin: 0 }" reset */
-.v2-map-card .v2-map-title {
-  margin-bottom: 24px;
-}
-
-.v2-map-card:hover .v2-map-title {
-  transform: translateX(4px);
-  color: #fff;
-}
-
-.v2-map-reality {
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--text-55);
-  /* cards shrink to share one row — clamp so copy never blows out the height */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  overflow: hidden;
-  transition: color .45s ease;
-}
-
-.v2-map-card:hover .v2-map-reality {
-  color: rgba(242, 240, 236, .72);
-}
-
 /* ───────────── generic section shell ───────────── */
 .v2-section {
   padding: 60px var(--pad-x) 60px;
@@ -2241,6 +2020,9 @@
   opacity: 0;
   cursor: pointer;
   isolation: isolate;
+  /* the row is a link: keep the text styling of the old div */
+  color: inherit;
+  text-decoration: none;
 }
 
 /* a hairline that draws across the row on hover */
@@ -2531,7 +2313,6 @@
   grid-column: span 4;
 }
 
-
 @media (max-width: 1000px) {
   .v2-services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2570,36 +2351,6 @@
   }
 }
 
-/* ───────────── principles / why-us ─────────────
-   Real bordered panels with an icon — deliberately NOT the numeral-behind-
-   copy treatment the System Map cards use, so the two card sections read as
-   different things rather than the same component reused. Section also gets
-   noticeably more room to breathe than the rest of the page's rows. */
-.v2-principles-section {
-  padding-top: 96px;
-  padding-bottom: 112px;
-}
-
-@media (max-width: 800px) {
-  .v2-principles-section {
-    padding-top: 60px;
-    padding-bottom: 60px;
-  }
-}
-
-.v2-principles-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 56px;
-}
-
-@media (max-width: 800px) {
-  .v2-principles-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @keyframes v2-principle-in {
   from {
     opacity: 0;
@@ -2612,98 +2363,6 @@
     transform: translateY(0);
     clip-path: inset(0 0 0% 0);
   }
-}
-
-.v2-principle {
-  position: relative;
-  padding: 28px 28px 30px;
-  background: rgba(242, 240, 236, .025);
-  border: .8px solid var(--rule);
-  border-radius: 14px;
-  opacity: 0;
-  overflow: hidden;
-  transition: transform .5s var(--ease-expo), border-color .4s ease, background .4s ease;
-}
-
-.v2-principle.is-in {
-  animation: v2-principle-in 1.1s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-
-.v2-principle:nth-child(1).is-in {
-  animation-delay: 0s;
-}
-
-.v2-principle:nth-child(2).is-in {
-  animation-delay: .12s;
-}
-
-.v2-principle:nth-child(3).is-in {
-  animation-delay: .24s;
-}
-
-.v2-principle:hover {
-  transform: translateY(-8px);
-  border-color: rgba(180, 200, 230, .4);
-  background: rgba(242, 240, 236, .045);
-}
-
-.v2-principle-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 45px;
-  height: 45px;
-  margin-bottom: 18px;
-  border-radius: 50%;
-  background: rgba(180, 200, 230, .1);
-  color: rgba(180, 200, 230, .9);
-  transition: background .4s ease, transform .5s var(--ease-expo);
-}
-
-.v2-principle-icon svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 1.75px;
-}
-
-.v2-principle:hover .v2-principle-icon {
-  background: rgba(180, 200, 230, .18);
-  transform: scale(1.08);
-}
-
-.v2-principle-key {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--text-38);
-  margin-bottom: 10px;
-  transition: color .4s ease, letter-spacing .5s var(--ease-expo);
-}
-
-.v2-principle:hover .v2-principle-key {
-  color: rgba(180, 200, 230, .9);
-  letter-spacing: .22em;
-}
-
-.v2-principle-claim {
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -.015em;
-  color: #fff;
-  margin-bottom: 12px;
-  transition: transform .5s var(--ease-expo);
-}
-
-.v2-principle:hover .v2-principle-claim {
-  transform: translateX(4px);
-}
-
-.v2-principle-body {
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: var(--text-45);
 }
 
 /* ───────────── TECH STACK ───────────── */
@@ -3903,8 +3562,7 @@
 .v2-work-row,
 .v2-faq-item,
 .v2-quote,
-.v2-cta,
-.v2-map-card {
+.v2-cta {
   transform: translateY(34px);
   clip-path: inset(0 0 22% 0);
   transition:
@@ -3916,15 +3574,13 @@
 .v2-work-row.is-in,
 .v2-faq-item.is-in,
 .v2-quote.is-in,
-.v2-cta.is-in,
-.v2-map-card.is-in {
+.v2-cta.is-in {
   opacity: 1;
   transform: none;
   clip-path: inset(0 0 0% 0);
 }
 
-.v2-heading,
-.v2-map-headline {
+.v2-heading {
   opacity: 0;
   transform: translateY(26px);
   clip-path: inset(0 0 34% 0);
@@ -3934,15 +3590,13 @@
     clip-path 1.35s cubic-bezier(.16, 1, .3, 1);
 }
 
-.v2-heading.is-in,
-.v2-map-headline.is-in {
+.v2-heading.is-in {
   opacity: 1;
   transform: none;
   clip-path: inset(0 0 0% 0);
 }
 
 .v2-label,
-.v2-map-label,
 .v2-lede {
   opacity: 0;
   transform: translateY(14px);
@@ -3950,7 +3604,6 @@
 }
 
 .v2-label.is-in,
-.v2-map-label.is-in,
 .v2-lede.is-in {
   opacity: 1;
   transform: none;
@@ -4313,10 +3966,6 @@
   height: 61px !important;
   transform: scale(0.7);
   transform-origin: top left;
-}
-/* ─── Principles row sizes to its item count (see ServiceDetailV2.css) ─── */
-@media (min-width: 801px) {
-  .v2-principles-grid:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Off-screen sections pause their looping animations (toggled by

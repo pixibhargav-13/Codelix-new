@@ -5,14 +5,11 @@ import { useNavigate, Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import TestimonialSpotlight from "../Shared/TestimonialSpotlight";
-import { Cloud, CalendarCheck, Eye, PlayCircle } from "lucide-react";
+import { Cloud, PlayCircle } from "lucide-react";
 
 /* real project screenshots (same assets the case-study pages use) */
-import workOne from "../Images/work-best-project-one.webp";
-import workTwo from "../Images/work-best-project-two.webp";
 import workThree from "../Images/work-best-project-three.webp";
 import workFour from "../Images/work-best-project-four.webp";
-import workFive from "../Images/work-best-project-five.webp";
 
 
 /* shared with the services page */
@@ -57,20 +54,22 @@ const STATEMENTS = [
 ];
 
 const METHOD = [
-  { n: "01", title: "Project Ideation", time: "2–3 days", body: "We start by listening to your business goals, challenges, and vision. We learn about your target audience, competitors, and the key features you need — before proposing anything." },
-  { n: "02", title: "Planning", time: "3–5 days", body: "We create a detailed project plan — timelines, milestones, deliverables — and finalize scope with you, so we're aligned on objectives before anything is built." },
-  { n: "03", title: "Design", time: "1–2 weeks", body: "High-fidelity designs come next. We work collaboratively to make sure the design aligns with your brand and your users' expectations, not just ours." },
-  { n: "04", title: "Agile Development", time: "2–8 weeks", body: "We build in sprints, shipping functional pieces on a cadence. That keeps the project flexible — adjustments happen as we go, not after the fact." },
-  { n: "05", title: "Testing", time: "1–2 weeks", body: "Before anything ships, we test for functionality, usability, security, and performance against your actual use cases, not a generic checklist." },
-  { n: "06", title: "Deployment", time: "Ongoing", body: "We deploy and stay on for post-launch support, so your team is fully equipped to run it long after we've handed it over." },
+  { n: "01", title: "Project Ideation", time: "2–3 days", body: "Your goals, users and must-have features, before we propose anything." },
+  { n: "02", title: "Planning", time: "3–5 days", body: "Timeline, milestones and scope, agreed with you in writing." },
+  { n: "03", title: "Design", time: "1–2 weeks", body: "High-fidelity screens, reviewed with you until they're signed off." },
+  { n: "04", title: "Agile Development", time: "2–8 weeks", body: "Built in sprints, with working pieces to review as we go." },
+  { n: "05", title: "Testing", time: "1–2 weeks", body: "Functionality, usability, security and performance, on your real use cases." },
+  { n: "06", title: "Deployment", time: "Ongoing", body: "Launch, then post-launch support while your team takes over day to day." },
 ];
 
+/* The three ERP case studies with real figures lead (owner, 12 Dec 2026);
+   two other kinds of project follow so the list isn't ERP-only. */
 const WORK = [
-  { n: "SYS · 01", tag: "Society Management", title: "A Smart Society Management App for Modern Residential Communities", link: "/case-study/smart-society-management-case-study", thumb: workThree },
-  { n: "SYS · 02", tag: "Enterprise ERP", title: "A Custom ERP Solution for Industrial & Financial Workflows", link: "/case-study/erp-case-study", thumb: workTwo },
-  { n: "SYS · 03", tag: "E-Commerce", title: "A High-Performance Platform for Premium Book Collections", link: "/case-study/book-collections-case-study", thumb: workOne },
-  { n: "SYS · 04", tag: "Marketplace", title: "A Feature-Rich Mobile Marketplace for Buying & Selling Cars", link: "/case-study/car-marketplace-case-study", thumb: workFour },
-  { n: "SYS · 05", tag: "Payroll", title: "Custom Payroll Management System — Web & Mobile", link: "/case-study/payroll-case-study", thumb: workFive },
+  { n: "SYS · 01", tag: "Manufacturing ERP · Jamnagar", title: "A brass manufacturing ERP that tracks every kilo, from forging to dispatch", link: "/case-study/parmeshwari-brass-erp", thumb: "/case-studies/parmeshwari/hero-banner.webp" },
+  { n: "SYS · 02", tag: "ERP + Client Portal · Jamnagar", title: "An ERP with a client portal: 550+ orders a year, each tracked from plating to dispatch", link: "/case-study/ishita-industries-client-portal-erp", thumb: "/case-studies/ishita/hero-banner.webp" },
+  { n: "SYS · 03", tag: "Construction ERP · Rajkot", title: "One construction ERP replaced four apps and a tender spreadsheet", link: "/case-study/hitech-construction-erp", thumb: "/case-studies/hitech/hero-banner.webp" },
+  { n: "SYS · 04", tag: "Society Management", title: "A Smart Society Management App for Modern Residential Communities", link: "/case-study/smart-society-management-case-study", thumb: workThree },
+  { n: "SYS · 05", tag: "Marketplace", title: "A Feature-Rich Mobile Marketplace for Buying & Selling Cars", link: "/case-study/car-marketplace-case-study", thumb: workFour },
 ];
 /* Sticky scroll sentences — the reference's signature full-screen moment */
 const SENTENCE_ONE = [
@@ -80,30 +79,6 @@ const SENTENCE_ONE = [
   "SOMEONE PICKS UP WHEN IT BREAKS.",
   "LET THAT BE US.",
 ];
-const SENTENCE_TWO = [
-  "TELL US WHAT YOU NEED.",
-  "WE SCOPE IT HONESTLY.",
-  "BUILD IT PROPERLY.",
-  "SHIP IT ON TIME.",
-  "THEN STAY ON TO SUPPORT IT.",
-];
-
-/* Capability catalogue — mirrors the reference's 84-system map strip 
-   Each card links to the service page that answers it. All eight used to
-   point at /work, which spent eight descriptive anchors on one generic
-   destination and left those service pages with no inbound link from the
-   homepage. */
-const SYSTEMS = [
-  { id: "WEB · 01", cluster: "Web Platforms", title: "Conversion-First Website", path: "/services/web-development", reality: "Most B2B sites are brochures that load slowly and convert nothing. We build for speed budgets and measured conversion." },
-  { id: "APP · 02", cluster: "Mobile Applications", title: "Cross-Platform App", path: "/services/application-development", reality: "Separate iOS and Android builds double your cost and halve your release pace. One codebase, native feel." },
-  { id: "ERP · 03", cluster: "Enterprise Systems", title: "Custom ERP & Workflow", path: "/services/erp-crm-development", reality: "Your operations run on spreadsheets nobody fully understands. We turn that into a system with an owner." },
-  { id: "COM · 04", cluster: "E-Commerce", title: "Storefront & Checkout", path: "/services/e-commerce-solutions", reality: "Carts abandon at checkout because the last three steps were an afterthought. We design backwards from payment." },
-  { id: "AI · 05", cluster: "Applied AI", title: "AI Agents & Automation", path: "/services/ai-development", reality: "Your team retypes the same data between four tools daily. We automate the handoff, not the judgement." },
-  { id: "SaaS · 06", cluster: "Product Engineering", title: "Multi-Tenant SaaS", path: "/services/saas-product-development", reality: "Single-tenant architecture caps your growth at the first enterprise client. We build tenancy in from day one." },
-  { id: "UX · 07", cluster: "Design Systems", title: "UI/UX & Design System", path: "/services/ui-ux-design", reality: "Every new screen looks slightly different because there is no system. We build the component library first." },
-  { id: "INT · 08", cluster: "Integrations", title: "API & Systems Integration", path: "/services/api-development-integration", reality: "Your CRM, accounts, and inventory don't speak. We make them exchange the right data on the right trigger." },
-];
-
 /* the owner's order: ERP and custom software first, then web, app and
    UI/UX, then the rest */
 const SERVICES = [
@@ -123,11 +98,6 @@ const SERVICES = [
    responds it REPLACES this static list (see useTestimonials) rather than
    merging — merging would show each one twice. */
 
-
-const PRINCIPLES = [
-  { key: "Delivered.", icon: CalendarCheck, claim: "Deadlines are commitments, not aspirations.", body: "Every timeline comes from a scoped plan with milestones, so you know the launch date before work starts — and if anything puts it at risk, you hear about it early, not on the day." },
-  { key: "Visible.", icon: Eye, claim: "Nothing about the build stays behind closed doors.", body: "From kickoff to delivery you always know what's happening, why it's happening, and when. Clarity builds trust, and trust is what makes the second project easier than the first." },
-];
 
 const FAQS = [
   { q: "What if I need changes after the project is delivered?", a: "We offer a revision window after delivery for design or functionality tweaks. For ongoing improvements, we recommend our maintenance plan." },
@@ -471,9 +441,9 @@ export default function HomepageV2() {
       { threshold: 0.01, rootMargin: "0px 0px -10% 0px" }
     );
     const sel = [
-      ".v2-method-row", ".v2-work-row", ".v2-principle",
-      ".v2-faq-item", ".v2-deck-shell", ".v2-cta", ".v2-map-card", ".v2-strip",
-      ".v2-heading", ".v2-map-headline", ".v2-label", ".v2-map-label", ".v2-lede",
+      ".v2-method-row", ".v2-work-row",
+      ".v2-faq-item", ".v2-deck-shell", ".v2-cta", ".v2-strip",
+      ".v2-heading", ".v2-label", ".v2-lede",
     ].join(", ");
     rootRef.current.querySelectorAll(sel).forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -575,27 +545,8 @@ export default function HomepageV2() {
       return { el, move, leave };
     });
 
-    // tilt: system-map cards lean slightly toward the cursor in 3D
-    const tilts = Array.from(root.querySelectorAll(".v2-map-card"));
-    const tiltHandlers = tilts.map((el) => {
-      const move = (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(720px) rotateX(${-py * 7}deg) rotateY(${px * 9}deg) translateY(-5px)`;
-      };
-      const leave = () => { el.style.transform = ""; };
-      el.addEventListener("mousemove", move);
-      el.addEventListener("mouseleave", leave);
-      return { el, move, leave };
-    });
-
     return () => {
       magHandlers.forEach(({ el, move, leave }) => {
-        el.removeEventListener("mousemove", move);
-        el.removeEventListener("mouseleave", leave);
-      });
-      tiltHandlers.forEach(({ el, move, leave }) => {
         el.removeEventListener("mousemove", move);
         el.removeEventListener("mouseleave", leave);
       });
@@ -769,52 +720,25 @@ export default function HomepageV2() {
         </div>
       </section>
 
-      {/* ══════════ 4c · SYSTEM MAP strip ══════════ */}
-      <section className="v2-map">
-        <div className="v2-map-header">
-          <div>
-            <div className="v2-map-label">What We Build</div>
-            <h2 className="v2-map-headline">Eight ways we build,<br />all already shipped.</h2>
-          </div>
-          <div>
-            <p className="v2-map-body">
-              We build websites, cross-platform apps, ERPs, storefronts, AI automation, SaaS,
-              design systems, and integrations — each one already shipped for clients.
-            </p>
-            <Link className="v2-map-link" to="/work">See the case studies →</Link>
-          </div>
-        </div>
-        <div className="v2-map-scroll">
-          <div className="v2-map-track">
-            {SYSTEMS.map((s) => (
-              <Link className="v2-map-card" key={s.id} to={s.path}>
-                <span className="v2-map-id">{s.id}</span>
-                <span className="v2-map-cluster">{s.cluster}</span>
-                <h3 className="v2-map-title">{s.title}</h3>
-                <p className="v2-map-reality">{s.reality}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ══════════ 4 · WORK ══════════ */}
       <section className="v2-method-shell" id="work" ref={workSectionRef}>
         <div className="v2-method-head">
           <h2 className="v2-method-heading">Selected Work.</h2>
           <p className="v2-method-lede">
-            Codelix has worked with 75+ clients across society management, enterprise
-            ERP, e-commerce, payroll, and marketplaces. Here are five of the projects.
+            Codelix has worked with 75+ clients across manufacturing, construction,
+            society management and marketplaces. Here are five of the projects,
+            starting with three ERPs and their results.
           </p>
         </div>
         <div className="v2-method-rows">
           {WORK.map((w) => (
-            <div
+            /* a real link, so search engines follow it to the case study */
+            <Link
               className="v2-work-row"
               key={w.n}
+              to={w.link}
               data-thumb={w.thumb}
               data-title={w.title}
-              onClick={() => navigate(w.link)}
             >
               <div className="v2-work-index">{w.n}</div>
               <div>
@@ -822,7 +746,7 @@ export default function HomepageV2() {
                 <div className="v2-work-title">{w.title}</div>
               </div>
               <div className="v2-work-arrow">→</div>
-            </div>
+            </Link>
           ))}
           <div className="v2-work-more">
             <Link className="v2-btn" to="/work">View all work →</Link>
@@ -855,9 +779,8 @@ export default function HomepageV2() {
         <div className="v2-method-head">
           <h2 className="v2-method-heading">Our Method.</h2>
           <p className="v2-method-lede">
-            Our method is six steps: ideation, planning, design, agile development,
-            testing, and deployment. It starts with what your business actually
-            needs — not a proposal template.
+            Six steps, from ideation to deployment, each with a timeframe you
+            know before work starts.
           </p>
         </div>
         <div className="v2-method-rows">
@@ -900,25 +823,6 @@ export default function HomepageV2() {
           ))}
         </div>
       </section>
-
-      {/* ══════════ 7 · PRINCIPLES ══════════ */}
-      <section className="v2-section v2-section--void v2-principles-section" id="principles">
-        <p className="v2-label">Our Principles</p>
-        <h2 className="v2-heading">Two commitments that govern every project we take.</h2>
-        <div className="v2-principles-grid">
-          {PRINCIPLES.map((p) => (
-            <div className="v2-principle" key={p.key}>
-              <div className="v2-principle-icon"><p.icon /></div>
-              <div className="v2-principle-key">{p.key}</div>
-              <div className="v2-principle-claim">{p.claim}</div>
-              <div className="v2-principle-body">{p.body}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════════ 8b · SCROLL SENTENCE (light) ══════════ */}
-      <ScrollSentence words={SENTENCE_TWO} tone="light" />
 
       {/* ══════════ 9 · FAQ ══════════ */}
       <FaqSection faqs={FAQS} />
