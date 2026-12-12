@@ -10,7 +10,7 @@ import "./TeamHeroVisual.css";
 const STATS = [
   { value: "75+", label: "Clients served" },
   { value: "11", label: "Industries served" },
-  { value: "2", label: "Founders — zero layers" },
+  { value: "48h", label: "Proposal turnaround" },
   { value: "24h", label: "Response time" },
 ];
 
@@ -111,7 +111,7 @@ export default function TeamHeroVisual() {
       </svg>
 
       {/* Bottom tag */}
-      <span className="thv-tag">FOUNDER-LED · NO MIDDLEMEN · FULL TRANSPARENCY</span>
+      <span className="thv-tag">SENIOR-LED · DIRECT ACCESS · FULL TRANSPARENCY</span>
     </div>
   );
 }
