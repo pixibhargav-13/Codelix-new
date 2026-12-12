@@ -17,6 +17,7 @@ import {
   Atom, Server, Code2, Brain, Smartphone, Apple, Layers, Bot, ShoppingBag, Globe, TabletSmartphone,
   Triangle, Hexagon, Coffee, FileCode2, Database, Newspaper, Container, ShieldCheck, PenTool,
 } from "lucide-react";
+import { HIRE_HOURLY, HIRE_MONTHLY } from "../../lib/pricingBands.js";
 
 const RAW = [
   {
@@ -604,8 +605,8 @@ export const hireRoleBySlug = (slug) => RAW.find((r) => r.slug === slug);
 /* Shared across every role because they are company facts, not per-stack
    claims: how an engagement can be set up and how it starts. */
 export const ENGAGEMENT_MODELS = [
-  { title: "Dedicated developer", meta: "Monthly", body: "A full-time developer working only on your product, in your tools and stand-ups. Best for ongoing work and a long backlog." },
-  { title: "Team extension", meta: "Monthly", body: "Several developers — plus design or QA if needed — added alongside your in-house team, reporting to your lead." },
+  { title: "Dedicated developer", meta: `From ${HIRE_MONTHLY}`, body: "A full-time developer working only on your product, in your tools and stand-ups. Best for ongoing work and a long backlog." },
+  { title: "Team extension", meta: `From ${HIRE_HOURLY} per developer`, body: "Several developers — plus design or QA if needed — added alongside your in-house team, reporting to your lead." },
   { title: "Fixed-scope project", meta: "Fixed price", body: "A defined piece of work with a written scope, price and timeline agreed before anything is built." },
 ];
 

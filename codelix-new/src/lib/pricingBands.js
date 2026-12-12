@@ -13,6 +13,21 @@ export const BASE_ESTIMATES = {
   Support: ["$500 - $1,500 / mo", "$1,500 - $4,000 / mo", "Custom Retainer"],
 };
 
+/* Dedicated developers: the published starting rate (owner, 12 Dec 2026,
+   "from $20 per hour", the way Bacancy shows it). Every hire page, the hire
+   hub, the dedicated-teams estimate, /pricing and the schema read it from
+   here, so changing the number here changes it everywhere. */
+export const HIRE_RATE = { hourly: 20, hoursPerMonth: 160, currency: "USD" };
+const usd = (n) => `$${n.toLocaleString("en-US")}`;
+export const HIRE_HOURLY = `${usd(HIRE_RATE.hourly)}/hour`; // "$20/hour"
+export const HIRE_MONTHLY = `${usd(HIRE_RATE.hourly * HIRE_RATE.hoursPerMonth)}/month`; // "$3,200/month"
+/* schema.org price for a Service node: from $20 per hour */
+export const HIRE_OFFER = {
+  "@type": "Offer",
+  priceCurrency: HIRE_RATE.currency,
+  priceSpecification: { "@type": "UnitPriceSpecification", price: HIRE_RATE.hourly, priceCurrency: HIRE_RATE.currency, unitText: "HOUR", description: "Starting rate for a dedicated developer" },
+};
+
 export const COMPLEXITY = [
   "Simple (MVP / Foundation)",
   "Standard (Core product / Redesign)",
