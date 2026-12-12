@@ -3172,8 +3172,23 @@
     gap: 24px;
   }
 
+  /* the section already has --pad-x on each side; the quote's own extra
+     side padding left a narrow column of short lines on phones */
   .v2-quote-spotlight {
     padding-top: 56px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* <blockquote> carries the browser's default 40px side margins */
+  .v2-quote-spotlight-item {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .v2-quote-spotlight-item p {
+    font-size: 20px;
+    line-height: 1.45;
   }
 }
 
