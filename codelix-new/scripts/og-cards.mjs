@@ -184,6 +184,13 @@ const BRANDED = [
     sub: "For mills, processors and garment units",
   },
   {
+    route: "/products/modulerse", key: "modulerse", accent: "#5b8cff",
+    logo: "modulerse-mark.png", logoHeight: 64, chip: true,
+    eyebrow: "Custom ERP for every industry",
+    headline: "One ERP, built around your business.",
+    sub: "A Codelix product",
+  },
+  {
     route: "/products/aanganone", key: "aanganone", accent: "#4ecb9c",
     logo: "Aanganone.webp", logoHeight: 74, chip: true,
     eyebrow: "Society & Community Management",

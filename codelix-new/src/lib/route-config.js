@@ -45,7 +45,7 @@ export function getGeneratedRoutes() {
      ErpV2/erpData.js (not imported here: it pulls in images, and this file
      is loaded under plain Node by ssg-build). */
   const erpRoutes = ["construction", "brass", "manufacturing", "ceramic", "textile"].map((s) => `/products/codelix-erp/${s}`);
-  const productRoutes = ["/products/audytee", "/products/aanganone", "/products/codelix-erp", ...erpRoutes];
+  const productRoutes = ["/products/audytee", "/products/modulerse", "/products/aanganone", "/products/codelix-erp", ...erpRoutes];
   /* blog posts and case studies all live in Supabase: ssg-build adds
      their routes from the rows it fetches */
   const hireRoutes = HIRE_SLUGS.map((slug) => `/hire-developers/${slug}`);

@@ -199,7 +199,7 @@ export default function ProductDetailV2() {
                 </Link>
                 {p.website && (
                   <a className="v2-hero-secondary" href={p.website} target="_blank" rel="noopener noreferrer">
-                    <span className="v2-hero-secondary-label">Visit {p.website.replace("https://", "")}</span>
+                    <span className="v2-hero-secondary-label">Visit {p.website.replace(/^https?:\/\/(www\.)?/, "")}</span>
                     <ExternalLink size={14} strokeWidth={2} />
                   </a>
                 )}
@@ -343,8 +343,8 @@ export default function ProductDetailV2() {
       {p.features && (
         <section className="v2-section pd2-features">
           <div className="v2-container">
-            <span className="v2-label pd2-reveal">Everything Inside</span>
-            <h2 className="v2-heading pd2-reveal">{p.features.reduce((a, g) => a + g.items.length, 0)} features across {p.features.length} categories.</h2>
+            <span className="v2-label pd2-reveal">{p.featuresLabel || "Everything Inside"}</span>
+            <h2 className="v2-heading pd2-reveal">{p.featuresHeading || `${p.features.reduce((a, g) => a + g.items.length, 0)} features across ${p.features.length} categories.`}</h2>
             {p.features.map((group) => (
               <div className="pd2-feature-group pd2-reveal" key={group.group}>
                 <h3>{group.group}</h3>

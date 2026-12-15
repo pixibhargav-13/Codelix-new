@@ -137,6 +137,7 @@ export const RELATED_READING = {
   "/services/cloud-solutions-migration": [POST.saasOnPrem],
   "/products/audytee": [POST.caPms],
   "/products/aanganone": [POST.societySoftware],
+  "/products/modulerse": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp],
 };
 
 /* Hire pages for the technologies a service is built with, taken from each

@@ -442,7 +442,11 @@ function proseProblems(content) {
     if (open !== close) out.push(`unbalanced brackets (${open} "(" vs ${close} ")"): ${JSON.stringify(b.slice(0, 60))}`);
   }
   /* products the site no longer lists; promote what the Products menu shows */
-  if (/4bitx/i.test(content)) out.push("mentions 4bitx, which the site no longer lists; use Codelix Custom ERP (https://www.codelixitsolutions.com/products/codelix-erp) instead");
+  const useModulerse = "use Modulerse (https://www.codelixitsolutions.com/products/modulerse) instead";
+  if (/4bitx/i.test(content)) out.push(`mentions 4bitx, which the site no longer lists; ${useModulerse}`);
+  /* Modulerse replaced Codelix Custom ERP in the Products menu (Dec 2026) */
+  if (/Codelix (Custom )?ERP/i.test(content)) out.push(`names Codelix Custom ERP, which the site no longer lists; ${useModulerse}`);
+  if (/\/products\/codelix-erp/i.test(content)) out.push(`links /products/codelix-erp, which the site no longer lists; ${useModulerse}`);
   return out;
 }
 
