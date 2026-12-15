@@ -63,6 +63,7 @@ Dedicated developers from the Ahmedabad team, hired monthly, as a team extension
 Software Codelix designs, builds and runs itself, alongside client work.
 
 - [Audytee](https://www.codelixitsolutions.com/products/audytee): Practice management software for chartered accountant (CA) firms — clients, tasks, compliance calendar, invoicing and billing. Live at https://audytee.com. Plans: Starter ₹499/month, Professional ₹1,999/month, Business ₹4,999/month, all plus GST.
+- [Modulerse](https://www.codelixitsolutions.com/products/modulerse): Custom ERP by Codelix, built around each business from 14 modules (sales, CRM, inventory, production, purchase, finance, HR & payroll, QC, job work, projects & BOQ, tenders, portals, approvals), for 21 industries. Works with Tally. https://www.modulerse.com
 - [Codelix Custom ERP](https://www.codelixitsolutions.com/products/codelix-erp): ERP for Indian construction companies and manufacturers, on web and a mobile app, with industry editions:
   - [Construction](https://www.codelixitsolutions.com/products/codelix-erp/construction): for government tender contractors and private builders. 12 modules: tenders and EMD, projects (BOQ, billing, progress), tasks, procurement with supplier rate comparison, equipment (owned or rented), payroll with selfie attendance, accounts and GST (GSTR-1, GSTR-3B), approvals, audit log, contacts library, roles and multi-company settings, dashboard.
   - [Brass](https://www.codelixitsolutions.com/products/codelix-erp/brass): for brass, forging, casting, plating and export units. 15 modules: orders, stock by weight, purchase, job work with chitthi, forging, casting, scrap, chrome and plating, carton-wise packing, export documents, GST billing with reminders, CRM, client portal, payroll from face attendance, cashflow, plus an owner's dashboard.
@@ -171,4 +172,4 @@ Projects Codelix has delivered: the problem, the build, and the outcome.
 - Legal name: Codelix IT Solutions Pvt Ltd, a software company founded in 2024. Headquarters in Ahmedabad and an office in Jamnagar, Gujarat, India; works with clients in India and abroad.
 - Founders: Manas Vadodaria (CEO) and Kushal Mungalpara (Co-Founder).
 - Engagements: fixed-scope projects with a written quote, milestone billing, monthly maintenance plans, and dedicated developers.
-- Own products (three): Audytee (practice management for CA firms), Codelix Custom ERP (one ERP with construction, manufacturing, brass, ceramic and textile editions), AanganOne (society management app).
+- Own products (three): Audytee (practice management for CA firms), Modulerse (custom ERP for every industry, https://www.modulerse.com), AanganOne (society management app).

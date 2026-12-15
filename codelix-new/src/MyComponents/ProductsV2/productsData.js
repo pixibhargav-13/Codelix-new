@@ -12,12 +12,17 @@ import {
   UsersRound, FolderCog, HardHat, Brain,
   QrCode, ShieldAlert, CreditCard, Megaphone, MessagesSquare,
   Wrench, ParkingSquare, BookUser,
+  ShoppingCart, Boxes, ClipboardCheck, ChartPie, Waypoints, FolderKanban, FilePen, Stamp,
+  Anvil, Shirt, Grid2x2, Pill, Recycle, TestTubeDiagonal, Wheat, Sofa, Car,
+  Warehouse, Store, Truck, School, HeartPulse, Hotel, Layers,
 } from "lucide-react";
 
 import audyteeLogo from "../Images/Audity.svg";
 import fourBitxLogo from "../Images/4bitX.svg";
 import aanganOneLogo from "../Images/Aanganone.webp";
-import { ERP_MENU } from "../ErpV2/erpData";
+import modulerseLogo from "../Images/modulerse-mark.png";
+
+const MODULERSE_URL = "https://www.modulerse.com";
 
 export const PRODUCTS = [
   {
@@ -254,6 +259,132 @@ export const PRODUCTS = [
     ],
   },
 
+  /* copy from the Modulerse site's own content (D:\Website\Modulerse\content:
+     site.ts, modules.ts, industries.ts, home.ts, pages.ts) */
+  {
+    slug: "modulerse",
+    seoTitle: "Modulerse: Custom ERP Built Around Your Business | Codelix",
+    keywords: "Modulerse, custom ERP, ERP software India, ERP for manufacturing, ERP for construction, textile ERP, ceramic ERP, brass ERP, ERP with Tally integration, GST e-invoice ERP, ERP software Ahmedabad",
+    seoDescription:
+      "Modulerse is a custom ERP by Codelix: sales, inventory, production, finance, HR and more, designed around how your business works. Works with Tally.",
+    name: "Modulerse",
+    logo: modulerseLogo,
+    badge: "Custom ERP for every industry",
+    tagline: "One ERP, built around your business.",
+    status: "Live",
+    website: MODULERSE_URL,
+    email: "sales@modulerse.com",
+    accent: "#5b8cff",
+    headline: "One ERP, built around your business.",
+    sub: "Sales, inventory, production, finance, HR and more, designed around how your business works. Works with Tally.",
+    stats: [
+      { value: "14", label: "Modules" },
+      { value: "21", label: "Industries" },
+      { value: "75+", label: "Codelix clients" },
+    ],
+    problem: {
+      label: "The Problem",
+      heading: "Your numbers live in four places that never agree.",
+      body: "Modulerse puts orders, stock, production, accounts and people in one system, live.",
+      points: [
+        { icon: FileText, title: "Excel sheets", body: "Every plant, site or department keeps its own file, and no two of them agree." },
+        { icon: MessageCircle, title: "WhatsApp groups", body: "Orders, bills, rates and approvals get lost somewhere in the chat." },
+        { icon: ClipboardList, title: "Paper registers", body: "Attendance, stock and material counted by hand, with no record of who changed what." },
+        { icon: Layers, title: "Disconnected software", body: "Accounts in one app, payroll in another, so stock, billing and GST never quite match." },
+      ],
+    },
+    modules: [
+      { n: "01", title: "Sales", icon: ShoppingCart, body: "Every order from booking to dispatch, with invoices made from the order." },
+      { n: "02", title: "CRM", icon: Handshake, body: "Every enquiry on one board, so no follow-up is forgotten." },
+      { n: "03", title: "Inventory", icon: Boxes, body: "Live stock in every godown, by piece, kg, batch or lot." },
+      { n: "04", title: "Production", icon: Cog, body: "BOM, work orders and WIP by stage, with delays flagged early." },
+      { n: "05", title: "Purchase", icon: ClipboardCheck, body: "Supplier rates compared side by side before you raise the PO." },
+      { n: "06", title: "Finance & Accounts", icon: Landmark, body: "Your books next to your operations, with GST that matches the work done." },
+      { n: "07", title: "HR & Payroll", icon: Wallet, body: "Attendance flows straight into salary. Nobody counts days by hand." },
+      { n: "08", title: "Quality Control", icon: ShieldCheck, body: "Rejection, breakage and scrap recorded at every stage, so cost is real." },
+      { n: "09", title: "Reports & Dashboards", icon: ChartPie, body: "The whole company on one screen, and any report in one click." },
+      { n: "10", title: "Job Work", icon: Waypoints, body: "Every kilo with a job worker or plater, accounted for, with net pay worked out." },
+      { n: "11", title: "Projects & BOQ", icon: FolderKanban, body: "Every site's BOQ, progress, material and money, live." },
+      { n: "12", title: "Tenders & EMD", icon: FilePen, body: "From shortlisting a tender to winning it, with every EMD rupee tracked." },
+      { n: "13", title: "Client & Vendor Portals", icon: UsersRound, body: "Customers order and track on their own. Vendors accept POs on theirs." },
+      { n: "14", title: "Approvals & Audit", icon: Stamp, body: "Nothing moves without a yes, and every change is on record." },
+    ],
+    /* industries, shown through the grouped-features section */
+    featuresLabel: "Industries",
+    featuresHeading: "21 industries. One core, their own modules.",
+    features: [
+      { group: "Manufacturing", items: [
+        { icon: Factory, title: "Manufacturing", body: "BOM, work orders, WIP and multi-godown stock for SME factories." },
+        { icon: Anvil, title: "Brass & Metal Parts", body: "Stock by weight, forging, plating and job work, packing and export papers." },
+        { icon: Shirt, title: "Textile", body: "Lot-wise yarn and fabric, stages from weaving to stitching, job workers on a portal." },
+        { icon: Grid2x2, title: "Ceramic", body: "Batches to the kiln, stock by shade and grade, breakage and dealer dispatch." },
+        { icon: Wrench, title: "Engineering & Fabrication", body: "Job-wise costing, drawings, machine time and outsourced operations." },
+        { icon: Package, title: "Packaging", body: "Job cards by size and print, reel and board stock, wastage per order." },
+        { icon: Pill, title: "Pharma", body: "Batch and expiry tracking, QC release before dispatch, full audit trail." },
+        { icon: Recycle, title: "Plastics & Polymers", body: "Moulds, machine shots, regrind and scrap, batch-wise raw material." },
+        { icon: TestTubeDiagonal, title: "Chemicals", body: "Batch formulas, tank and drum stock, safety documents with every dispatch." },
+        { icon: Wheat, title: "Food Processing", body: "Recipes and batches, expiry-first dispatch, distributor orders." },
+        { icon: Sofa, title: "Furniture", body: "Made-to-order specs, carpentry and polish stages, delivery and fitting." },
+        { icon: Car, title: "Auto Components", body: "Customer schedules, line rejection, inspection records per lot." },
+      ]},
+      { group: "Projects, trade & logistics", items: [
+        { icon: HardHat, title: "Construction", body: "Tenders and EMD, every site's BOQ and billing, equipment and site attendance." },
+        { icon: Building2, title: "Real Estate", body: "Unit inventory and bookings, payment plans, demand letters and broker commissions." },
+        { icon: Warehouse, title: "Trading & Distribution", body: "Multi-godown stock, dealer orders, credit limits and collections." },
+        { icon: Store, title: "Retail", body: "Stock across stores, billing at the counter, transfers and reorders." },
+        { icon: Truck, title: "Logistics & Transport", body: "Trips and lorry receipts, vehicle and fuel costs, driver advances." },
+      ]},
+      { group: "Institutions & services", items: [
+        { icon: School, title: "Schools", body: "Admissions, fees, attendance, exams and report cards, with a parent app." },
+        { icon: GraduationCap, title: "Colleges & Institutes", body: "Admissions, fees and scholarships, exams and results, hostel and library." },
+        { icon: HeartPulse, title: "Healthcare", body: "Pharmacy and consumables stock, purchase approvals, staff shifts and payroll." },
+        { icon: Hotel, title: "Hotels & Hospitality", body: "Rooms and bookings, banquets, housekeeping and kitchen stock." },
+      ]},
+    ],
+    howItWorks: [
+      { title: "Free consultation", body: "We learn how your business runs today: plants or sites, teams, and where the numbers get lost. No sales pressure." },
+      { title: "Process mapping", body: "We map your real workflow, your words and your approval ladder, then send the modules, timeline and a written quote." },
+      { title: "Design & build", body: "We design every screen around your people and build module by module. You see it working early, not just at the end." },
+      { title: "Go-live & training", body: "We move your data from Tally, Excel or old software, check every figure, and train owners, office and floor staff." },
+      { title: "Ongoing support", body: "We stay on through an annual support plan: help, GST rule updates, fixes and monitoring." },
+    ],
+    compare: {
+      heading: "Why Modulerse",
+      body: "Modulerse against ready-made ERP software and the usual Tally-plus-Excel setup.",
+      cols: ["Modulerse", "Off-the-shelf ERP", "Tally + Excel"],
+      rows: [
+        { label: "Built around your process", vals: ["yes", "no", "no"] },
+        { label: "Your words on screen (chitthi, peti, BOQ)", vals: ["yes", "no", "partial"] },
+        { label: "Easy for shop-floor staff", vals: ["yes", "partial", "no"] },
+        { label: "Stock by kg, lot or batch", vals: ["yes", "partial", "no"] },
+        { label: "Works with Tally", vals: ["yes", "partial", "yes"] },
+        { label: "Deployed on your own server", vals: ["yes", "partial", "yes"] },
+        { label: "Full database access", vals: ["yes", "no", "partial"] },
+        { label: "Real-time owner dashboard", vals: ["yes", "yes", "no"] },
+      ],
+    },
+    /* facts from the Modulerse content: industries marked proven, integrations, moving-day checks */
+    traction: {
+      points: [
+        "Live ERP clients in construction, manufacturing, brass, textile and ceramic",
+        "Syncs with Tally through its XML interface, so your accountant keeps using it",
+        "GST e-invoice and e-way bill made from the same order and dispatch",
+        "Runs on your own server, with full database access",
+        "Web app for the office, mobile app for floor and site staff, on the same live data",
+        "On one recent data move: 58,596 checks, zero mismatches",
+      ],
+    },
+    faq: [
+      { q: "Is Modulerse a ready-made product or custom software?", a: "Custom. We start from a proven set of modules, then design and build the ERP around how your business works: your stages, your units, your words and your approval ladder." },
+      { q: "Do we have to take every module?", a: "No. Start with the modules that hurt most today, usually inventory or sales, and add the rest once they are in daily use." },
+      { q: "Does it replace Tally?", a: "It can. Modulerse has its own Finance & Accounts module with GST returns, e-invoice and e-way bill. If your accountant prefers Tally, keep it: Modulerse syncs with Tally so your books stay in step." },
+      { q: "Where does our data live?", a: "On your own server. You get full domain access and full database access, so your data is always yours." },
+      { q: "How long does it take to go live?", a: "Typically 4 to 12 weeks, depending on how many modules you take, how complex your workflow is and how much data we move across." },
+      { q: "How much does Modulerse cost?", a: "There is no fixed price list, because every Modulerse is built around one business. After a free consultation you get a written proposal with the modules, timeline and a clear quote. After go-live, an annual maintenance plan, typically 15 to 20% of the setup cost, covers support, GST updates, bug fixes and monitoring." },
+      { q: "Does it work on mobile?", a: "Yes. Office teams use the web app; floor and site staff use the mobile app for attendance, bill scans and approvals, on the same live data." },
+    ],
+  },
+
   {
     slug: "aanganone",
     seoTitle: "AanganOne: Society & Apartment Management App",
@@ -348,11 +479,12 @@ export const productBySlug = (slug) => PRODUCTS.find((p) => p.slug === slug);
    this order. 4bitx is left out on purpose for now: its page stays live at
    /products/4bitx (it's still in PRODUCTS above), it just isn't listed
    anywhere. To list it again, add productBySlug("4bitx") back here.
-   Codelix ERP has its own pages (ErpV2), so it is listed with the menu card
-   from erpData.js, which also carries its editions. */
+   Modulerse replaced Codelix ERP here (Dec 2026); the /products/codelix-erp
+   pages stay live, unlisted. To list it again, import ERP_MENU from
+   ../ErpV2/erpData and add it back. */
 export const LISTED_PRODUCTS = [
   productBySlug("audytee"),
-  ERP_MENU,
+  productBySlug("modulerse"),
   // productBySlug("4bitx"),
   productBySlug("aanganone"),
 ];
