@@ -73,6 +73,12 @@ export default function FooterV2() {
           </p>
         </div>
         <div className="v2-footer-card">
+          <h3>Ahmedabad (Satellite)</h3>
+          <p className="v2-footer-card-addr">
+            605, Shivalik Shilp 2, Opp. ITC Narmada, Near Keshav Baug, Judges Bungalow Road, Satellite, Ahmedabad, Gujarat — 380015
+          </p>
+        </div>
+        <div className="v2-footer-card">
           <h3>Jamnagar</h3>
           <p className="v2-footer-card-addr">
             A-9, Bhakti Yog, Mehulnagar Telephone Ex., Jamnagar, Gujarat — 361006
@@ -90,14 +96,12 @@ export default function FooterV2() {
           </a>
           <Link className="v2-footer-card-strong" to="/careers">View openings →</Link>
         </div>
+        {/* general and sales share one card so the grid stays 3 x 2 */}
         <div className="v2-footer-card">
-          <h3>General</h3>
+          <h3>General &amp; Sales</h3>
           <a className="v2-footer-card-strong" href="mailto:info@codelixitsolutions.com">
             info@codelixitsolutions.com
           </a>
-        </div>
-        <div className="v2-footer-card">
-          <h3>For Sales</h3>
           <a className="v2-footer-card-strong" href="mailto:sales@codelixitsolutions.com">
             sales@codelixitsolutions.com
           </a>
