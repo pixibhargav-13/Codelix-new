@@ -78,7 +78,7 @@ const PROCESS = [
    the site's own schema and pages */
 const PAGE_FAQS = [
   { q: "What does Codelix IT Solutions do?", a: "We build custom software, websites, mobile apps, ERP and CRM systems, and AI features for businesses in India and abroad, with a fixed written quote before work starts." },
-  { q: "Where is Codelix based?", a: "Our headquarters is in Ahmedabad: A-1308, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad 380015. We also have an office in Jamnagar: A-9, Bhakti Yog, Mehulnagar Telephone Ex., Jamnagar 361006. We work Monday to Saturday, 10:00–19:00 IST." },
+  { q: "Where is Codelix based?", a: "Our headquarters is in Ahmedabad: A-1308, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad 380015. We also have a second Ahmedabad office at 605, Shivalik Shilp 2, Opp. ITC Narmada, Near Keshav Baug, Judges Bungalow Road, Satellite, Ahmedabad 380015, and an office in Jamnagar: A-9, Bhakti Yog, Mehulnagar Telephone Ex., Jamnagar 361006. We work Monday to Saturday, 10:00–19:00 IST." },
   { q: "When was Codelix founded?", a: "In 2024, as Codelix IT Solutions Pvt Ltd." },
   { q: "Who leads Codelix?", a: "Manas Vadodaria (CEO) and Kushal Mungalpara (Co-Founder). Every engagement starts and ends with them." },
   { q: "Does Codelix build its own products?", a: "Yes: Codelix ERP for construction, manufacturing, brass, ceramic and textile businesses, Audytee for CA firms, and AanganOne for housing societies." },
