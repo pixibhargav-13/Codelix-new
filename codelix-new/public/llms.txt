@@ -2,7 +2,7 @@
 
 > Codelix IT Solutions is a software development company based in Ahmedabad, Gujarat, India, building AI-powered web, app, and SaaS solutions with world-class UI/UX design. 75+ clients served.
 
-Contact: Sales@codelixitsolutions.com · +91 9998263282 · Headquarters: A-1308, PNTC — Times Of India Press Road, Vejalpur, Ahmedabad, Gujarat 380015, India · Satellite office: 605, Shivalik Shilp 2, Opp. ITC Narmada, Near Keshav Baug, Judges Bungalow Road, Satellite, Ahmedabad, Gujarat 380015, India · Jamnagar office: A-9, Bhakti Yog, Mehulnagar Telephone Ex., Jamnagar, Gujarat 361006, India
+Contact: Sales@codelixitsolutions.com · +91 9998263282 · Headquarters: A-1308, PNTC — Times Of India Press Road, Vejalpur, Ahmedabad, Gujarat 380015, India · Jamnagar office: A-9, Bhakti Yog, Mehulnagar Telephone Ex., Jamnagar, Gujarat 361006, India
 
 Hours: Monday to Saturday, 10:00–19:00 IST. Closed Sunday.
 
@@ -169,7 +169,7 @@ Projects Codelix has delivered: the problem, the build, and the outcome.
 
 ## Facts
 
-- Legal name: Codelix IT Solutions Pvt Ltd, a software company founded in 2024. Headquarters in Ahmedabad, a second Ahmedabad office in Satellite, and an office in Jamnagar, Gujarat, India; works with clients in India and abroad.
+- Legal name: Codelix IT Solutions Pvt Ltd, a software company founded in 2024. Headquarters in Ahmedabad and an office in Jamnagar, Gujarat, India; works with clients in India and abroad.
 - Founders: Manas Vadodaria (CEO) and Kushal Mungalpara (Co-Founder).
 - Engagements: fixed-scope projects with a written quote, milestone billing, monthly maintenance plans, and dedicated developers.
 - Own products (three): Audytee (practice management for CA firms), Modulerse (custom ERP for every industry, https://www.modulerse.com), AanganOne (society management app).
