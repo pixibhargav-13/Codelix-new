@@ -233,7 +233,7 @@ export default function ContactV2() {
                 </a>
                 <span className="contact-quick-link">
                   <MapPin size={15} strokeWidth={1.7} />
-                  <span>Ahmedabad (HQ) · Jamnagar</span>
+                  <span>Ahmedabad (HQ) · Ahmedabad (Satellite) · Jamnagar</span>
                 </span>
                 {/* the hours the LocalBusiness schema declares, now on the page */}
                 <span className="contact-quick-link">

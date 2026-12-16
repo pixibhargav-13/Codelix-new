@@ -599,9 +599,10 @@ export const DEEP_DIVES = {
       id: "visit",
       label: "Visit Or Call",
       question: "Where is the Codelix office, and when can you reach us?",
-      answer: "Codelix IT Solutions Pvt Ltd has its headquarters at A-1308, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad, Gujarat 380015, and an office at A-9, Bhakti Yog, Mehulnagar Telephone Ex., Jamnagar, Gujarat 361006. We work Monday to Saturday, 10:00 to 19:00 IST. Call or email in those hours, or send the form any time; we reply within one business day and send a written proposal within 48 hours of the first call.",
+      answer: "Codelix IT Solutions Pvt Ltd has its headquarters at A-1308, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad, Gujarat 380015, an Ahmedabad office at 605, Shivalik Shilp 2, Opp. ITC Narmada, Near Keshav Baug, Judges Bungalow Road, Satellite, Ahmedabad, Gujarat 380015, and an office at A-9, Bhakti Yog, Mehulnagar Telephone Ex., Jamnagar, Gujarat 361006. We work Monday to Saturday, 10:00 to 19:00 IST. Call or email in those hours, or send the form any time; we reply within one business day and send a written proposal within 48 hours of the first call.",
       points: [
         { title: "Ahmedabad (HQ)", body: "A-1308, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad, Gujarat 380015." },
+        { title: "Ahmedabad (Satellite)", body: "605, Shivalik Shilp 2, Opp. ITC Narmada, Near Keshav Baug, Judges Bungalow Road, Satellite, Ahmedabad, Gujarat 380015." },
         { title: "Jamnagar", body: "A-9, Bhakti Yog, Mehulnagar Telephone Ex., Jamnagar, Gujarat 361006." },
         { title: "Hours", body: "Monday to Saturday, 10:00–19:00 IST. That overlaps the UK and European morning and the Gulf working day; US teams get a fixed call slot." },
         { title: "Phone and email", body: "+91 99982 63282 · sales@codelixitsolutions.com", links: [{ label: "Call", href: "tel:+919998263282" }, { label: "Email", href: "mailto:sales@codelixitsolutions.com" }] },
