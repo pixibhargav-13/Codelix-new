@@ -33,6 +33,13 @@ const withRate = (desc) => {
   return desc.length + add.length <= 160 ? desc + add : desc;
 };
 
+/* the rate as the title's tail ("... in India | From $20/hour"): GSC (Sep-Dec
+   2026) showed these pages at positions 4-10 with almost no clicks */
+const titleWithRate = (title) => {
+  const t = `${title.split(" | ")[0]} | From ${HIRE_HOURLY}`;
+  return t.length <= 60 ? t : title;
+};
+
 const MODEL_ICONS = [UserRound, Users, FileSignature];
 const STEP_ICONS = [Phone, FileText, UserCheck, PlayCircle];
 
@@ -81,7 +88,7 @@ export default function HireDeveloperDetailV2() {
   return (
     <div className="v2" ref={rootRef}>
       <SEO
-        title={role.seoTitle}
+        title={titleWithRate(role.seoTitle)}
         ogTitle={`${role.title} — Codelix IT Solutions`}
         description={withRate(role.seoDescription)}
         keywords={role.keywords}
