@@ -20,6 +20,9 @@ const LEADERSHIP = [
   { name: "Kushal Mungalpara", initials: "K", photo: kushalImg, title: "Co-Founder", bio: "Works alongside Manas turning visionary ideas into shipped systems — hands-on across the technical and delivery side of every Codelix engagement.", linkedin: "https://www.linkedin.com/in/kushal-mungalpara-60805227b/" },
 ];
 
+/* owner asked (Dec 2026) to hide the Leadership section for now; set true to bring it back */
+const SHOW_LEADERSHIP = false;
+
 const HOW_WE_LEAD = [
   { key: "Direct", icon: Compass, claim: "Senior oversight on every project.", body: "A founder reviews the scope, the architecture and every release, so decisions don't get lost between layers of management." },
   { key: "Accountable", icon: Users, claim: "One accountable lead on every project.", body: "Every project has a named lead and a founder who signs off. If it ships under Codelix, someone senior is directly accountable for it." },
@@ -117,9 +120,11 @@ export default function TeamV2() {
                   <span>Work with us</span>
                   <i className="v2-btn-arrow">→</i>
                 </Link>
-                <a className="v2-hero-secondary" href="#leadership">
-                  <span className="v2-hero-secondary-label">Meet the founders</span>
-                </a>
+                {SHOW_LEADERSHIP && (
+                  <a className="v2-hero-secondary" href="#leadership">
+                    <span className="v2-hero-secondary-label">Meet the founders</span>
+                  </a>
+                )}
               </div>
             </div>
 
@@ -132,7 +137,7 @@ export default function TeamV2() {
       </header>
 
       {/* ══════════ 2 · LEADERSHIP ══════════ */}
-      <section className="v2-section v2-section--void" id="leadership">
+      {SHOW_LEADERSHIP && <section className="v2-section v2-section--void" id="leadership">
         <p className="v2-label">Leadership</p>
         <h2 className="v2-heading">Leadership that stays close to every project.</h2>
         <div className="team-lead-grid">
@@ -181,7 +186,7 @@ export default function TeamV2() {
             </article>
           ))}
         </div>
-      </section>
+      </section>}
 
 
       {/* ══════════ 3 · HOW WE LEAD ══════════ */}
