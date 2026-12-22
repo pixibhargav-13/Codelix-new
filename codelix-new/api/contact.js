@@ -282,6 +282,11 @@ export default async function handler(req, res) {
   if (!d.name || !d.email) {
     return res.status(400).json({ error: "Please provide at least a name and an email address." });
   }
+  /* It becomes the notification's Reply-To, so it must be one plain address */
+  d.email = String(d.email).trim();
+  if (d.email.length > 254 || !/^[^\s@<>(),;:"\\]+@[^\s@<>(),;:"\\]+\.[^\s@<>(),;:"\\]+$/.test(d.email)) {
+    return res.status(400).json({ error: "Please check your email address and try again." });
+  }
 
   if (formType === "booking") {
     const dt = isoDate(d.bookingDateIso);
