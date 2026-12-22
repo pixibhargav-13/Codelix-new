@@ -125,7 +125,7 @@ export default function BlogV2() {
             <Search size={16} strokeWidth={1.8} aria-hidden="true" />
             <input
               type="text"
-              placeholder="Search articles…"
+              placeholder="Search articles…" aria-label="Search articles"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setVisibleCount(9); }}
             />

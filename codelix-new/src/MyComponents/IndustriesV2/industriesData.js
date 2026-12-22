@@ -20,8 +20,8 @@ export const INDUSTRIES = [
     faqs: [
       { q: "Can the software pull data from our machines and weighbridges?", a: "Usually, yes. Where a machine, controller or weighbridge can export data or exposes an API, we read from it directly instead of having someone re-type readings. We check what each machine supports on the first call." },
       { q: "Does it handle GST e-invoicing and e-way bills?", a: "Yes. Since 1 August 2023, e-invoicing applies to businesses whose aggregate turnover exceeded ₹5 crore in any financial year from 2017-18, and the ERP generates e-invoices and e-way bills with each dispatch." },
-      { q: "Can we keep Tally for accounts?", a: "Yes. Codelix ERP includes accounting and GST, but it can also connect to Tally through its XML interface if your accountant prefers to stay on Tally." },
-      { q: "How long does it take to go live?", a: "Codelix ERP typically goes live in 4 to 12 weeks, depending on modules, workflow and data migration. A fully custom ERP is rolled out module by module over 3 to 6 months." },
+      { q: "Can we keep Tally for accounts?", a: "Yes. Modulerse, our custom ERP, includes accounting and GST, but it can also connect to Tally through its XML interface if your accountant prefers to stay on Tally." },
+      { q: "How long does it take to go live?", a: "Modulerse, our custom ERP, typically goes live in 4 to 12 weeks, depending on modules, workflow and data migration. A company-wide ERP is rolled out module by module over 3 to 6 months." },
     ],
     seoTitle: "Manufacturing Software Development in India | Codelix",
     h1: "Manufacturing Software Development Company in India",

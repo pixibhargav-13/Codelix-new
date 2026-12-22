@@ -58,14 +58,13 @@ const PAGE = {
   /* the page that ranks for "ERP company in Ahmedabad" searches */
   erpAhmedabad: { label: "ERP development company in Ahmedabad", path: "/best-erp-development-company-in-ahmedabad", body: "Our ERP work for businesses in Ahmedabad and Gujarat." },
   customSoftware: { label: "Custom software development", path: "/services/custom-software-development", body: "Internal tools, workflows and platforms built for your process." },
-  /* Codelix ERP is the ERP product; /products/4bitx redirects to its
-     overview page */
-  codelixErp: { label: "Codelix Custom ERP", path: "/products/codelix-erp", body: "Our own ERP, with editions for construction, manufacturing, brass, ceramic and textile." },
+  /* Modulerse is the ERP product; the Codelix ERP editions are linked here only
+     from the two ERP case studies */
+  modulerse: { label: "Modulerse, our custom ERP", path: "/products/modulerse", body: "14 modules for 21 industries, built around how your business works." },
   erpBrass: { label: "Codelix ERP for brass", path: "/products/codelix-erp/brass", body: "Our ERP edition for brass forging, casting, plating and export units." },
   erpConstruction: { label: "Codelix ERP for construction", path: "/products/codelix-erp/construction", body: "Our ERP edition for tender contractors and builders." },
   csParmeshwari: { label: "Case study: brass manufacturing ERP", path: "/case-study/parmeshwari-brass-erp", body: "The ERP that runs both factory floors of a Jamnagar brass fittings maker." },
   csHitech: { label: "Case study: construction ERP", path: "/case-study/hitech-construction-erp", body: "Tenders, sites, payroll and accounts for a Rajkot contractor, in one system." },
-  erpManufacturing: { label: "Codelix Custom ERP for manufacturing", path: "/products/codelix-erp/manufacturing", body: "Our own manufacturing ERP, with GST e-invoice and e-way bills." },
   manufacturing: { label: "Software for manufacturing", path: "/industries/manufacturing", body: "Production, inventory and dispatch systems for factories." },
   hireHub: { label: "Hire dedicated developers", path: "/hire-developers", body: "Developers by technology, full-time on your product." },
   dedicatedTeams: { label: "Dedicated development teams", path: "/services/dedicated-development-teams", body: "A managed team of developers, design and QA for a long roadmap." },
@@ -98,7 +97,7 @@ export const HIRE_GUIDES = {
 
 export const RELATED_READING = {
   "/services/custom-software-development": [POST.customCost, POST.timeline, POST.customVsOts, POST.chooseAhmedabad, POST.saasOnPrem, PAGE.erp, PAGE.calculator],
-  "/industries/manufacturing": [PAGE.erpManufacturing, PAGE.erp, POST.tally],
+  "/industries/manufacturing": [PAGE.modulerse, PAGE.erp, POST.tally],
   "/products/codelix-erp": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp, POST.brassErp, POST.ceramicErp, POST.textileErp, POST.gstChecklist, PAGE.erp],
   "/products/codelix-erp/construction": [PAGE.csHitech, POST.constructionErp, POST.erpCost, POST.customVsOts, PAGE.erp],
   "/products/codelix-erp/manufacturing": [POST.manufacturingErp, POST.b2bPortal, POST.tally, POST.erpCost, PAGE.manufacturing],
@@ -126,9 +125,9 @@ export const RELATED_READING = {
   "/industries/e-commerce": [POST.ecomCost, POST.ecomPlatforms, POST.rule14b, PAGE.hireShopify],
   "/industries/food-beverages": [POST.ecomCost, PAGE.erp],
   "/industries/fintech": [PAGE.customSoftware, POST.dpdp],
-  "/industries/real-estate-construction": [POST.constructionErp, PAGE.erp, PAGE.codelixErp],
+  "/industries/real-estate-construction": [POST.constructionErp, PAGE.erp, PAGE.modulerse],
   "/services/ui-ux-design": [POST.uxConversions, POST.designSystems, POST.pwa],
-  "/services/erp-crm-development": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.brassErp, POST.ceramicErp, POST.constructionErp, POST.textileErp, POST.b2bPortal, POST.crmSmb, POST.inventorySmb, PAGE.codelixErp],
+  "/services/erp-crm-development": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.brassErp, POST.ceramicErp, POST.constructionErp, POST.textileErp, POST.b2bPortal, POST.crmSmb, POST.inventorySmb, PAGE.modulerse],
   /* the two ERP case studies link back to their editions */
   "/case-study/parmeshwari-brass-erp": [PAGE.erpBrass, POST.brassErp, PAGE.erp],
   "/case-study/hitech-construction-erp": [PAGE.erpConstruction, POST.constructionErp, PAGE.erp],
@@ -137,7 +136,7 @@ export const RELATED_READING = {
   "/services/cloud-solutions-migration": [POST.saasOnPrem],
   "/products/audytee": [POST.caPms],
   "/products/aanganone": [POST.societySoftware],
-  "/products/modulerse": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp],
+  "/products/modulerse": [PAGE.csParmeshwari, PAGE.csHitech, POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp, POST.brassErp, POST.ceramicErp, POST.textileErp, PAGE.erp],
 };
 
 /* Hire pages for the technologies a service is built with, taken from each

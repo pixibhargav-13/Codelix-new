@@ -190,7 +190,7 @@ export default function SitemapV2() {
             <Search size={16} strokeWidth={1.8} aria-hidden="true" />
             <input
               type="text"
-              placeholder="Search pages…"
+              placeholder="Search pages…" aria-label="Search pages"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
