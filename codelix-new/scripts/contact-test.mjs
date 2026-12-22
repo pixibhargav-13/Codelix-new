@@ -84,5 +84,10 @@ noSourceColumn = false; inserted = []; process.env.HR_RECEIVER = "h@example.test
 await call("POST", { formType: "careers", name: "T", email: "t@example.test", leadSource: { first: touch } });
 assert.equal("lead_source" in inserted[0], false, "job applications carry no lead source");
 
+// the email becomes the Reply-To header, so only one plain address gets through
+const mail = (email) => call("POST", { formType: "contact", name: "T", email }).then((r) => r[0]);
+for (const good of ["t@example.test", " first.last+tag@mail.example.co.in ", "o'neil@example.test"]) assert.equal(await mail(good), 200, good);
+for (const bad of ["nope", "a@b", "a@example.test, b@example.test", "x <a@example.test>", "a@example.test\r\nBcc: b@example.test", "a".repeat(250) + "@example.test", { x: 1 }]) assert.equal(await mail(bad), 400, String(bad).slice(0, 40));
+
 db.close();
 console.log("contact-test: all passed");
