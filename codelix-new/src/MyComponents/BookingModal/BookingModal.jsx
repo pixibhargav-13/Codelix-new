@@ -48,6 +48,7 @@ export default function BookingModal({ openOnMount = false }) {
   const lenis = useLenis();
   /* first field touched in this opening of the popup: the booking form was started */
   const started = useRef(false);
+  const dialogRef = useRef(null);
   const markStarted = () => {
     if (started.current) return;
     started.current = true;
@@ -129,6 +130,19 @@ export default function BookingModal({ openOnMount = false }) {
     };
   }, [isOpen, lenis]);
 
+  /* Keyboard users land in the popup, can leave with Escape, and go back to the link they used */
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement;
+    dialogRef.current?.focus();
+    const onKey = (e) => { if (e.key === "Escape") setIsOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      opener?.focus?.({ preventScroll: true });
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   // Calendar logic
@@ -190,11 +204,11 @@ export default function BookingModal({ openOnMount = false }) {
     return (
       <div className="booking-calendar">
         <div className="booking-cal-controls">
-          <button type="button" onClick={handlePrevMonth}><ChevronLeft size={20} /></button>
+          <button type="button" aria-label="Previous month" onClick={handlePrevMonth}><ChevronLeft size={20} /></button>
           <span>
             {currentMonth.toLocaleString('default', { month: 'long', year: 'numeric' })}
           </span>
-          <button type="button" onClick={handleNextMonth}><ChevronRight size={20} /></button>
+          <button type="button" aria-label="Next month" onClick={handleNextMonth}><ChevronRight size={20} /></button>
         </div>
         <div className="booking-cal-grid">
           {headers}
@@ -270,8 +284,8 @@ export default function BookingModal({ openOnMount = false }) {
   return (
     <div className="booking-modal-overlay" data-lenis-prevent="true">
       <div className="booking-modal-backdrop" onClick={() => setIsOpen(false)}></div>
-      <div className="booking-modal-content">
-        <button className="booking-modal-close" onClick={() => setIsOpen(false)}>
+      <div className="booking-modal-content" ref={dialogRef} role="dialog" aria-modal="true" aria-label="Book a consultation" tabIndex={-1} style={{ outline: "none" }}>
+        <button className="booking-modal-close" aria-label="Close" onClick={() => setIsOpen(false)}>
           <X size={24} />
         </button>
 
@@ -355,8 +369,8 @@ export default function BookingModal({ openOnMount = false }) {
                 <input type="text" name="_hp" tabIndex={-1} autoComplete="off"
                   aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }} />
                 <div className="booking-input-group">
-                  <label>Full Name *</label>
-                  <input 
+                  <label htmlFor="booking-name">Full Name *</label>
+                  <input id="booking-name" autoComplete="name" 
                     type="text" 
                     required 
                     placeholder="Rahul Sharma"
@@ -366,8 +380,8 @@ export default function BookingModal({ openOnMount = false }) {
                 </div>
                 
                 <div className="booking-input-group">
-                  <label>Work Email *</label>
-                  <input 
+                  <label htmlFor="booking-email">Work Email *</label>
+                  <input id="booking-email" autoComplete="email" 
                     type="email" 
                     required 
                     placeholder="rahul@company.com"
@@ -377,8 +391,8 @@ export default function BookingModal({ openOnMount = false }) {
                 </div>
 
                 <div className="booking-input-group">
-                  <label>Phone Number *</label>
-                  <input 
+                  <label htmlFor="booking-phone">Phone Number *</label>
+                  <input id="booking-phone" autoComplete="tel" 
                     type="tel" 
                     required 
                     placeholder="+91 98765 43210"
@@ -388,8 +402,8 @@ export default function BookingModal({ openOnMount = false }) {
                 </div>
 
                 <div className="booking-input-group">
-                  <label>Company</label>
-                  <input 
+                  <label htmlFor="booking-company">Company</label>
+                  <input id="booking-company" autoComplete="organization" 
                     type="text" 
                     placeholder="Company Name"
                     value={formData.company}
@@ -398,8 +412,8 @@ export default function BookingModal({ openOnMount = false }) {
                 </div>
 
                 <div className="booking-input-group">
-                  <label>Service *</label>
-                  <select 
+                  <label htmlFor="booking-service">Service *</label>
+                  <select id="booking-service" 
                     value={formData.service}
                     onChange={e => setFormData({...formData, service: e.target.value})}
                     required
@@ -414,8 +428,8 @@ export default function BookingModal({ openOnMount = false }) {
 
                 {formData.service === "Other" && (
                   <div className="booking-input-group">
-                    <label>Please specify the service *</label>
-                    <input 
+                    <label htmlFor="booking-customService">Please specify the service *</label>
+                    <input id="booking-customService" 
                       type="text" 
                       required 
                       placeholder="e.g., Custom Development"
@@ -426,8 +440,8 @@ export default function BookingModal({ openOnMount = false }) {
                 )}
 
                 <div className="booking-input-group">
-                  <label>What would you like to discuss?</label>
-                  <textarea 
+                  <label htmlFor="booking-message">What would you like to discuss?</label>
+                  <textarea id="booking-message" 
                     rows={4} 
                     placeholder="Briefly describe your project or challenge..."
                     value={formData.message}
@@ -453,7 +467,7 @@ export default function BookingModal({ openOnMount = false }) {
               </div>
               <h2>Booking Confirmed</h2>
               <p>You're all set for <strong>{formatDate(selectedDate)}</strong> at <strong>{selectedTime}</strong>.</p>
-              <p className="booking-success-sub">A calendar invitation has been sent to {formData.email || "your email"}.</p>
+              <p className="booking-success-sub">Our team has your booking and will contact you at {formData.email} before the call.</p>
               <button className="booking-done-btn" onClick={() => setIsOpen(false)}>
                 Done
               </button>
