@@ -35,10 +35,15 @@ export function useCaseStudies() {
           console.error("Supabase case_studies fetch error:", error);
           return;
         }
-        setStudies(withLocal((data || []).map((r) => caseStudyFromRow(localMedia(r)))));
+        const rows = (data || []).map((r) => caseStudyFromRow(localMedia(r)));
+        /* the study the page came with stays even if the list lacks it:
+           Googlebot can answer this read from an older cache (useBlogPosts) */
+        const inHand = (initialContext?.caseStudies || []).filter((cs) => !cs.partial && !rows.some((r) => r.slug === cs.slug));
+        setStudies(withLocal([...inHand, ...rows]));
       })
       .catch(() => { if (active) setLoading(false); });
     return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return { studies, loading };
