@@ -93,6 +93,10 @@ export function useBlogPosts({ contentFor } = {}) {
           const open = fromSupabase.find((p) => p.slug === contentFor);
           const inHand = posts.find((p) => p.slug === contentFor && p.content != null);
           if (open && inHand) open.content = inHand.content;
+          /* Googlebot answers this read from its cache, so the list can be
+             older than the post. Dropping the post then showed NotFound, and
+             its noindex kept five new posts out of Google (Dec 2026). */
+          else if (inHand) fromSupabase.push(inHand);
           else if (open) {
             const { data: rows } = await selectRows("blog_posts", { select: "content", eq: { slug: contentFor, published: true } });
             if (!active) return;
