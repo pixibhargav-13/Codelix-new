@@ -6,7 +6,6 @@ export const BASE_ESTIMATES = {
   Web: ["$1,500 - $5,000", "$5,000 - $10,000", "$10,000 - $25,000"],
   App: ["$5,000 - $15,000", "$15,000 - $35,000", "Above $35,000"],
   UI: ["$2,000 - $5,000", "$5,000 - $12,000", "$12,000 - $25,000"],
-  Ecom: ["$3,000 - $8,000", "$8,000 - $20,000", "Above $20,000"],
   Enterprise: ["$10,000 - $25,000", "$25,000 - $60,000", "Above $60,000"],
   AI: ["$5,000 - $15,000", "$15,000 - $40,000", "Above $40,000"],
   Data: ["$4,000 - $10,000", "$10,000 - $25,000", "Above $25,000"],
@@ -55,19 +54,11 @@ export const COST_FAMILIES = [
     ],
   },
   {
-    key: "Ecom", label: "E-commerce store", service: "E-Commerce Solutions", path: "/services/e-commerce-solutions",
-    sizes: [
-      "A Shopify or WooCommerce store with your products, payments and shipping set up.",
-      "A custom store with ERP or inventory sync, coupons, GST invoices and a mobile-first checkout.",
-      "A multi-vendor marketplace or high-volume store with custom integrations.",
-    ],
-  },
-  {
-    key: "Enterprise", label: "ERP, CRM or custom software", service: "Enterprise Software Solutions", path: "/services/erp-crm-development",
+    key: "Enterprise", label: "CRM or custom software", service: "Custom Software Development", path: "/services/custom-software-development",
     sizes: [
       "One or two modules, such as inventory or a sales CRM, replacing spreadsheets.",
       "A multi-module system — sales, purchase, inventory, accounts — with roles and reports.",
-      "A company-wide ERP with production, multiple branches, integrations and GST e-invoicing.",
+      "A company-wide system with production, multiple branches, integrations and GST e-invoicing.",
     ],
   },
   {

@@ -1,4 +1,4 @@
-import { Wrench, ShieldCheck, Activity, Users2, Clock, AlertTriangle, Server, RefreshCw, GitBranch, TrendingUp, Headphones, Bell, Search, Globe, Smartphone, Palette, ShoppingCart, Code2, Sparkles, BarChart3, Check, FileText, FileCode2, Store, Rocket, GraduationCap, Building2, HeartPulse } from "lucide-react";
+import { Wrench, ShieldCheck, Activity, Users2, Clock, AlertTriangle, Server, RefreshCw, GitBranch, TrendingUp, Headphones, Bell, Search, Globe, Smartphone, Code2, Sparkles, BarChart3, Check, FileText, FileCode2, Store, Rocket, GraduationCap, Building2, HeartPulse } from "lucide-react";
 import { Link } from "react-router-dom";
 
 /* reusing the same generic stack icons already used on other service pages
@@ -71,13 +71,11 @@ const COMPARE_ROWS = [
 
 /* cross-sell to the rest of the catalogue */
 const OTHER_SERVICES = [
-  { icon: Globe, n: "01", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
-  { icon: Smartphone, n: "02", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
-  { icon: Palette, n: "03", title: "UI/UX & Product Design", body: "UX research, wireframes, prototypes, design systems, and accessibility.", path: "/services/ui-ux-design" },
-  { icon: ShoppingCart, n: "04", title: "E-Commerce Solutions", body: "Custom stores, B2B commerce platforms, marketplaces, and payment integrations.", path: "/services/e-commerce-solutions" },
-  { icon: Code2, n: "05", title: "Enterprise Software Solutions", body: "ERP, CRM, workflow automation, legacy modernization, and integrations.", path: "/services/custom-software-development" },
-  { icon: Sparkles, n: "06", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
-  { icon: BarChart3, n: "07", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
+  { icon: Sparkles, n: "01", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
+  { icon: BarChart3, n: "02", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
+  { icon: Code2, n: "03", title: "Custom Software Development", body: "CRM, API integrations, and legacy modernization.", path: "/services/custom-software-development" },
+  { icon: Smartphone, n: "04", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
+  { icon: Globe, n: "05", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
 ];
 
 /* what's included */
@@ -148,7 +146,7 @@ const PAGE = {
   estRange: [1, 1.35, 0], // [low x, high x, minimum weeks]
   name: "Support & Managed Services",
   answer: "Codelix IT Solutions provides software maintenance and managed IT services from Ahmedabad, India: uptime monitoring, security patching, performance tuning and dedicated engineering capacity. Onboarding takes about a week, starts with a codebase audit, and runs on a monthly contract with no lock-in.",
-  status: "Service 08 · Support & Managed Services",
+  status: "Service 06 · Support & Managed Services",
   h1: "Software Maintenance & Managed IT Services",
   heroLine: "Ongoing support that",
   heroAccent: "keeps things running.",

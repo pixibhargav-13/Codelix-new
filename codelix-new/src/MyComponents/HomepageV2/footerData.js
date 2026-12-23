@@ -9,14 +9,13 @@ export const FOOTER_SERVICE_KEYWORDS = [
   { label: "Web Development", path: "/services/web-development", blurb: "Modern websites and web applications tailored to your business needs." },
   { label: "Application Development", path: "/services/application-development", blurb: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch." },
   { label: "UI/UX & Product Design", path: "/services/ui-ux-design", blurb: "UX research, wireframes, prototypes, design systems, and accessibility." },
-  { label: "E-Commerce Solutions", path: "/services/e-commerce-solutions", blurb: "Custom stores, B2B commerce platforms, marketplaces, and payment integrations." },
-  { label: "Enterprise Software Solutions", path: "/services/custom-software-development", blurb: "ERP, CRM, workflow automation, legacy modernization, and integrations." },
+  { label: "Custom Software Development", path: "/services/custom-software-development", blurb: "CRM, API integrations, and legacy modernization." },
   { label: "AI & Automation Solutions", path: "/services/ai-development", blurb: "AI agents, chatbots, generative AI, and workflow automation that works." },
   { label: "Data Analytics & Business Intelligence", path: "/services/data-analytics", blurb: "Dashboards, reporting, data visualization, and predictive analytics." },
   { label: "Support & Managed Services", path: "/services/support-managed-services", blurb: "Ongoing maintenance, technical support, and dedicated team augmentation." },
 ];
 
-/* 18 additional service pages — dedicated pages exist for each (see
+/* 16 additional service pages — dedicated pages exist for each (see
    ServiceDetailV2/additionalServicesData.js + AdditionalServiceDetailV2.jsx)
    but per the brief they're surfaced only from the footer, not the main
    nav dropdown or the ServicesV2 grid. */
@@ -25,13 +24,11 @@ export const FOOTER_MORE_SERVICES = [
   { label: "Cloud Solutions & Migration", path: "/services/cloud-solutions-migration" },
   { label: "API Development & Integration", path: "/services/api-development-integration" },
   { label: "Workflow Automation", path: "/services/workflow-automation" },
-  { label: "ERP & CRM Development", path: "/services/erp-crm-development" },
+  { label: "CRM Development", path: "/services/crm-development" },
   { label: "AI Agent Development", path: "/services/ai-agent-development" },
   { label: "Generative AI Solutions", path: "/services/generative-ai-solutions" },
   { label: "Cloud Infrastructure Services", path: "/services/cloud-infrastructure-services" },
   { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" },
-  { label: "Marketplace Development", path: "/services/marketplace-development" },
-  { label: "Payment Integration Services", path: "/services/payment-integration-services" },
   { label: "Legacy System Modernization", path: "/services/legacy-system-modernization" },
   { label: "Business Intelligence Solutions", path: "/services/business-intelligence-solutions" },
   { label: "Predictive Analytics", path: "/services/predictive-analytics" },
@@ -41,11 +38,8 @@ export const FOOTER_MORE_SERVICES = [
   { label: "Dedicated Development Teams", path: "/services/dedicated-development-teams" },
 ];
 
-/* single merged, alphabetised list for the footer's "Services" strip —
-   all 8 core services plus all 18 additional ones in one arranged row,
-   instead of two separate rows. The nav dropdown and ServicesV2 grid
-   still use FOOTER_SERVICE_KEYWORDS on its own (unchanged, blurbs intact,
-   core 8 only) — this combined list is footer-only. */
+/* every service page, alphabetised: the sitemap page, the form dropdowns,
+   breadcrumbs and schema. The footer shows FOOTER_SERVICES instead. */
 export const FOOTER_ALL_SERVICES = [...FOOTER_SERVICE_KEYWORDS, ...FOOTER_MORE_SERVICES]
   .map(({ label, path }) => ({ label, path }))
   .sort((a, b) => a.label.localeCompare(b.label));
@@ -68,45 +62,9 @@ export const FOOTER_INDUSTRY_KEYWORDS = [
   { label: "Travel & Hospitality", path: "/industries/travel-hospitality" },
 ];
 
+/* the owner's order. UI/UX sits inside app and web development; ERP is
+   sold as Modulerse, under Products */
 export const NAVBAR_SERVICES_HIERARCHY = [
-  {
-    title: "Web Development",
-    path: "/services/web-development",
-    items: [
-      { label: "Performance Optimization", path: "/services/performance-optimization" }
-    ]
-  },
-  {
-    title: "Application Development",
-    path: "/services/application-development",
-    items: [
-      { label: "SaaS Product Development", path: "/services/saas-product-development" }
-    ]
-  },
-  {
-    title: "UI/UX & Product Design",
-    path: "/services/ui-ux-design",
-    items: [
-      { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }
-    ]
-  },
-  {
-    title: "E-Commerce Solutions",
-    path: "/services/e-commerce-solutions",
-    items: [
-      { label: "Marketplace Development", path: "/services/marketplace-development" },
-      { label: "Payment Integration Services", path: "/services/payment-integration-services" }
-    ]
-  },
-  {
-    title: "Enterprise Software Solutions",
-    path: "/services/custom-software-development",
-    items: [
-      { label: "ERP & CRM Development", path: "/services/erp-crm-development" },
-      { label: "API Development & Integration", path: "/services/api-development-integration" },
-      { label: "Legacy System Modernization", path: "/services/legacy-system-modernization" }
-    ]
-  },
   {
     title: "AI & Automation Solutions",
     path: "/services/ai-development",
@@ -126,6 +84,33 @@ export const NAVBAR_SERVICES_HIERARCHY = [
     ]
   },
   {
+    title: "Custom Software Development",
+    path: "/services/custom-software-development",
+    items: [
+      { label: "CRM Development", path: "/services/crm-development" },
+      { label: "API Development & Integration", path: "/services/api-development-integration" },
+      { label: "Legacy System Modernization", path: "/services/legacy-system-modernization" }
+    ]
+  },
+  {
+    title: "Application Development",
+    path: "/services/application-development",
+    items: [
+      { label: "SaaS Product Development", path: "/services/saas-product-development" },
+      { label: "UI/UX & Product Design", path: "/services/ui-ux-design" },
+      { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }
+    ]
+  },
+  {
+    title: "Web Development",
+    path: "/services/web-development",
+    items: [
+      { label: "Performance Optimization", path: "/services/performance-optimization" },
+      { label: "UI/UX & Product Design", path: "/services/ui-ux-design" },
+      { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }
+    ]
+  },
+  {
     title: "Support & Managed Services",
     path: "/services/support-managed-services",
     items: [
@@ -136,6 +121,12 @@ export const NAVBAR_SERVICES_HIERARCHY = [
     ]
   }
 ];
+
+/* the footer's "Services" strip: the menu's services in the menu's order, each
+   page once (UI/UX sits under two groups) */
+export const FOOTER_SERVICES = NAVBAR_SERVICES_HIERARCHY
+  .flatMap(({ title, path, items }) => [{ label: title, path }, ...items])
+  .filter((s, i, all) => all.findIndex((x) => x.path === s.path) === i);
 
 /* the per-technology hire pages (HireDevelopersV2/hireDevelopersData.js).
    Footer and sitemap are what give them internal links from every page;

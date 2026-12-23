@@ -1,4 +1,4 @@
-import { LayoutDashboard, Code2, Gauge, Layers, ShieldCheck, Workflow, Wrench, Check, FileSpreadsheet, Clock, Puzzle, Repeat, Users2, AlertOctagon, Building2, Store, Rocket, Factory, HeartPulse, Landmark, BookOpen, Palette, Globe, Smartphone, ShoppingCart, Sparkles, BarChart3, LifeBuoy } from "lucide-react";
+import { LayoutDashboard, Code2, Gauge, Layers, ShieldCheck, Workflow, Wrench, Check, FileSpreadsheet, Clock, Puzzle, Repeat, Users2, AlertOctagon, Building2, Store, Rocket, Factory, HeartPulse, Landmark, BookOpen, Globe, Smartphone, Sparkles, BarChart3, LifeBuoy } from "lucide-react";
 import { Link } from "react-router-dom";
 
 /* custom-software-specific stack subset — pulled from the same real stack
@@ -73,13 +73,11 @@ const COMPARE_ROWS = [
 
 /* cross-sell to the rest of the catalogue */
 const OTHER_SERVICES = [
-  { icon: Globe, n: "01", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
-  { icon: Smartphone, n: "02", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
-  { icon: Palette, n: "03", title: "UI/UX & Product Design", body: "UX research, wireframes, prototypes, design systems, and accessibility.", path: "/services/ui-ux-design" },
-  { icon: ShoppingCart, n: "04", title: "E-Commerce Solutions", body: "Custom stores, B2B commerce platforms, marketplaces, and payment integrations.", path: "/services/e-commerce-solutions" },
-  { icon: Sparkles, n: "06", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
-  { icon: BarChart3, n: "07", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
-  { icon: LifeBuoy, n: "08", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
+  { icon: Sparkles, n: "01", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
+  { icon: BarChart3, n: "02", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
+  { icon: Smartphone, n: "04", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
+  { icon: Globe, n: "05", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
+  { icon: LifeBuoy, n: "06", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
 ];
 
 /* what's actually included */
@@ -149,7 +147,7 @@ const PAGE = {
   estRange: [0.85, 1.25, 3], // [low x, high x, minimum weeks]
   name: "Custom Software Development",
   answer: "Codelix IT Solutions is a custom software development company in Ahmedabad, India. We build custom systems and internal tools around your exact workflow, instead of bending your process to fit someone else's product. A typical project takes 4–14 weeks, starts with a discovery call and includes support after launch.",
-  status: "Service 05 · Custom Software Development",
+  status: "Service 03 · Custom Software Development",
   h1: "Custom Software Development Company in India",
   heroLine: "Software built around",
   heroAccent: "how you actually work.",

@@ -5,7 +5,7 @@ import { StructuredData } from "../../components/StructuredData";
 import { useParams, Link } from "react-router-dom";
 import {
   Check, XCircle, FileCheck2, Layers3, Timer, KeyRound,
-  Globe, Smartphone, PenTool, ShoppingCart, Code2, Sparkles, BarChart3,
+  Globe, Smartphone, PenTool, Code2, Sparkles, BarChart3,
 } from "lucide-react";
 import FooterV2 from "../Shared/FooterV2";
 import NavbarV2 from "../Shared/NavbarV2";
@@ -37,7 +37,6 @@ const SERVICE_INFO = {
   "Web Development": { icon: Globe, path: "/services/web-development", body: "The public-facing or client-facing surface — built for speed and clarity, not just to look finished in a demo." },
   "Application Development": { icon: Smartphone, path: "/services/application-development", body: "The mobile or SaaS layer, when the work needs to live beyond a browser tab." },
   "UI/UX Design": { icon: PenTool, path: "/services/ui-ux-design", body: "The interface work, done before code — so the build doesn't get redesigned halfway through." },
-  "E-Commerce Solutions": { icon: ShoppingCart, path: "/services/e-commerce-solutions", body: "The storefront and checkout layer, engineered around conversion and reliability under real traffic." },
   "Custom Software Development": { icon: Code2, path: "/services/custom-software-development", body: "The system underneath — internal tools, workflows, or a backend built around how you actually operate." },
   "AI Development": { icon: Sparkles, path: "/services/ai-development", body: "AI features scoped to a real question in this workflow, not bolted on for the sake of a feature list." },
   "Data Analytics": { icon: BarChart3, path: "/services/data-analytics", body: "The reporting and dashboard layer, built on data your team can actually trust." },

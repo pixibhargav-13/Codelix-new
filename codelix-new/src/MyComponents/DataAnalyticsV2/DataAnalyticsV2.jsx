@@ -1,4 +1,4 @@
-import { PenTool, Search, Eye, Smartphone, Palette, Check, HelpCircle, MousePointerClick, RefreshCw, Users2, Building2, Store, Rocket, HeartPulse, Landmark, BookOpen, Globe, ShoppingCart, Code2, Sparkles, BarChart3, PieChart, Database, Network, Clock, LifeBuoy } from "lucide-react";
+import { PenTool, Search, Eye, Smartphone, Check, HelpCircle, MousePointerClick, RefreshCw, Users2, Building2, Store, Rocket, HeartPulse, Landmark, BookOpen, Globe, Code2, Sparkles, BarChart3, PieChart, Database, Network, Clock, LifeBuoy } from "lucide-react";
 import { Link } from "react-router-dom";
 
 /* Data Analytics-specific tool logos */
@@ -73,13 +73,11 @@ const COMPARE_ROWS = [
 
 /* cross-sell to the rest of the catalogue */
 const OTHER_SERVICES = [
-  { icon: Globe, n: "01", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
-  { icon: Smartphone, n: "02", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
-  { icon: Palette, n: "03", title: "UI/UX & Product Design", body: "UX research, wireframes, prototypes, design systems, and accessibility.", path: "/services/ui-ux-design" },
-  { icon: ShoppingCart, n: "04", title: "E-Commerce Solutions", body: "Custom stores, B2B commerce platforms, marketplaces, and payment integrations.", path: "/services/e-commerce-solutions" },
-  { icon: Code2, n: "05", title: "Enterprise Software Solutions", body: "ERP, CRM, workflow automation, legacy modernization, and integrations.", path: "/services/custom-software-development" },
-  { icon: Sparkles, n: "06", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
-  { icon: LifeBuoy, n: "08", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
+  { icon: Sparkles, n: "01", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
+  { icon: Code2, n: "03", title: "Custom Software Development", body: "CRM, API integrations, and legacy modernization.", path: "/services/custom-software-development" },
+  { icon: Smartphone, n: "04", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
+  { icon: Globe, n: "05", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
+  { icon: LifeBuoy, n: "06", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
 ];
 
 /* what's included */
@@ -150,7 +148,7 @@ const PAGE = {
   estRange: [1, 1.35, 0], // [low x, high x, minimum weeks]
   name: "Data Analytics",
   answer: "Codelix IT Solutions builds data analytics and business intelligence systems from Ahmedabad, India: automated data pipelines, a central data warehouse and dashboards that give you one source of truth. A typical project takes 2–8 weeks, starts with a data audit and includes support after handoff.",
-  status: "Service 07 · Data Analytics",
+  status: "Service 02 · Data Analytics",
   h1: "Data Analytics & Business Intelligence Services",
   heroLine: "Turn raw data into",
   heroAccent: "clarity and action.",

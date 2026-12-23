@@ -422,6 +422,7 @@ export default function BookingModal({ openOnMount = false }) {
                     {FOOTER_ALL_SERVICES.map(s => (
                       <option key={s.label} value={s.label}>{s.label}</option>
                     ))}
+                    <option value="Modulerse (custom ERP)">Modulerse (custom ERP)</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>

@@ -54,7 +54,7 @@ export const POST = {
   laravelReasons: { label: "5 reasons to choose Laravel", path: "/blog/top-5-reasons-to-choose-laravel-for-faster-web-app-development", body: "Why Laravel speeds up PHP web apps, and when another framework fits better." },
 };
 const PAGE = {
-  erp: { label: "ERP & CRM development", path: "/services/erp-crm-development", body: "Custom ERP and CRM built around how your business runs." },
+  crm: { label: "CRM development", path: "/services/crm-development", body: "A custom CRM built around how your sales team works." },
   /* the page that ranks for "ERP company in Ahmedabad" searches */
   erpAhmedabad: { label: "ERP development company in Ahmedabad", path: "/best-erp-development-company-in-ahmedabad", body: "Our ERP work for businesses in Ahmedabad and Gujarat." },
   customSoftware: { label: "Custom software development", path: "/services/custom-software-development", body: "Internal tools, workflows and platforms built for your process." },
@@ -96,10 +96,10 @@ export const HIRE_GUIDES = {
 };
 
 export const RELATED_READING = {
-  "/services/custom-software-development": [POST.customCost, POST.timeline, POST.customVsOts, POST.chooseAhmedabad, POST.saasOnPrem, PAGE.erp, PAGE.calculator],
-  "/industries/manufacturing": [PAGE.modulerse, PAGE.erp, POST.tally],
-  "/products/codelix-erp": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp, POST.brassErp, POST.ceramicErp, POST.textileErp, POST.gstChecklist, PAGE.erp],
-  "/products/codelix-erp/construction": [PAGE.csHitech, POST.constructionErp, POST.erpCost, POST.customVsOts, PAGE.erp],
+  "/services/custom-software-development": [POST.customCost, POST.timeline, POST.customVsOts, POST.chooseAhmedabad, POST.saasOnPrem, PAGE.modulerse, PAGE.calculator],
+  "/industries/manufacturing": [PAGE.modulerse, POST.tally, POST.manufacturingErp],
+  "/products/codelix-erp": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp, POST.brassErp, POST.ceramicErp, POST.textileErp, POST.gstChecklist, PAGE.modulerse],
+  "/products/codelix-erp/construction": [PAGE.csHitech, POST.constructionErp, POST.erpCost, POST.customVsOts, PAGE.modulerse],
   "/products/codelix-erp/manufacturing": [POST.manufacturingErp, POST.b2bPortal, POST.tally, POST.erpCost, PAGE.manufacturing],
   "/products/codelix-erp/brass": [PAGE.csParmeshwari, POST.brassErp, POST.tally, POST.erpCost, PAGE.manufacturing],
   "/products/codelix-erp/ceramic": [POST.ceramicErp, POST.tally, POST.erpCost, PAGE.manufacturing],
@@ -110,7 +110,6 @@ export const RELATED_READING = {
   "/pricing": [POST.webCost, POST.appCost, POST.ecomCost, POST.erpCost, POST.customCost, POST.chatbotCost],
   "/software-development-cost-calculator": [POST.webCost, POST.appCost, POST.ecomCost, POST.erpCost, POST.customCost],
   "/services/web-development": [POST.webCost, POST.laravelNode, POST.endToEnd, POST.digitalPresence, POST.wordpressAdvanced, POST.pwa, POST.webMaintenance, PAGE.calculator],
-  "/services/e-commerce-solutions": [POST.ecomCost, POST.ecomPlatforms, POST.rule14b, POST.wordpressAdvanced, PAGE.hireShopify, PAGE.calculator],
   /* the AI pages had no Related Reading, so the AI chatbot cost guide had no
      link from any money page. Search Console (Oct 2026) showed the AI service
      page and the AI agent page splitting "ai agent development services", so
@@ -123,20 +122,20 @@ export const RELATED_READING = {
      page; the ERP service page fell from 25 to 58 with three pages splitting
      its queries, so the industry pages point at the one ERP page */
   "/industries/e-commerce": [POST.ecomCost, POST.ecomPlatforms, POST.rule14b, PAGE.hireShopify],
-  "/industries/food-beverages": [POST.ecomCost, PAGE.erp],
+  "/industries/food-beverages": [POST.ecomCost, PAGE.modulerse],
   "/industries/fintech": [PAGE.customSoftware, POST.dpdp],
-  "/industries/real-estate-construction": [POST.constructionErp, PAGE.erp, PAGE.modulerse],
+  "/industries/real-estate-construction": [POST.constructionErp, PAGE.modulerse],
   "/services/ui-ux-design": [POST.uxConversions, POST.designSystems, POST.pwa],
-  "/services/erp-crm-development": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.brassErp, POST.ceramicErp, POST.constructionErp, POST.textileErp, POST.b2bPortal, POST.crmSmb, POST.inventorySmb, PAGE.modulerse],
+  "/services/crm-development": [POST.crmSmb, POST.b2bPortal, POST.customVsOts, POST.customCost, PAGE.modulerse, PAGE.calculator],
   /* the two ERP case studies link back to their editions */
-  "/case-study/parmeshwari-brass-erp": [PAGE.erpBrass, POST.brassErp, PAGE.erp],
-  "/case-study/hitech-construction-erp": [PAGE.erpConstruction, POST.constructionErp, PAGE.erp],
+  "/case-study/parmeshwari-brass-erp": [PAGE.erpBrass, POST.brassErp, PAGE.modulerse],
+  "/case-study/hitech-construction-erp": [PAGE.erpConstruction, POST.constructionErp, PAGE.modulerse],
   "/services/workflow-automation": [POST.waReminders, POST.bsuid, POST.aiForBusiness],
   "/services/saas-product-development": [POST.saasOnPrem, POST.customCost],
   "/services/cloud-solutions-migration": [POST.saasOnPrem],
   "/products/audytee": [POST.caPms],
   "/products/aanganone": [POST.societySoftware],
-  "/products/modulerse": [PAGE.csParmeshwari, PAGE.csHitech, POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp, POST.brassErp, POST.ceramicErp, POST.textileErp, PAGE.erp],
+  "/products/modulerse": [PAGE.csParmeshwari, PAGE.csHitech, POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp, POST.brassErp, POST.ceramicErp, POST.textileErp, PAGE.customSoftware],
 };
 
 /* Hire pages for the technologies a service is built with, taken from each

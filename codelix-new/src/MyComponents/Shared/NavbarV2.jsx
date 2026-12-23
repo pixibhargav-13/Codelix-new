@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useLenis } from 'lenis/react';
 import { NAVBAR_SERVICES_HIERARCHY, FOOTER_INDUSTRY_KEYWORDS } from "../HomepageV2/footerData";
 import {
-  Globe, Smartphone, Palette, ShoppingCart,
+  Globe, Smartphone, ShoppingCart,
   Database, Bot, LineChart, Cloud, ChevronRight,
   Factory, Landmark, Cpu, Activity, Coffee, Building2,
   GraduationCap, Rocket, Plane, Boxes
@@ -17,9 +17,7 @@ const getCategoryIcon = (title) => {
   switch (title) {
     case "Web Development": return <Globe size={18} strokeWidth={1.75} />;
     case "Application Development": return <Smartphone size={18} strokeWidth={1.75} />;
-    case "UI/UX & Product Design": return <Palette size={18} strokeWidth={1.75} />;
-    case "E-Commerce Solutions": return <ShoppingCart size={18} strokeWidth={1.75} />;
-    case "Enterprise Software Solutions": return <Database size={18} strokeWidth={1.75} />;
+    case "Custom Software Development": return <Database size={18} strokeWidth={1.75} />;
     case "AI & Automation Solutions": return <Bot size={18} strokeWidth={1.75} />;
     case "Data Analytics & Business Intelligence": return <LineChart size={18} strokeWidth={1.75} />;
     case "Support & Managed Services": return <Cloud size={18} strokeWidth={1.75} />;
@@ -48,9 +46,7 @@ const getCategoryDescription = (title) => {
   switch (title) {
     case "Web Development": return "High-performance websites and web applications.";
     case "Application Development": return "Scalable SaaS products and mobile experiences.";
-    case "UI/UX & Product Design": return "Research-driven design systems and interfaces.";
-    case "E-Commerce Solutions": return "Marketplaces, payments, and digital storefronts.";
-    case "Enterprise Software Solutions": return "ERP, CRM, APIs, and legacy modernizations.";
+    case "Custom Software Development": return "CRM, APIs, and legacy modernization.";
     case "AI & Automation Solutions": return "Generative AI, smart agents, and workflow automation.";
     case "Data Analytics & Business Intelligence": return "Predictive models, BI, and data engineering.";
     case "Support & Managed Services": return "Cloud migrations, infrastructure, and dedicated teams.";

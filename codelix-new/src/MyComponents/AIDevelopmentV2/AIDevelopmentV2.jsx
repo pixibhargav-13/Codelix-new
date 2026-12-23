@@ -1,4 +1,4 @@
-import { Gauge, MessageSquare, ShieldCheck, Workflow, Wrench, Check, Repeat2, Clock, HelpCircle, FileWarning, AlertTriangle, Building2, Store, Rocket, HeartPulse, Landmark, GraduationCap, BookOpen, KeyRound, Palette, Globe, Smartphone, ShoppingCart, Code2, BarChart3, LifeBuoy } from "lucide-react";
+import { Gauge, MessageSquare, ShieldCheck, Workflow, Wrench, Check, Repeat2, Clock, HelpCircle, FileWarning, AlertTriangle, Building2, Store, Rocket, HeartPulse, Landmark, GraduationCap, BookOpen, KeyRound, Globe, Smartphone, Code2, BarChart3, LifeBuoy } from "lucide-react";
 import { Link } from "react-router-dom";
 
 /* applied-AI-specific stack subset — pulled from the same real stack list
@@ -67,13 +67,11 @@ const COMPARE_ROWS = [
 
 /* cross-sell to the rest of the catalogue */
 const OTHER_SERVICES = [
-  { icon: Globe, n: "01", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
-  { icon: Smartphone, n: "02", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
-  { icon: Palette, n: "03", title: "UI/UX & Product Design", body: "UX research, wireframes, prototypes, design systems, and accessibility.", path: "/services/ui-ux-design" },
-  { icon: ShoppingCart, n: "04", title: "E-Commerce Solutions", body: "Custom stores, B2B commerce platforms, marketplaces, and payment integrations.", path: "/services/e-commerce-solutions" },
-  { icon: Code2, n: "05", title: "Enterprise Software Solutions", body: "ERP, CRM, workflow automation, legacy modernization, and integrations.", path: "/services/custom-software-development" },
-  { icon: BarChart3, n: "07", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
-  { icon: LifeBuoy, n: "08", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
+  { icon: BarChart3, n: "02", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
+  { icon: Code2, n: "03", title: "Custom Software Development", body: "CRM, API integrations, and legacy modernization.", path: "/services/custom-software-development" },
+  { icon: Smartphone, n: "04", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
+  { icon: Globe, n: "05", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
+  { icon: LifeBuoy, n: "06", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
 ];
 
 /* what's actually included */
@@ -142,7 +140,7 @@ const PAGE = {
   estRange: [0.85, 1.25, 2], // [low x, high x, minimum weeks]
   name: "AI Development",
   answer: "Codelix IT Solutions is an AI development company in India, based in Ahmedabad. We build AI chatbots, LLM features and automation for the repetitive handoffs between your tools. A typical project takes 2–10 weeks, starts with a workflow audit and includes support after launch.",
-  status: "Service 06 · AI Development",
+  status: "Service 01 · AI Development",
   h1: "AI Development Company in India",
   heroLine: "Automation for the handoff,",
   heroAccent: "not the judgement.",

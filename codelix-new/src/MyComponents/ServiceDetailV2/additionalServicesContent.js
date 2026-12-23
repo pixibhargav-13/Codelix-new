@@ -70,19 +70,20 @@ export const SERVICE_CONTENT = {
       { q: "What if an automated step makes a mistake?", a: "Each flow logs every run, failed steps alert a named person, and anything with financial impact waits for a human approval before it acts." },
     ],
   },
-  "erp-crm-development": {
-    overview: "Off-the-shelf ERPs force your process into their screens. A custom ERP or CRM is built around how your business already works — your production steps, approval chain, pricing rules and GST reporting — and replaces the spreadsheets and disconnected tools that grew around the old system. It is rolled out module by module so operations never stop.",
+  "crm-development": {
+    overview: "Most CRMs fail because the sales team stops filling them in. A custom CRM follows the way your team already sells — your lead sources, stages, quotation format and approval rules — and asks for nothing extra. It connects to your website, email and accounts software, so the record builds itself as the work happens.",
     useCases: [
-      { title: "Manufacturers", body: "Production planning, BOM, inventory, dispatch and GST e-invoicing in one system instead of Tally plus spreadsheets." },
-      { title: "Distributors and traders", body: "Orders, stock across godowns, dealer pricing, credit limits and collections tracked in real time." },
-      { title: "Service businesses", body: "A CRM that tracks leads, quotations, projects and renewals with reminders for the sales team." },
-      { title: "Growing beyond Tally", body: "Companies whose accounts are in Tally but whose operations need workflows, approvals and dashboards." },
+      { title: "Service businesses", body: "Leads, quotations, projects and renewals tracked in one place, with reminders for the sales team." },
+      { title: "Distributors and dealers", body: "Dealer accounts, visits, pricing and orders in one record for each customer." },
+      { title: "Field sales teams", body: "A mobile app to log visits and update deals from the road." },
+      { title: "Moving off spreadsheets", body: "Teams whose pipeline lives in Excel and WhatsApp and needs owners, dates and reports." },
     ],
-    stack: ["React", "Spring Boot", "Node.js", "PostgreSQL", "MySQL", "Flutter", "AWS", "GST e-invoice API"],
+    stack: ["React", "Node.js", "Laravel", "PostgreSQL", "MySQL", "Flutter", "AWS"],
     faqs: [
-      { q: "Custom ERP or an off-the-shelf ERP — which is better?", a: "Off-the-shelf works if your process matches the product. A custom ERP is better when your workflows are your advantage, or when you'd pay for many modules and use few. We'll tell you honestly which fits after a discovery call." },
-      { q: "Can a custom ERP work alongside Tally?", a: "Yes. Many clients keep Tally for accounts while the ERP handles operations, with vouchers and ledgers synced between them. Moving accounts out of Tally is optional." },
-      { q: "Does the ERP support GST e-invoice and e-way bills?", a: "Yes. E-invoices and e-way bills are generated through a GST Suvidha Provider API directly from sales and dispatch entries." },
+      { q: "Custom CRM or a ready-made one — which is better?", a: "A ready-made CRM is the right choice if your sales process is standard and the per-user price suits you. A custom CRM is better when your stages, pricing or approvals don't fit, or when you'd pay for many features and use few. We'll tell you honestly which fits after a discovery call." },
+      { q: "Can the CRM connect to our website, email and accounts software?", a: "Yes. Website enquiries can create leads automatically, and won deals can pass to your accounts or ERP system. We list every connection in the written quote." },
+      { q: "Can you move our existing customer data?", a: "Yes. Contacts, deals and notes are cleaned, de-duplicated and imported from spreadsheets or your current CRM, and checked with your team before go-live." },
+      { q: "Do you also build ERP systems?", a: "Yes, as Modulerse, our custom ERP. If you need stock, production and accounts as well as sales, start there: it covers those alongside your customer records." },
     ],
   },
   "ai-agent-development": {
@@ -143,36 +144,6 @@ export const SERVICE_CONTENT = {
       { q: "What is included in a design system?", a: "Design tokens (colours, type, spacing), a Figma component library, matching coded components, and usage guidelines so designers and developers build the same thing." },
       { q: "How many users do you need for UX research?", a: "Five to eight interviews or usability sessions per user type usually uncover the main problems. Analytics and session recordings then show how widespread each one is." },
       { q: "Can you build a design system for an existing product?", a: "Yes, and that is the most common case. We audit existing screens, consolidate patterns into components, and replace old ones gradually rather than all at once." },
-    ],
-  },
-  "marketplace-development": {
-    overview: "A marketplace is two products in one: a buying experience for customers and a selling toolkit for vendors, held together by commissions, payouts and trust. We build multi-vendor platforms with seller onboarding, listings, split payments, reviews and an admin panel to manage disputes and quality.",
-    useCases: [
-      { title: "B2C product marketplace", body: "Several sellers listing products to consumers, with the platform taking a commission on each order." },
-      { title: "Services marketplace", body: "Booking local professionals — tutors, technicians, consultants — with scheduling and ratings." },
-      { title: "B2B trade platform", body: "Manufacturers and distributors listing bulk products with tiered pricing and quotation requests." },
-      { title: "Rental and resale", body: "Platforms for renting or reselling vehicles, equipment or property with listings and inspections." },
-    ],
-    stack: ["React", "Next.js", "Node.js", "PostgreSQL", "Razorpay Route", "Stripe Connect", "Flutter", "AWS"],
-    faqs: [
-      { q: "How are payments split between the platform and sellers?", a: "Through split-payment products such as Razorpay Route or Stripe Connect: the customer pays once, your commission is kept, and each seller's share is settled to their bank account on a schedule." },
-      { q: "Do sellers need their own dashboard?", a: "Yes. Sellers manage listings, stock, orders and payouts from their own panel, while you control approvals, commissions and disputes from the admin." },
-      { q: "Should a marketplace launch with a mobile app?", a: "Usually a fast mobile website first. Apps make sense once repeat customers or sellers need notifications and offline features." },
-    ],
-  },
-  "payment-integration-services": {
-    overview: "A payment integration isn't done when the first test payment succeeds. It needs webhooks that confirm payments reliably, handling for failures and refunds, subscription retries, GST-ready invoices and daily reconciliation with your bank settlements. We integrate Indian and international gateways into websites, apps and billing systems with all of that included.",
-    useCases: [
-      { title: "Website checkout", body: "UPI, cards, net banking and wallets on an e-commerce store or booking site." },
-      { title: "Subscriptions", body: "Recurring billing for SaaS, memberships or services, including UPI AutoPay mandates." },
-      { title: "In-app payments", body: "Payments inside Flutter, Android and iOS apps, following store rules for digital goods." },
-      { title: "Reconciliation", body: "Matching gateway settlements against orders and invoices so accounts close without manual checking." },
-    ],
-    stack: ["Razorpay", "Stripe", "PayU", "Cashfree", "PayPal", "UPI AutoPay", "Node.js", "Laravel"],
-    faqs: [
-      { q: "Which payment gateway is best for an Indian business?", a: "Razorpay, PayU and Cashfree all support UPI, cards and net banking with similar fees. The choice usually comes down to settlement speed, subscription features and the support you get; we can integrate whichever you already have an account with." },
-      { q: "Can customers pay in dollars or other currencies?", a: "Yes. Stripe, PayPal and the international products from Indian gateways accept foreign cards, subject to the gateway approving your business for cross-border payments." },
-      { q: "How do you handle failed or duplicate payments?", a: "Payment status is confirmed through signed webhooks, not the browser redirect, and every order is processed once even if a webhook arrives twice. Failed subscription charges are retried automatically." },
     ],
   },
   "legacy-system-modernization": {
