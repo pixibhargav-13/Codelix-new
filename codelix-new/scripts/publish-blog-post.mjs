@@ -447,6 +447,9 @@ function proseProblems(content) {
   /* Modulerse replaced Codelix Custom ERP in the Products menu (Dec 2026) */
   if (/Codelix (Custom )?ERP/i.test(content)) out.push(`names Codelix Custom ERP, which the site no longer lists; ${useModulerse}`);
   if (/\/products\/codelix-erp/i.test(content)) out.push(`links /products/codelix-erp, which the site no longer lists; ${useModulerse}`);
+  /* services dropped in Dec 2026; the addresses still load because they redirect */
+  const gone = content.match(/\/services\/(erp-crm-development|e-commerce-solutions|marketplace-development|payment-integration-services)/i);
+  if (gone) out.push(`links ${gone[0]}, a service the site no longer offers; use /products/modulerse for ERP, /services/crm-development for CRM or /services/web-development for stores and payments`);
   return out;
 }
 
