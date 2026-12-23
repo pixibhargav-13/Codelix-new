@@ -1,4 +1,4 @@
-/* 18 additional service pages, beyond the 8 core services already on the
+/* 16 additional service pages, beyond the core services already on the
    main Services page/nav dropdown. Per the brief: build a dedicated page
    for each, structured identically to the 8 core ServiceDetailV2-style
    pages, but surfaced only from the footer (not the nav dropdown or the
@@ -112,29 +112,25 @@ const RAW = [
     ]),
   },
   {
-    slug: "erp-crm-development",
-    /* one page per intent (Search Console, Nov 2026): "ERP … Ahmedabad" searches
-       rank the Ahmedabad page at 23–43 and this one at 58–88, so this page
-       targets custom ERP and CRM development and links to that page instead */
-    keywords: "custom ERP development, custom CRM development, ERP and CRM development company India, custom ERP software, ERP software development services, CRM software development, business management software",
-    seoTitle: "Custom ERP & CRM Software Development in India | Codelix",
+    slug: "crm-development",
+    /* was "ERP & CRM Development"; ERP is now sold as Modulerse, so this page
+       is CRM only and the old address redirects here (vercel.json) */
+    keywords: "custom CRM development, CRM software development company India, custom CRM software, sales CRM development, CRM development services, CRM integration",
+    seoTitle: "Custom CRM Software Development in India | Codelix",
     seoDescription:
-      "Custom ERP and CRM for manufacturers and distributors: inventory, production, GST e-invoicing and Tally sync. ERP from about ₹2.5 lakh, fixed quotes.",
+      "Custom CRM development in India: leads, follow-ups, quotations and renewals in one system built around how your sales team works. Fixed written quote.",
     icon: Building2,
-    title: "ERP & CRM Development",
-    /* the visible H1 carries the search phrase ("ERP software development"),
-       which the short card title can't; Search Console showed this page
-       falling from 25 to 58 while three pages split the ERP queries */
-    h1: "Custom ERP & CRM Software Development",
-    description: "Custom ERP, CRM, inventory management, HRMS, manufacturing software, and enterprise business applications.",
+    title: "CRM Development",
+    h1: "Custom CRM Software Development",
+    description: "Custom CRM software for leads, follow-ups, quotations, customer records and sales reporting.",
     relatedCategory: "Custom Software Development",
     problems: pains([
-      { pain: "Off-the-shelf ERP doesn't match how you actually operate.", fix: "Custom ERP and CRM built around your real processes, not a generic template." },
-      { pain: "Inventory, HR, and sales data live in separate systems.", fix: "One enterprise application unifying inventory, HRMS, and business data." },
-      { pain: "Manufacturing operations run on paper or spreadsheets.", fix: "Purpose-built manufacturing software that replaces manual tracking." },
-      { pain: "Your sales and finance teams see different numbers.", fix: "One shared system so every department works from the same data." },
-      { pain: "Reports take a day to compile because data has to be pulled from five places.", fix: "Enterprise applications built around one unified database." },
-      { pain: "New employee access is set up inconsistently.", fix: "Role-based access built into the system from day one." },
+      { pain: "Leads arrive by phone, WhatsApp, email and the website, and some are never answered.", fix: "Every enquiry lands in one list with an owner and a next step." },
+      { pain: "Follow-ups depend on each salesperson's memory.", fix: "Reminders and overdue lists, so no quotation goes quiet unnoticed." },
+      { pain: "Customer history leaves when a salesperson does.", fix: "Calls, quotations and notes stay with the customer record, not a phone." },
+      { pain: "Your team pays for a big CRM and uses a small part of it.", fix: "A CRM with the fields, stages and reports your team actually uses." },
+      { pain: "Nobody trusts the sales forecast.", fix: "Pipeline reports built from live deals, by person, product and region." },
+      { pain: "Sales retypes the same order into the accounts software.", fix: "Won deals pass to your accounts or ERP system without re-entry." },
     ]),
   },
   {
@@ -210,42 +206,6 @@ const RAW = [
       { pain: "Feedback from users never makes it back into design decisions.", fix: "A research process that actually closes the loop back into design." },
       { pain: "Designers and developers argue about what the spec actually says.", fix: "A documented design system that removes the ambiguity." },
       { pain: "You ship features nobody asked for.", fix: "Usability testing before build, not after launch." },
-    ]),
-  },
-  {
-    slug: "marketplace-development",
-    seoTitle: "Marketplace Development Agency: Multi-Vendor Platforms",
-    seoDescription: "Multi-vendor marketplace development: seller onboarding, listings, commissions, split payments, reviews and admin tools for B2B and B2C marketplace platforms.",
-    keywords: "marketplace development, multi-vendor marketplace, online marketplace platform, B2B marketplace development, marketplace app development, two-sided marketplace",
-    icon: Store,
-    title: "Marketplace Development",
-    description: "Multi-vendor marketplaces, B2B portals, B2C marketplaces, and vendor management systems.",
-    relatedCategory: "E-Commerce Solutions",
-    problems: pains([
-      { pain: "You need buyers and sellers on one platform, not two workflows.", fix: "Multi-vendor marketplace architecture built for both sides from day one." },
-      { pain: "Vendor onboarding is a manual, error-prone process.", fix: "Vendor management systems that handle onboarding, payouts, and approvals." },
-      { pain: "You're not sure if B2B or B2C logic fits your model.", fix: "Marketplace builds tailored to B2B portals or B2C storefronts, whichever fits." },
-      { pain: "Sellers churn because onboarding takes too long.", fix: "Streamlined vendor onboarding built to get sellers live fast." },
-      { pain: "You have no visibility into marketplace health.", fix: "Admin tooling that surfaces vendor performance and platform activity." },
-      { pain: "Trust between buyers and sellers is hard to establish.", fix: "Review, rating, and dispute systems built into the platform." },
-    ]),
-  },
-  {
-    slug: "payment-integration-services",
-    seoTitle: "Payment Gateway Integration Services in India | Codelix",
-    seoDescription: "Payment gateway integration for Razorpay, Stripe, PayPal and UPI: checkout, subscriptions, refunds, webhooks and reconciliation built into your website or app.",
-    keywords: "payment gateway integration, payment integration services, Razorpay integration, Stripe integration, UPI integration, PayU integration, subscription billing integration",
-    icon: CreditCard,
-    title: "Payment Integration Services",
-    description: "Stripe, Razorpay, PayPal, UPI, subscription billing, and secure payment gateway integration.",
-    relatedCategory: "E-Commerce Solutions",
-    problems: pains([
-      { pain: "Customers abandon checkout because payment options are limited.", fix: "Stripe, Razorpay, PayPal, and UPI integrated so customers pay however they want." },
-      { pain: "Subscription billing errors are costing you revenue.", fix: "Subscription billing built to handle upgrades, downgrades, and failed payments correctly." },
-      { pain: "You're not confident your payment flow is secure.", fix: "Secure payment gateway integration done right the first time." },
-      { pain: "International customers can't pay in their preferred method.", fix: "Multiple payment gateways integrated so no customer is turned away." },
-      { pain: "Reconciling payments across gateways is a manual mess.", fix: "Unified payment reporting across every gateway you use." },
-      { pain: "Failed recurring payments quietly cost you revenue.", fix: "Dunning logic that retries and recovers failed subscription payments." },
     ]),
   },
   {

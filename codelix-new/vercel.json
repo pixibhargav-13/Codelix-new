@@ -29,6 +29,8 @@
     { "source": "/case-study/internal-ops-erp-case-study", "destination": "/case-study", "permanent": true },
     { "source": "/terms", "destination": "/terms-of-service", "permanent": true },
     { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/services/erp-crm-development", "destination": "/services/crm-development", "permanent": true },
+    { "source": "/services/:old(e-commerce-solutions|marketplace-development|payment-integration-services)", "destination": "/services/web-development", "permanent": true },
     { "source": "/products/4bitx", "destination": "/products/codelix-erp", "permanent": true },
     { "source": "/products", "destination": "/work", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },

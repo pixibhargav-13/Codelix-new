@@ -11,7 +11,7 @@ import FaqSection from "../Shared/FaqSection";
 import ClientStrip from "../Shared/ClientStrip";
 import {
   Eye, HeartHandshake, ShieldCheck,
-  Globe, Smartphone, PenTool, ShoppingCart, Code2, Sparkles,
+  Globe, Smartphone, Code2, Sparkles,
   Check, Minus, X, BarChart3, LifeBuoy,
 } from "lucide-react";
 
@@ -54,14 +54,12 @@ const COMPARE_ROWS = [
 ];
 
 const OTHER_SERVICES = [
-  { icon: Globe, n: "01", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
-  { icon: Smartphone, n: "02", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
-  { icon: PenTool, n: "03", title: "UI/UX & Product Design", body: "UX research, wireframes, prototypes, design systems, and accessibility.", path: "/services/ui-ux-design" },
-  { icon: ShoppingCart, n: "04", title: "E-Commerce Solutions", body: "Custom stores, B2B commerce platforms, marketplaces, and payment integrations.", path: "/services/e-commerce-solutions" },
-  { icon: Code2, n: "05", title: "Enterprise Software Solutions", body: "ERP, CRM, workflow automation, legacy modernization, and integrations.", path: "/services/custom-software-development" },
-  { icon: Sparkles, n: "06", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
-  { icon: BarChart3, n: "07", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
-  { icon: LifeBuoy, n: "08", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
+  { icon: Sparkles, n: "01", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
+  { icon: BarChart3, n: "02", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
+  { icon: Code2, n: "03", title: "Custom Software Development", body: "CRM, API integrations, and legacy modernization.", path: "/services/custom-software-development" },
+  { icon: Smartphone, n: "04", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
+  { icon: Globe, n: "05", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
+  { icon: LifeBuoy, n: "06", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
 ];
 
 const PROCESS = [

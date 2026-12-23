@@ -1,4 +1,4 @@
-import { LayoutDashboard, Smartphone, Gauge, Bell, ShieldCheck, Wifi, Wrench, Check, BatteryLow, RefreshCcw, Bug, LayoutGrid, Building2, Store, Rocket, GraduationCap, HeartPulse, Landmark, BookOpen, KeyRound, Palette, Globe, ShoppingCart, Code2, Sparkles, BarChart3, LifeBuoy, Store as StoreOff } from "lucide-react";
+import { LayoutDashboard, Smartphone, Gauge, Bell, ShieldCheck, Wifi, Wrench, Check, BatteryLow, RefreshCcw, Bug, LayoutGrid, Building2, Store, Rocket, GraduationCap, HeartPulse, Landmark, BookOpen, KeyRound, Palette, Globe, Code2, Sparkles, BarChart3, LifeBuoy, Store as StoreOff } from "lucide-react";
 import { Link } from "react-router-dom";
 
 /* mobile-specific stack subset — pulled from the same real stack list shown
@@ -70,13 +70,11 @@ const COMPARE_ROWS = [
 
 /* cross-sell to the rest of the catalogue */
 const OTHER_SERVICES = [
-  { icon: Globe, n: "01", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
-  { icon: Palette, n: "03", title: "UI/UX & Product Design", body: "UX research, wireframes, prototypes, design systems, and accessibility.", path: "/services/ui-ux-design" },
-  { icon: ShoppingCart, n: "04", title: "E-Commerce Solutions", body: "Custom stores, B2B commerce platforms, marketplaces, and payment integrations.", path: "/services/e-commerce-solutions" },
-  { icon: Code2, n: "05", title: "Enterprise Software Solutions", body: "ERP, CRM, workflow automation, legacy modernization, and integrations.", path: "/services/custom-software-development" },
-  { icon: Sparkles, n: "06", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
-  { icon: BarChart3, n: "07", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
-  { icon: LifeBuoy, n: "08", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
+  { icon: Sparkles, n: "01", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
+  { icon: BarChart3, n: "02", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
+  { icon: Code2, n: "03", title: "Custom Software Development", body: "CRM, API integrations, and legacy modernization.", path: "/services/custom-software-development" },
+  { icon: Globe, n: "05", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
+  { icon: LifeBuoy, n: "06", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
 ];
 
 /* what's actually included */
@@ -145,7 +143,7 @@ const PAGE = {
   estRange: [0.85, 1.25, 3], // [low x, high x, minimum weeks]
   name: "Application Development",
   answer: "Codelix IT Solutions is a mobile app development company in Ahmedabad, India, building cross-platform and native apps for Android and iOS: one Flutter codebase where it fits, fully native where the platform demands it. A typical app takes 4–12 weeks, starts with a discovery call and includes support after launch.",
-  status: "Service 02 · Application Development",
+  status: "Service 04 · Application Development",
   h1: "Mobile App Development Company in India",
   heroLine: "Apps that feel",
   heroAccent: "native, not bolted on.",

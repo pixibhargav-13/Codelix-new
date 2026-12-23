@@ -6,8 +6,8 @@ import NavbarV2 from "../Shared/NavbarV2";
 import CtaSection from "../Shared/CtaSection";
 import FaqSection from "../Shared/FaqSection";
 import {
-  Compass, Users, ShieldCheck, Linkedin, Globe, Smartphone, PenTool,
-  ShoppingCart, Code2, Sparkles, BarChart3, Database, LifeBuoy,
+  Compass, Users, ShieldCheck, Linkedin, Globe, Smartphone,
+  Code2, Sparkles, BarChart3, Database, LifeBuoy,
 } from "lucide-react";
 
 import TeamHeroVisual from "./TeamHeroVisual";
@@ -37,14 +37,12 @@ import "./TeamV2.css";
 
 
 const OTHER_SERVICES = [
-  { icon: Globe, n: "01", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
-  { icon: Smartphone, n: "02", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
-  { icon: PenTool, n: "03", title: "UI/UX & Product Design", body: "UX research, wireframes, prototypes, design systems, and accessibility.", path: "/services/ui-ux-design" },
-  { icon: ShoppingCart, n: "04", title: "E-Commerce Solutions", body: "Custom stores, B2B commerce platforms, marketplaces, and payment integrations.", path: "/services/e-commerce-solutions" },
-  { icon: Code2, n: "05", title: "Enterprise Software Solutions", body: "ERP, CRM, workflow automation, legacy modernization, and integrations.", path: "/services/custom-software-development" },
-  { icon: Sparkles, n: "06", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
-  { icon: BarChart3, n: "07", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
-  { icon: LifeBuoy, n: "08", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
+  { icon: Sparkles, n: "01", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
+  { icon: BarChart3, n: "02", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
+  { icon: Code2, n: "03", title: "Custom Software Development", body: "CRM, API integrations, and legacy modernization.", path: "/services/custom-software-development" },
+  { icon: Smartphone, n: "04", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
+  { icon: Globe, n: "05", title: "Web Development", body: "Modern websites and web applications tailored to your business needs.", path: "/services/web-development" },
+  { icon: LifeBuoy, n: "06", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
 ];
 
 /* what a buyer asks about the people behind the work */

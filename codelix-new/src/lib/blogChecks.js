@@ -50,7 +50,7 @@ export const POST_TEMPLATE = `Short answer: [the verdict in 2 to 3 sentences, us
 
 ## How Codelix helps
 
-[A short, honest paragraph, with a link such as [our ERP & CRM development service](${SITE}/services/erp-crm-development).]
+[A short, honest paragraph, with a link such as [our custom software development service](${SITE}/services/custom-software-development).]
 
 ## Frequently asked questions
 

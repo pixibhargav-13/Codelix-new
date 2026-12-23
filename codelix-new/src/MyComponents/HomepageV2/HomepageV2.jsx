@@ -79,17 +79,14 @@ const SENTENCE_ONE = [
   "SOMEONE PICKS UP WHEN IT BREAKS.",
   "LET THAT BE US.",
 ];
-/* the owner's order: ERP and custom software first, then web, app and
-   UI/UX, then the rest */
+/* the owner's order, same as the nav menu (NAVBAR_SERVICES_HIERARCHY) */
 const SERVICES = [
-  { n: "01", tag: "ERP & Software", title: "Custom Software Development", items: [{ label: "ERP & CRM Development", path: "/services/erp-crm-development" }, { label: "API Development & Integration", path: "/services/api-development-integration" }, { label: "Legacy System Modernization", path: "/services/legacy-system-modernization" }], link: "/services/custom-software-development" },
-  { n: "02", tag: "Development", title: "Web Development", items: [{ label: "Performance Optimization", path: "/services/performance-optimization" }], link: "/services/web-development" },
-  { n: "03", tag: "Development", title: "Application Development", items: [{ label: "SaaS Product Development", path: "/services/saas-product-development" }], link: "/services/application-development" },
-  { n: "04", tag: "Design", title: "UI/UX Design", items: [{ label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }], link: "/services/ui-ux-design" },
-  { n: "05", tag: "Commerce", title: "E-Commerce Solutions", items: [{ label: "Marketplace Development", path: "/services/marketplace-development" }, { label: "Payment Integration Services", path: "/services/payment-integration-services" }], link: "/services/e-commerce-solutions" },
-  { n: "06", tag: "Applied AI", title: "AI Development", items: [{ label: "AI Agent Development", path: "/services/ai-agent-development" }, { label: "Generative AI Solutions", path: "/services/generative-ai-solutions" }, { label: "Workflow Automation", path: "/services/workflow-automation" }], link: "/services/ai-development" },
-  { n: "07", tag: "Analytics", title: "Data Analytics", items: [{ label: "Business Intelligence Solutions", path: "/services/business-intelligence-solutions" }, { label: "Predictive Analytics", path: "/services/predictive-analytics" }, { label: "Data Engineering", path: "/services/data-engineering" }], link: "/services/data-analytics" },
-  { n: "08", tag: "Support", title: "Support & Managed Services", items: [{ label: "Cloud Solutions & Migration", path: "/services/cloud-solutions-migration" }, { label: "Cloud Infrastructure Services", path: "/services/cloud-infrastructure-services" }, { label: "Security & Maintenance", path: "/services/security-maintenance" }, { label: "Dedicated Development Teams", path: "/services/dedicated-development-teams" }], link: "/services/support-managed-services" },
+  { n: "01", tag: "Applied AI", title: "AI Development", items: [{ label: "AI Agent Development", path: "/services/ai-agent-development" }, { label: "Generative AI Solutions", path: "/services/generative-ai-solutions" }, { label: "Workflow Automation", path: "/services/workflow-automation" }], link: "/services/ai-development" },
+  { n: "02", tag: "Analytics", title: "Data Analytics", items: [{ label: "Business Intelligence Solutions", path: "/services/business-intelligence-solutions" }, { label: "Predictive Analytics", path: "/services/predictive-analytics" }, { label: "Data Engineering", path: "/services/data-engineering" }], link: "/services/data-analytics" },
+  { n: "03", tag: "Software", title: "Custom Software Development", items: [{ label: "CRM Development", path: "/services/crm-development" }, { label: "API Development & Integration", path: "/services/api-development-integration" }, { label: "Legacy System Modernization", path: "/services/legacy-system-modernization" }], link: "/services/custom-software-development" },
+  { n: "04", tag: "Development", title: "Application Development", items: [{ label: "SaaS Product Development", path: "/services/saas-product-development" }, { label: "UI/UX & Product Design", path: "/services/ui-ux-design" }, { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }], link: "/services/application-development" },
+  { n: "05", tag: "Development", title: "Web Development", items: [{ label: "Performance Optimization", path: "/services/performance-optimization" }, { label: "UI/UX & Product Design", path: "/services/ui-ux-design" }, { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }], link: "/services/web-development" },
+  { n: "06", tag: "Support", title: "Support & Managed Services", items: [{ label: "Cloud Solutions & Migration", path: "/services/cloud-solutions-migration" }, { label: "Cloud Infrastructure Services", path: "/services/cloud-infrastructure-services" }, { label: "Security & Maintenance", path: "/services/security-maintenance" }, { label: "Dedicated Development Teams", path: "/services/dedicated-development-teams" }], link: "/services/support-managed-services" },
 ];
 
 /* same real client quotes already used on the Our Work page — reused here
@@ -670,15 +667,15 @@ export default function HomepageV2() {
         <div className="v2-method-head">
           <h2 className="v2-method-heading">What We Provide.</h2>
           <p className="v2-method-lede">
-            Codelix provides eight services: ERP and custom software, web, app,
-            UI/UX, e-commerce, AI, data analytics, and managed support — one
-            delivery standard.
+            Codelix provides six services: AI and automation, data analytics,
+            custom software, app development, web development, and managed
+            support — one delivery standard.
           </p>
         </div>
 
         <div className="v2-services-grid">
-          {SERVICES.map((s, idx) => (
-            <div className={`v2-svc-card v2-svc-card-${idx + 1}`} key={s.n} onClick={() => navigate(s.link)}>
+          {SERVICES.map((s) => (
+            <div className="v2-svc-card" key={s.n} onClick={() => navigate(s.link)}>
               <div className="v2-svc-glow"></div>
               <div className="v2-svc-content">
                 <div className="v2-svc-head">

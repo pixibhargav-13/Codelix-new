@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Globe, Smartphone, PenTool, ShoppingCart, Code2, Sparkles, BarChart3,
+  Globe, Smartphone, Code2, Sparkles, BarChart3,
   CalendarCheck, Lock, Eye, Receipt, Users, LifeBuoy, Clock,
 } from "lucide-react";
 
@@ -39,7 +39,7 @@ const METHOD = [
 /* headline numbers — value is the count-up target, suffix rides along */
 const STATS = [
   { value: 75, suffix: "+", label: "Clients served", icon: Sparkles },
-  { value: 8, suffix: "", label: "Core services", icon: Code2 },
+  { value: 6, suffix: "", label: "Core services", icon: Code2 },
   { value: 24, suffix: "h", label: "Response time", icon: Clock },
 ];
 
@@ -48,59 +48,6 @@ const STATS = [
 const SERVICES = [
   {
     n: "01",
-    icon: Globe,
-    title: "Web Development",
-    body: "We build modern websites and web applications tailored to your business needs — not just another template with your logo on it.",
-    path: "/services/web-development",
-    capabilities: [
-      { label: "Performance Optimization", path: "/services/performance-optimization" }
-    ],
-  },
-  {
-    n: "02",
-    icon: Smartphone,
-    title: "Application Development",
-    body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch — no cookie-cutter builders, no shortcuts on performance or security.",
-    path: "/services/application-development",
-    capabilities: [
-      { label: "SaaS Product Development", path: "/services/saas-product-development" }
-    ],
-  },
-  {
-    n: "03",
-    icon: PenTool,
-    title: "UI/UX & Product Design",
-    body: "User-centered design services including UX research, wireframes, prototypes, interface design, design systems, and accessibility optimization.",
-    path: "/services/ui-ux-design",
-    capabilities: [
-      { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }
-    ],
-  },
-  {
-    n: "04",
-    icon: ShoppingCart,
-    title: "E-Commerce Solutions",
-    body: "Custom online stores, B2B commerce platforms, marketplaces, payment integrations, and e-commerce growth optimization.",
-    path: "/services/e-commerce-solutions",
-    capabilities: [
-      { label: "Marketplace Development", path: "/services/marketplace-development" },
-      { label: "Payment Integration Services", path: "/services/payment-integration-services" }
-    ],
-  },
-  {
-    n: "05",
-    icon: Code2,
-    title: "Enterprise Software Solutions",
-    body: "Business software development including ERP, CRM, workflow automation, legacy system modernization, and enterprise integrations.",
-    path: "/services/custom-software-development",
-    capabilities: [
-      { label: "ERP & CRM Development", path: "/services/erp-crm-development" },
-      { label: "API Development & Integration", path: "/services/api-development-integration" },
-      { label: "Legacy System Modernization", path: "/services/legacy-system-modernization" }
-    ],
-  },
-  {
-    n: "06",
     icon: Sparkles,
     title: "AI & Automation Solutions",
     body: "AI agents, chatbots, generative AI applications, workflow automation, and AI consulting to improve productivity and customer experience.",
@@ -112,7 +59,7 @@ const SERVICES = [
     ],
   },
   {
-    n: "07",
+    n: "02",
     icon: BarChart3,
     title: "Data Analytics & Business Intelligence",
     body: "Dashboards, reporting, data visualization, predictive analytics, data engineering, and business intelligence solutions.",
@@ -124,7 +71,43 @@ const SERVICES = [
     ],
   },
   {
-    n: "08",
+    n: "03",
+    icon: Code2,
+    title: "Custom Software Development",
+    body: "Business software built around how you work, including CRM, API integrations, workflow automation, and legacy system modernization.",
+    path: "/services/custom-software-development",
+    capabilities: [
+      { label: "CRM Development", path: "/services/crm-development" },
+      { label: "API Development & Integration", path: "/services/api-development-integration" },
+      { label: "Legacy System Modernization", path: "/services/legacy-system-modernization" }
+    ],
+  },
+  {
+    n: "04",
+    icon: Smartphone,
+    title: "Application Development",
+    body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch — no cookie-cutter builders, no shortcuts on performance or security.",
+    path: "/services/application-development",
+    capabilities: [
+      { label: "SaaS Product Development", path: "/services/saas-product-development" },
+      { label: "UI/UX & Product Design", path: "/services/ui-ux-design" },
+      { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }
+    ],
+  },
+  {
+    n: "05",
+    icon: Globe,
+    title: "Web Development",
+    body: "We build modern websites and web applications tailored to your business needs — not just another template with your logo on it.",
+    path: "/services/web-development",
+    capabilities: [
+      { label: "Performance Optimization", path: "/services/performance-optimization" },
+      { label: "UI/UX & Product Design", path: "/services/ui-ux-design" },
+      { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }
+    ],
+  },
+  {
+    n: "06",
     icon: LifeBuoy,
     title: "Support & Managed Services",
     body: "Ongoing maintenance, technical support, performance optimization, security updates, and dedicated development team augmentation.",
@@ -355,7 +338,7 @@ export default function ServicesV2() {
           <div className="sv2-hero-main">
             <div className="sv2-hero-left">
               <div className="v2-hero-top sv2-hero-reveal">
-                <span className="v2-hero-status"><i /> Seven services · One delivery standard</span>
+                <span className="v2-hero-status"><i /> Six services · One delivery standard</span>
                 <h1 className="v2-hero-eyebrow">Software Development Services in Ahmedabad</h1>
               </div>
               <h2 className="sv2-hero-title sv2-hero-reveal">
@@ -363,8 +346,8 @@ export default function ServicesV2() {
                 <span className="v2-hero-accent">and how we build it.</span>
               </h2>
               <p className="sv2-hero-sub sv2-hero-reveal">
-                Whether it's a landing page or a full platform — we handle web, mobile, design,
-                e-commerce, custom software, AI, and data analytics. Same team, same process,
+                Whether it's a landing page or a full platform — we handle AI, data analytics,
+                custom software, mobile apps, web, and design. Same team, same process,
                 same handoff every time.
               </p>
               <div className="sv2-hero-cta sv2-hero-reveal">
@@ -390,7 +373,7 @@ export default function ServicesV2() {
         <div className="v2-method-head">
           <h2 className="v2-method-heading">What We Provide.</h2>
           <p className="v2-method-lede">
-            Seven things we do well. Most projects use a few of them together.
+            Six things we do well. Most projects use a few of them together.
           </p>
         </div>
         <div className="sv2-svc-showcase">

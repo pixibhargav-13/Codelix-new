@@ -112,34 +112,6 @@ export const DEEP_DIVES = {
       ],
     },
   ],
-  "/services/e-commerce-solutions": [
-    {
-      id: "ecom-choice",
-      label: "Platform & Cost",
-      question: "Shopify, WooCommerce or a custom store: which fits, and what does it cost?",
-      cards: priceCards("Ecom", [
-        { label: "Platform store", body: "Shopify or WooCommerce with your products, payments and shipping." },
-        { label: "Custom store", body: "ERP or inventory sync, GST invoices and a mobile-first checkout." },
-        { label: "Marketplace or high volume", body: "Many sellers, commissions and custom integrations." },
-      ]),
-      answer: "A Shopify or WooCommerce store set up with your products, payments and shipping costs $3,000–$8,000; a custom store with ERP or inventory sync and GST invoices $8,000–$20,000; a multi-vendor marketplace above $20,000. Most new D2C brands should start on Shopify. A custom build makes sense when your rules don't fit a platform: dealer pricing, bulk B2B orders or several warehouses.",
-      table: {
-        highlight: 1,
-        cols: ["Option", "Running cost", "Best for"],
-        rows: [
-          ["Shopify", "Monthly plan plus apps (Basic is ₹1,499 a month paid yearly, as of 1 November 2026)", "Launching fast without managing servers"],
-          ["WooCommerce", "Hosting plus paid plugins", "Businesses already on WordPress"],
-          ["Custom store", "Hosting and maintenance", "B2B ordering, deep ERP integration, marketplaces"],
-        ],
-      },
-      source: { label: `Shopify India pricing (${CHECKED})`, href: "https://www.shopify.com/in/pricing" },
-      more: [
-        { label: "E-commerce website development cost in India", href: `${SITE_BLOG}e-commerce-website-development-cost-in-india` },
-        hire("shopify"),
-        { label: "Makhana store case study", href: "/case-study/makhana-store-case-study" },
-      ],
-    },
-  ],
   "/services/custom-software-development": [
     {
       id: "custom-what",
@@ -147,7 +119,7 @@ export const DEEP_DIVES = {
       question: "What custom software do businesses ask us to build?",
       answer: "Mostly systems that replace spreadsheets and disconnected tools: ERP and CRM, HR and payroll, internal operations tools and customer portals. A focused system costs $10,000–$25,000, a multi-module platform $25,000–$60,000, and a company-wide system above $60,000, with a fixed written quote before work starts.",
       points: [
-        { title: "ERP and CRM", body: "Inventory, sales, purchase, production and accounts in one system, with Tally sync and GST e-invoicing.", links: [{ label: "ERP case study", href: "/case-study/erp-case-study" }, { label: "ERP & CRM development", href: "/services/erp-crm-development" }] },
+        { title: "ERP and CRM", body: "Inventory, sales, purchase, production and accounts in one system, with Tally sync and GST e-invoicing.", links: [{ label: "ERP case study", href: "/case-study/erp-case-study" }, { label: "Modulerse, our custom ERP", href: "/products/modulerse" }] },
         { title: "HR and payroll", body: "Attendance, leave, payroll runs and employee self-service.", links: [{ label: "HR portal case study", href: "/case-study/hr-portal-case-study" }, { label: "Payroll case study", href: "/case-study/payroll-case-study" }] },
         { title: "Operations tools", body: "Internal dashboards and workflows built around how your team already works.", links: [{ label: "Business operations case study", href: "/case-study/smart-business-case-study" }] },
         { title: "Customer and partner portals", body: "Ordering, tracking and self-service for the people outside your company." },
@@ -175,27 +147,25 @@ export const DEEP_DIVES = {
   ],
 
   /* ───────── additional service pages ───────── */
-  "/services/erp-crm-development": [
+  "/services/crm-development": [
     {
-      id: "erp-gst",
-      label: "GST & Tally",
-      question: "Does a custom ERP handle GST e-invoicing and work with Tally?",
-      answer: "Yes. Since 1 August 2023, e-invoicing applies to businesses whose aggregate turnover exceeded ₹5 crore in any financial year from 2017-18, so the ERP has to generate each B2B invoice in the e-invoice format and register it, usually through a GST Suvidha Provider API. Many businesses keep Tally for accounts and sync vouchers and ledgers from the ERP, so the accounts team doesn't change tools.",
-      source: E_INVOICE_SOURCE,
+      id: "crm-choice",
+      label: "Build or Buy",
+      question: "Should you buy a CRM or have one built?",
+      answer: `Buy one if your sales process is standard and the per-user price suits you. Have one built when your stages, pricing or approvals don't fit a ready-made product, or when sales has to work closely with your other systems. A focused custom system, such as a sales CRM, costs ${BASE_ESTIMATES.Enterprise[0].replace(" - ", "–")}, with a fixed written quote before work starts.`,
       table: {
-        highlight: 1,
-        cols: ["Question", "Typical answer"],
+        highlight: 2,
+        cols: ["Question", "Ready-made CRM", "Custom CRM"],
         rows: [
-          ["What does it cost?", "From about ₹2.5 lakh for a focused setup to ₹25 lakh+ company-wide, plus a yearly AMC of 15–20%"],
-          ["How long does it take?", "6–10 weeks for two or three modules; 3–6 months for a full ERP, rolled out module by module"],
-          ["Which modules first?", "The one that hurts most, usually inventory or sales"],
+          ["How do you pay?", "Usually per user, every month", "Once to build, then hosting and maintenance"],
+          ["Does it fit your process?", "You adapt to its stages and fields", "It follows yours"],
+          ["How soon can you start?", "Within days", "After design and build"],
+          ["Best for", "Standard sales teams", "Unusual pricing, approvals or integrations"],
         ],
       },
       more: [
-        { label: "GST-compliant ERP checklist", href: `${SITE_BLOG}gst-compliant-erp-checklist` },
-        { label: "ERP software development cost in India", href: `${SITE_BLOG}erp-software-development-cost-in-india` },
-        { label: "When to move from Tally to ERP", href: `${SITE_BLOG}when-to-move-from-tally-to-erp` },
-        { label: "ERP for the ceramic industry", href: `${SITE_BLOG}erp-for-ceramic-industry` },
+        { label: "CRM for small business in India", href: `${SITE_BLOG}crm-for-small-business-in-india` },
+        { label: "Custom vs off-the-shelf software", href: `${SITE_BLOG}custom-software-vs-off-the-shelf-software` },
         { label: "Modulerse, our custom ERP", href: "/products/modulerse" },
       ],
     },
@@ -229,55 +199,6 @@ export const DEEP_DIVES = {
         ],
       },
       more: [{ label: "AI chatbot cost in India", href: `${SITE_BLOG}ai-chatbot-cost-in-india` }],
-    },
-  ],
-  "/services/payment-integration-services": [
-    {
-      id: "pay-gateways",
-      label: "Choosing a Gateway",
-      question: "Which payment gateway should you integrate in India?",
-      answer: "For customers paying in rupees, an Indian gateway such as Razorpay, PayU or Cashfree covers UPI, cards, net banking and wallets. For international customers, Stripe or PayPal handle other currencies. Many businesses integrate one of each behind a single checkout. Compare current fees on each gateway's own pricing page before you choose.",
-      table: {
-        highlight: 2,
-        cols: ["Gateway", "Typical use", "Note"],
-        rows: [
-          ["Razorpay", "Indian customers: UPI, cards, net banking, subscriptions", "Standard 2% platform fee per successful domestic transaction, plus GST (as of 1 November 2026)"],
-          ["PayU / Cashfree", "Indian customers, alternatives to Razorpay", "Check current pricing on their sites"],
-          ["Stripe", "International cards and multi-currency billing", "Strong for subscriptions and SaaS"],
-          ["PayPal", "International buyers who prefer a PayPal wallet", "Usually added alongside a card gateway"],
-        ],
-      },
-      source: { label: `Razorpay pricing (${CHECKED})`, href: "https://razorpay.com/pricing/" },
-    },
-    {
-      id: "pay-done-right",
-      label: "Done Properly",
-      question: "What does a reliable payment integration include?",
-      answer: "Taking a payment is the easy part. A reliable integration confirms every payment on the server, handles refunds and failures, and reconciles what the gateway settled against your orders, so nothing is marked paid that wasn't.",
-      points: [
-        { title: "Server-side confirmation", body: "Orders are marked paid only after the gateway's signed webhook confirms it, never from the browser alone." },
-        { title: "Refunds and failures", body: "Full and partial refunds from your admin panel, and clear retry paths when UPI or a card payment fails." },
-        { title: "Reconciliation", body: "A daily match of settlements against orders, with mismatches flagged." },
-        { title: "Split payouts", body: "For marketplaces, commissions and seller payouts through tools like Razorpay Route or Stripe Connect.", links: [{ label: "Marketplace development", href: "/services/marketplace-development" }] },
-      ],
-    },
-  ],
-  "/services/marketplace-development": [
-    {
-      id: "mkt-needs",
-      label: "Beyond a Store",
-      question: "What does a multi-vendor marketplace need that a normal store doesn't?",
-      answer: "A marketplace is a store plus everything needed to manage other sellers: onboarding and verifying them, splitting each payment between seller and platform, routing orders to the right seller, and handling reviews and disputes. A marketplace MVP is priced in our above-$20,000 e-commerce band, and the payout logic is usually the most important part to get right.",
-      points: [
-        { title: "Seller onboarding", body: "Sign-up, KYC documents, bank details and approval before a seller can list." },
-        { title: "Commissions and payouts", body: "Automatic split of each payment into the platform's commission and the seller's share, through Razorpay Route or Stripe Connect." },
-        { title: "Order routing", body: "Each item in a basket goes to its own seller, with separate shipping and status." },
-        { title: "Trust", body: "Reviews, ratings, dispute handling and seller performance reports." },
-      ],
-      more: [
-        { label: "Car marketplace case study", href: "/case-study/car-marketplace-case-study" },
-        { label: "Payment integration", href: "/services/payment-integration-services" },
-      ],
     },
   ],
   "/services/performance-optimization": [
@@ -395,7 +316,7 @@ export const DEEP_DIVES = {
         { title: "Tally", body: "Vouchers, ledgers and stock synced from your website, ERP or app through Tally's XML/ODBC interface." },
         { title: "GST e-invoicing", body: "B2B invoices registered through a GST Suvidha Provider API, for businesses above the ₹5 crore threshold." },
         { title: "WhatsApp Business", body: "Order updates, reminders and support conversations through the WhatsApp Business Platform." },
-        { title: "Payments and shipping", body: "Razorpay, PayU or Stripe for payments; courier and Shiprocket APIs for labels and tracking.", links: [{ label: "Payment integration", href: "/services/payment-integration-services" }] },
+        { title: "Payments and shipping", body: "Razorpay, PayU or Stripe for payments; courier and Shiprocket APIs for labels and tracking." },
       ],
     },
   ],
@@ -469,7 +390,7 @@ export const DEEP_DIVES = {
       answer: "Fintech software has to be secure and auditable before it is clever: verified onboarding, payment flows that reconcile, a record of who changed what, and personal data handled to India's DPDP Rules. We design those in from the first sprint rather than adding them before an audit.",
       points: [
         { title: "Onboarding and KYC", body: "Document capture and verification steps with a clear status for each customer." },
-        { title: "Payments that reconcile", body: "Gateway integration with server-side confirmation and daily settlement matching.", links: [{ label: "Payment integration", href: "/services/payment-integration-services" }] },
+        { title: "Payments that reconcile", body: "Gateway integration with server-side confirmation and daily settlement matching." },
         { title: "Audit trails", body: "Every change to money or customer data logged with who, what and when." },
         { title: "Practice software", body: "Our own Audytee is practice management software for CA firms.", links: [{ label: "Audytee", href: "/products/audytee" }] },
       ],
@@ -485,7 +406,7 @@ export const DEEP_DIVES = {
       points: [
         { title: "School management app", body: "Attendance, homework, fees, notices and results for staff, parents and students in one app.", links: [{ label: "School management case study", href: "/case-study/school-management-case-study" }] },
         { title: "Online course platforms", body: "Course catalogue, enrolment, payments and lesson delivery.", links: [{ label: "EdTech website case study", href: "/case-study/edtech-case-study" }] },
-        { title: "Fees and payments", body: "Fee schedules, UPI and card payments, receipts and reminders for overdue fees.", links: [{ label: "Payment integration", href: "/services/payment-integration-services" }] },
+        { title: "Fees and payments", body: "Fee schedules, UPI and card payments, receipts and reminders for overdue fees." },
         { title: "Children's data", body: "India's DPDP Act requires verifiable consent from a parent or guardian before processing a child's personal data, so it is built into sign-up.", links: [{ label: "DPDP compliance guide", href: `${SITE_BLOG}dpdp-act-compliance-for-small-business` }] },
       ],
     },
@@ -499,7 +420,7 @@ export const DEEP_DIVES = {
       points: [
         { title: "Storefront", body: "Shopify, WooCommerce or a custom store, built mobile-first.", links: [{ label: "NextGen fashion store", href: "/case-study/nextgen-case-study" }, { label: "Book collections store", href: "/case-study/book-collections-case-study" }] },
         { title: "Inventory and orders", body: "One source of truth across the store, warehouse and marketplaces, so nothing oversells." },
-        { title: "Payments and GST", body: "UPI, cards and COD, with a GST invoice generated for every order.", links: [{ label: "Payment integration", href: "/services/payment-integration-services" }] },
+        { title: "Payments and GST", body: "UPI, cards and COD, with a GST invoice generated for every order." },
         { title: "D2C food and FMCG", body: "Batch-aware stock and a fast checkout for packaged food brands.", links: [{ label: "Makhana store case study", href: "/case-study/makhana-store-case-study" }] },
       ],
       more: [{ label: "E-commerce website development cost in India", href: `${SITE_BLOG}e-commerce-website-development-cost-in-india` }],
@@ -558,7 +479,7 @@ export const DEEP_DIVES = {
       answer: "Two kinds of work: the product itself (multi-tenant architecture, roles, subscription billing and the features customers pay for) and the internal systems that run the company as it grows, such as billing reconciliation, onboarding and support escalation, which usually start in spreadsheets.",
       points: [
         { title: "Product features", body: "New modules, integrations and dashboards built by a team that works in your repository.", links: [{ label: "SaaS product development", href: "/services/saas-product-development" }] },
-        { title: "Billing and subscriptions", body: "Plans, trials, upgrades and invoices through Razorpay or Stripe.", links: [{ label: "Payment integration", href: "/services/payment-integration-services" }] },
+        { title: "Billing and subscriptions", body: "Plans, trials, upgrades and invoices through Razorpay or Stripe." },
         { title: "Internal operations", body: "Billing reconciliation, onboarding and escalation moved out of spreadsheets.", links: [{ label: "Business operations case study", href: "/case-study/smart-business-case-study" }] },
         { title: "AI features", body: "Search, summaries and assistants inside the product.", links: [{ label: "Generative AI solutions", href: "/services/generative-ai-solutions" }] },
       ],
@@ -586,7 +507,7 @@ export const DEEP_DIVES = {
       answer: "Mostly a booking system that never double-books: live availability, payments that confirm instantly, and confirmations by email and WhatsApp. Behind it sits the part guests don't see, which covers inventory across channels, cancellations and refunds, and reports that show occupancy and revenue by day.",
       points: [
         { title: "Booking engine", body: "Live availability, pricing rules and instant confirmation on your own website." },
-        { title: "Payments and refunds", body: "UPI, cards and international payments, with cancellations and partial refunds handled in the system.", links: [{ label: "Payment integration", href: "/services/payment-integration-services" }] },
+        { title: "Payments and refunds", body: "UPI, cards and international payments, with cancellations and partial refunds handled in the system." },
         { title: "Guest messages", body: "Confirmations, reminders and updates by email and WhatsApp." },
         { title: "Reports", body: "Occupancy, revenue and booking sources by day, without exporting spreadsheets.", links: [{ label: "Data analytics & BI", href: "/services/data-analytics" }] },
       ],

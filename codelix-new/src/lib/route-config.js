@@ -10,7 +10,6 @@ export const STATIC_ROUTES = [
   "/services/web-development",
   "/services/application-development",
   "/services/ui-ux-design",
-  "/services/e-commerce-solutions",
   "/services/custom-software-development",
   "/services/ai-development",
   "/services/data-analytics",

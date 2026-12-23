@@ -44,14 +44,9 @@ const ESTIMATE_MAP = {
   "UI/UX & Product Design": BASE_ESTIMATES["UI"],
   "UX Research & Design Systems": BASE_ESTIMATES["UI"],
   
-  // E-Commerce Family
-  "E-Commerce Solutions": BASE_ESTIMATES["Ecom"],
-  "Marketplace Development": BASE_ESTIMATES["Ecom"],
-  "Payment Integration Services": BASE_ESTIMATES["Ecom"],
-  
   // Enterprise Software Family
-  "Enterprise Software Solutions": BASE_ESTIMATES["Enterprise"],
-  "ERP & CRM Development": BASE_ESTIMATES["Enterprise"],
+  "Custom Software Development": BASE_ESTIMATES["Enterprise"],
+  "CRM Development": BASE_ESTIMATES["Enterprise"],
   "API Development & Integration": BASE_ESTIMATES["Enterprise"],
   "Legacy System Modernization": BASE_ESTIMATES["Enterprise"],
   

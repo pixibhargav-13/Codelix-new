@@ -38,7 +38,6 @@ import UIUXDesign from "./MyComponents/UIUXDesignV2/UIUXDesignV2";
 import DataAnalytics from "./MyComponents/DataAnalyticsV2/DataAnalyticsV2";
 import SupportManagedServices from "./MyComponents/SupportManagedServicesV2/SupportManagedServicesV2";
 import ApplicationDevelopment from "./MyComponents/ApplicationDevelopmentV2/ApplicationDevelopmentV2";
-import ECommerceSolutions from "./MyComponents/ECommerceSolutionsV2/ECommerceSolutionsV2";
 import CustomSoftwareDevelopment from "./MyComponents/CustomSoftwareDevelopmentV2/CustomSoftwareDevelopmentV2";
 import AIDevelopment from "./MyComponents/AIDevelopmentV2/AIDevelopmentV2";
 import About from "./MyComponents/AboutV2/AboutV2";
@@ -122,7 +121,6 @@ const RouteSEO = () => {
         path !== "/services/web-development" && 
         path !== "/services/application-development" && 
         path !== "/services/ui-ux-design" && 
-        path !== "/services/e-commerce-solutions" && 
         path !== "/services/custom-software-development" && 
         path !== "/services/ai-development" && 
         path !== "/services/data-analytics" && 
@@ -158,7 +156,6 @@ const AppRoutes = () => {
           <Route path="/services/web-development" element={<WebDevelopment />} />
           <Route path="/services/application-development" element={<ApplicationDevelopment />} />
           <Route path="/services/ui-ux-design" element={<UIUXDesign />} />
-          <Route path="/services/e-commerce-solutions" element={<ECommerceSolutions />} />
           <Route path="/services/custom-software-development" element={<CustomSoftwareDevelopment />} />
           <Route path="/services/ai-development" element={<AIDevelopment />} />
           <Route path="/services/data-analytics" element={<DataAnalytics />} />

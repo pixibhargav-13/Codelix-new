@@ -127,7 +127,7 @@ export const INDUSTRIES = [
     tagline: "Ordering and operations that hold up during a dinner rush.",
     challenges: ["Online ordering that breaks under peak-hour traffic", "Menu and inventory updates spread across platforms", "Delivery and reservation systems that don't talk to each other"],
     body: "Ordering, reservation, and inventory systems built to stay reliable during the busiest hour of the night, not just in a quiet demo.",
-    services: ["Web Development", "E-Commerce Solutions", "Custom Software Development"],
+    services: ["Web Development", "Custom Software Development"],
     problems: withFixes(
       ["Online ordering that breaks under peak-hour traffic", "Menu and inventory updates spread across platforms", "Delivery and reservation systems that don't talk to each other"],
       ["Ordering systems load-tested against a real dinner rush, not just a quiet afternoon demo.", "One place to update the menu and inventory instead of syncing three platforms by hand.", "Delivery and reservations sharing one system, so a booked table and an incoming order don't collide."]
@@ -150,7 +150,7 @@ export const INDUSTRIES = [
     tagline: "A fast, low-friction path from landing to checkout.",
     challenges: ["Cart abandonment from slow or clunky checkout", "Inventory and orders spread across tools", "Mobile traffic that converts worse than desktop"],
     body: "Storefronts engineered around speed and trust — fast product discovery, a frictionless checkout, and a backend your team can actually run.",
-    services: ["E-Commerce Solutions", "Web Development"],
+    services: ["Web Development", "Custom Software Development"],
     problems: withFixes(
       ["Cart abandonment from slow or clunky checkout", "Inventory and orders spread across tools", "Mobile traffic that converts worse than desktop"],
       ["A checkout engineered for speed and clarity, cutting the friction that causes cart abandonment.", "Inventory and orders unified into one backend your team can actually run day to day.", "A mobile experience treated as the primary path, not a shrunk-down desktop layout."]

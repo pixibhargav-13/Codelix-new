@@ -97,7 +97,6 @@ const UIUXDesign = lazy(() => import("./MyComponents/UIUXDesignV2/UIUXDesignV2")
 const DataAnalytics = lazy(() => import("./MyComponents/DataAnalyticsV2/DataAnalyticsV2"));
 const SupportManagedServices = lazy(() => import("./MyComponents/SupportManagedServicesV2/SupportManagedServicesV2"));
 const ApplicationDevelopment = lazy(() => import("./MyComponents/ApplicationDevelopmentV2/ApplicationDevelopmentV2"));
-const ECommerceSolutions = lazy(() => import("./MyComponents/ECommerceSolutionsV2/ECommerceSolutionsV2"));
 const CustomSoftwareDevelopment = lazy(() => import("./MyComponents/CustomSoftwareDevelopmentV2/CustomSoftwareDevelopmentV2"));
 const AIDevelopment = lazy(() => import("./MyComponents/AIDevelopmentV2/AIDevelopmentV2"));
 const About = lazy(() => import("./MyComponents/AboutV2/AboutV2"));
@@ -226,7 +225,6 @@ const RouteSEO = () => {
         path !== "/services/web-development" && 
         path !== "/services/application-development" && 
         path !== "/services/ui-ux-design" && 
-        path !== "/services/e-commerce-solutions" && 
         path !== "/services/custom-software-development" && 
         path !== "/services/ai-development" && 
         path !== "/services/data-analytics" && 
@@ -256,7 +254,6 @@ const ROUTES = (
           <Route path="/services/web-development" element={<WebDevelopment />} />
           <Route path="/services/application-development" element={<ApplicationDevelopment />} />
           <Route path="/services/ui-ux-design" element={<UIUXDesign />} />
-          <Route path="/services/e-commerce-solutions" element={<ECommerceSolutions />} />
           <Route path="/services/custom-software-development" element={<CustomSoftwareDevelopment />} />
           <Route path="/services/ai-development" element={<AIDevelopment />} />
           <Route path="/services/data-analytics" element={<DataAnalytics />} />

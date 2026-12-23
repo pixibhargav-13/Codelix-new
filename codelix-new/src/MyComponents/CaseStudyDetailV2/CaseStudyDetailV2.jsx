@@ -60,7 +60,7 @@ const CATEGORY_SERVICE = {
   "Web Development": { label: "Web Development", path: "/services/web-development" },
   "Application Development": { label: "Mobile App Development", path: "/services/application-development" },
   "UI/UX Design": { label: "UI/UX Design", path: "/services/ui-ux-design" },
-  "E-Commerce Solutions": { label: "E-Commerce Development", path: "/services/e-commerce-solutions" },
+  "E-Commerce Solutions": { label: "Web Development", path: "/services/web-development" },
   "Custom Software Development": { label: "Custom Software Development", path: "/services/custom-software-development" },
   "AI Development": { label: "AI Development", path: "/services/ai-development" },
   "Data Analytics": { label: "Data Analytics", path: "/services/data-analytics" },

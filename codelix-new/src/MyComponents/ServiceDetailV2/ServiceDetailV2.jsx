@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Globe, LayoutDashboard, Gauge, Search, ShieldCheck, Smartphone, Wrench, Check, TrendingDown, Clock, EyeOff, Unlink, PhoneOff, Building2, Store, Rocket, GraduationCap, HeartPulse, Landmark, BookOpen, Palette, PenTool, ShoppingCart, Code2, Sparkles, BarChart3, LifeBuoy } from "lucide-react";
+import { Globe, LayoutDashboard, Gauge, Search, ShieldCheck, Smartphone, Wrench, Check, TrendingDown, Clock, EyeOff, Unlink, PhoneOff, Building2, Store, Rocket, GraduationCap, HeartPulse, Landmark, BookOpen, Palette, Code2, Sparkles, BarChart3, LifeBuoy } from "lucide-react";
 
 /* web-specific stack subset */
 import techReact from "../Images/react.webp";
@@ -87,13 +87,11 @@ const COMPARE_ROWS = [
 
 /* cross-sell to the rest of the catalogue */
 const OTHER_SERVICES = [
-  { icon: Smartphone, n: "02", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
-  { icon: PenTool, n: "03", title: "UI/UX & Product Design", body: "UX research, wireframes, prototypes, design systems, and accessibility.", path: "/services/ui-ux-design" },
-  { icon: ShoppingCart, n: "04", title: "E-Commerce Solutions", body: "Custom stores, B2B commerce platforms, marketplaces, and payment integrations.", path: "/services/e-commerce-solutions" },
-  { icon: Code2, n: "05", title: "Enterprise Software Solutions", body: "ERP, CRM, workflow automation, legacy modernization, and integrations.", path: "/services/custom-software-development" },
-  { icon: Sparkles, n: "06", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
-  { icon: BarChart3, n: "07", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
-  { icon: LifeBuoy, n: "08", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
+  { icon: Sparkles, n: "01", title: "AI & Automation Solutions", body: "AI agents, chatbots, generative AI, and workflow automation that works.", path: "/services/ai-development" },
+  { icon: BarChart3, n: "02", title: "Data Analytics & Business Intelligence", body: "Dashboards, reporting, data visualization, and predictive analytics.", path: "/services/data-analytics" },
+  { icon: Code2, n: "03", title: "Custom Software Development", body: "CRM, API integrations, and legacy modernization.", path: "/services/custom-software-development" },
+  { icon: Smartphone, n: "04", title: "Application Development", body: "Mobile apps, SaaS platforms, and cloud-native solutions built from scratch.", path: "/services/application-development" },
+  { icon: LifeBuoy, n: "06", title: "Support & Managed Services", body: "Ongoing maintenance, technical support, and dedicated team augmentation.", path: "/services/support-managed-services" },
 ];
 
 /* what's actually included — the deliverables buyers want spelled out */
@@ -154,7 +152,7 @@ const PAGE = {
   estRange: [0.85, 1.25, 2], // [low x, high x, minimum weeks]
   name: "Web Development",
   answer: "Codelix IT Solutions is a web application development company in Ahmedabad, India. We build websites and web applications with hand-written code, on a fixed written quote. A typical project takes 2–12 weeks, starts with a discovery call and includes support after launch.",
-  status: "Service 01 · Web Development",
+  status: "Service 05 · Web Development",
   h1: "Web Application Development Company in India",
   heroLine: "Websites that are",
   heroAccent: "fast, findable, and yours.",

@@ -319,7 +319,7 @@ const RAW = [
       { title: "Speed & conversion fixes", body: "Removing app bloat and fixing Core Web Vitals on product and collection pages." },
     ],
     skills: ["Shopify Liquid & Online Store 2.0", "Shopify apps & APIs", "Headless Shopify (Hydrogen / Next.js)", "WooCommerce & WordPress", "Razorpay, Stripe & PayPal", "Shiprocket & shipping integrations", "Google Analytics 4 & pixels", "Page speed optimisation"],
-    services: ["/services/e-commerce-solutions", "/services/payment-integration-services"],
+    services: ["/services/web-development", "/services/performance-optimization"],
     matchTools: ["shopify", "woocommerce"],
     faqs: [
       { q: "Can you migrate our store to Shopify?", a: "Yes. Products, variants, customers and order history are moved, and old URLs are redirected so you keep your search rankings." },
@@ -429,7 +429,7 @@ const RAW = [
       { title: "Modernisation", body: "Upgrading old Java EE and Spring applications to current Spring Boot." },
     ],
     skills: ["Java 17/21", "Spring Boot & Spring Security", "Spring Data JPA & Hibernate", "MySQL & PostgreSQL", "REST & gRPC APIs", "Kafka & RabbitMQ", "Docker & AWS", "JUnit & Testcontainers"],
-    services: ["/services/custom-software-development", "/services/erp-crm-development"],
+    services: ["/services/custom-software-development", "/services/crm-development"],
     matchTools: ["spring boot", "java"],
     faqs: [
       { q: "Why choose Java and Spring Boot for a backend?", a: "For long-lived business systems: strong typing, mature tooling, excellent database support and a huge hiring pool. It is a common choice for ERP, finance and enterprise software." },

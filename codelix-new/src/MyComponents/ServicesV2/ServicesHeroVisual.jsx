@@ -72,25 +72,19 @@ const ServicesHeroVisual = () => {
               <span className="shv-kw">const</span> <span className="shv-var">activeServices</span> = [
             </div>
             <div className="shv-code-line indent">
-              <span className="shv-str">"Web Development"</span>,
+              <span className="shv-str">"AI & Automation"</span>,
+            </div>
+            <div className="shv-code-line indent">
+              <span className="shv-str">"Data Analytics & BI"</span>,
+            </div>
+            <div className="shv-code-line indent">
+              <span className="shv-str">"Custom Software Development"</span>,
             </div>
             <div className="shv-code-line indent">
               <span className="shv-str">"Application Development"</span>,
             </div>
             <div className="shv-code-line indent">
-              <span className="shv-str">"UI/UX & Product Design"</span>,
-            </div>
-            <div className="shv-code-line indent">
-              <span className="shv-str">"E-Commerce Solutions"</span>,
-            </div>
-            <div className="shv-code-line indent">
-              <span className="shv-str">"Enterprise Software Solutions"</span>,
-            </div>
-            <div className="shv-code-line indent">
-              <span className="shv-str">"AI & Automation"</span>,
-            </div>
-            <div className="shv-code-line indent">
-              <span className="shv-str">"Data Analytics & BI"</span>,
+              <span className="shv-str">"Web Development"</span>,
             </div>
             <div className="shv-code-line indent">
               <span className="shv-str">"Support & Managed Services"</span>
@@ -102,7 +96,7 @@ const ServicesHeroVisual = () => {
               <span className="shv-class">Codelix</span>.<span className="shv-fn">deploy</span>(<span className="shv-var">activeServices</span>).<span className="shv-fn">then</span>(() {`=>`} {`{`}
             </div>
             <div className="shv-code-line indent">
-              <span className="shv-class">Console</span>.<span className="shv-fn">log</span>(<span className="shv-str">"All 8 services online."</span>);<span className="shv-cursor">_</span>
+              <span className="shv-class">Console</span>.<span className="shv-fn">log</span>(<span className="shv-str">"All 6 services online."</span>);<span className="shv-cursor">_</span>
             </div>
             <div className="shv-code-line">
               {`}`});
