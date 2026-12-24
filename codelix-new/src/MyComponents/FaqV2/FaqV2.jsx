@@ -14,6 +14,7 @@ import "./FaqV2.css";
 import FaqHeroVisual from "./FaqHeroVisual";
 import NavbarV2 from "../Shared/NavbarV2";
 import FaqSection from '../Shared/FaqSection';
+import { BUYER_FAQS } from "../../data/buyerFaqs";
 import CtaSection from '../Shared/CtaSection';
 
 
@@ -21,6 +22,7 @@ import CtaSection from '../Shared/CtaSection';
    elsewhere on the site (HomepageFaq.jsx, ProcessV2, IndustriesV2, WorkV2)
    — compiled into one place, not new/invented answers */
 const FAQS = [
+  ...BUYER_FAQS,
   { category: "General", q: "What if I need changes after the project is delivered?", a: "We offer a revision window after delivery for design or functionality tweaks. For ongoing improvements, we recommend our maintenance plan, which covers updates, enhancements, and tech support." },
   { category: "General", q: "Can you sign an NDA before starting the project?", a: "Of course. We take confidentiality seriously and are happy to sign an NDA before discussing or starting your project to protect your ideas and data." },
   { category: "Pricing & Billing", q: "How does billing work?", a: "Our billing process is simple and transparent. After finalising your project scope, we provide a detailed quotation with milestones. Payments are made in phases: an upfront deposit, followed by milestone-based instalments as work progresses." },
