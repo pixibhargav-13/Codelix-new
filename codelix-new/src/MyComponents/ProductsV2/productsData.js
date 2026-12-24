@@ -80,9 +80,9 @@ export const PRODUCTS = [
       { n: "20", title: "Profitability Engine", icon: TrendingUp, body: "₹/hr per client and forecasts" },
     ],
     ai: {
-      label: "AI Features — Never Existed Anywhere Else",
-      heading: "Six unique AI capabilities, built for real CA problems.",
-      body: "Not available on any other practice management platform in India.",
+      label: "AI Features",
+      heading: "Six AI features, built for real CA problems.",
+      body: "Built around how CA firms track clients, deadlines, documents and billing.",
       items: [
         { icon: Sparkles, title: "Client Health Score", body: "AI scores every client on payment history, document speed and compliance record. Know instantly who is truly valuable to your firm." },
         { icon: Zap, title: "Ripple Effect Alerts", body: "Miss GSTR-1? AI calculates the full chain reaction — which filings are affected and the total penalty impact in rupees." },
@@ -135,7 +135,6 @@ export const PRODUCTS = [
       { value: "90,000+", label: "Registered CA firms in India" },
       { value: "5,00,000+", label: "Practicing Chartered Accountants" },
       { value: "₹2,400 Cr", label: "Estimated addressable market" },
-      { value: "0", label: "Modern AI-powered CA platforms before Audytee" },
     ],
     faq: [
       { q: "Who is Audytee for?", a: "Chartered accountant firms in India that run clients, tasks, compliance deadlines and billing across Excel sheets and WhatsApp today." },
@@ -149,12 +148,6 @@ export const PRODUCTS = [
         "4 beta CA firms onboarded in Ahmedabad",
         "AI document analyzer and voice task features active",
         "GST and IT notice auto-fetch working in production",
-      ],
-      roadmap: [
-        { period: "Q3 2026", body: "100 firms — Ahmedabad launch with CA association partnerships" },
-        { period: "Q4 2026", body: "500 firms — Pan-India launch with referral program" },
-        { period: "Q1 2027", body: "2,000 firms — Mobile app v2, Tally sync, articleship module" },
-        { period: "Q2 2027", body: "5,000 firms — Enterprise tier, white-label, Series A" },
       ],
     },
   },
@@ -378,7 +371,7 @@ export const PRODUCTS = [
       { q: "Is Modulerse a ready-made product or custom software?", a: "Custom. We start from a proven set of modules, then design and build the ERP around how your business works: your stages, your units, your words and your approval ladder." },
       { q: "Do we have to take every module?", a: "No. Start with the modules that hurt most today, usually inventory or sales, and add the rest once they are in daily use." },
       { q: "Does it replace Tally?", a: "It can. Modulerse has its own Finance & Accounts module with GST returns, e-invoice and e-way bill. If your accountant prefers Tally, keep it: Modulerse syncs with Tally so your books stay in step." },
-      { q: "Where does our data live?", a: "On your own server. You get full domain access and full database access, so your data is always yours." },
+      { q: "Where does our data live?", a: "On your own server. You get full domain access and full database access, so your data is always yours. The source code stays with Codelix." },
       { q: "How long does it take to go live?", a: "Typically 4 to 12 weeks, depending on how many modules you take, how complex your workflow is and how much data we move across." },
       { q: "How much does Modulerse cost?", a: "There is no fixed price list, because every Modulerse is built around one business. After a free consultation you get a written proposal with the modules, timeline and a clear quote. After go-live, an annual maintenance plan, typically 15 to 20% of the setup cost, covers support, GST updates, bug fixes and monitoring." },
       { q: "Does it work on mobile?", a: "Yes. Office teams use the web app; floor and site staff use the mobile app for attendance, bill scans and approvals, on the same live data." },
@@ -403,7 +396,7 @@ export const PRODUCTS = [
     sub: "AanganOne replaces manual, paper-based society processes with a single, powerful mobile application for residents, admins, committee members, and security guards.",
     stats: [
       { value: "4", label: "User roles" },
-      { value: "12", label: "Core features" },
+      { value: "13", label: "Core features" },
       { value: "2", label: "Platforms — iOS & Android" },
     ],
     problem: {

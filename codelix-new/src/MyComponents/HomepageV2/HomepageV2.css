@@ -395,6 +395,16 @@
   transition: opacity .4s var(--ease-premium) .18s, transform .5s var(--ease-premium) .18s, visibility 0s linear .18s;
 }
 
+/* the same panel for keyboard users. focus-visible, so a mouse click on a link
+   doesn't leave it open; its own rule, so a browser without :has() keeps hover. */
+.v2-nav-dropdown:has(:focus-visible) .v2-nav-dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: none;
+}
+
 .v2-nav-dropdown-head {
   grid-column: 1 / -1;
   position: relative;
@@ -1074,13 +1084,16 @@
   flex-direction: column;
   overflow: hidden;
   max-height: 0;
-  transition: max-height 0.4s var(--ease-premium), padding 0.4s ease;
+  /* hidden, not just clipped: Tab must skip a collapsed group's links */
+  visibility: hidden;
+  transition: max-height 0.4s var(--ease-premium), padding 0.4s ease, visibility 0.4s;
 }
 
 .v2-drawer-sublinks.open {
   /* the Services list (26 links in 7 groups) is ~1,500px tall on a phone;
      an 800px cap cut it off mid-list. Big enough for every submenu. */
   max-height: 3000px;
+  visibility: visible;
   padding: 10px 0 00px 0;
 }
 

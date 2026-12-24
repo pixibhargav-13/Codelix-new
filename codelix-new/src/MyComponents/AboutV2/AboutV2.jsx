@@ -206,7 +206,7 @@ export default function AboutV2() {
                   <span>Work with us</span>
                   <i className="v2-btn-arrow">→</i>
                 </Link>
-                <a className="v2-hero-secondary" href="#story">
+                <a className="v2-hero-secondary" href="#stats">
                   <span className="v2-hero-secondary-label">Our story</span>
                 </a>
               </div>

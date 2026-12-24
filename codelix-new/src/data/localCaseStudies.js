@@ -24,7 +24,8 @@ export const LOCAL_CASE_STUDIES = [
     card_title: "Brass Manufacturing ERP",
     card_description: "Parmeshwari Brass, Jamnagar: 56,000+ kg tracked across 13 forging parties.",
     card_tags: ["Manufacturing ERP", "Custom Software", "Spring Boot", "React"],
-    cover_image_url: `${IMG}/hero-banner.webp`,
+    cover_image_url: `${IMG}/hero-card.webp`,
+    share_image_url: `${IMG}/hero-banner.webp`,
     eyebrow: "Case study · Manufacturing ERP",
     hero_stats: [
       { value: "56,000+ kg", label: "Brass tracked through forging" },
@@ -94,7 +95,7 @@ export const LOCAL_CASE_STUDIES = [
   {
     slug: "ishita-industries-client-portal-erp",
     hero_illustration: "/case-studies/ishita/hero-banner.webp",
-    title: "An ERP with a client portal: 550+ orders a year, each tracked from plating to dispatch.",
+    title: "An ERP with a client portal: 185 orders in four months, each tracked from plating to dispatch.",
     description:
       "Ishita Industries has made brass and metal components in Jamnagar since 1994. Codelix built its company website, then an ERP with a client portal. Customers raise orders from their own login and follow every line to dispatch, while the office runs stock, job work and weekly wages from the same system.",
     meta_description:
@@ -105,9 +106,10 @@ export const LOCAL_CASE_STUDIES = [
     tags: ["Client Portal", "ERP", "Spring Boot", "React"],
     tools: ["Java 21", "Spring Boot 3.5", "PostgreSQL", "React 19", "Vite", "Tailwind CSS", "OpenAPI", "JWT auth", "Electron"],
     card_title: "Brass Parts ERP + Client Portal",
-    card_description: "Ishita Industries, Jamnagar: 550+ portal orders a year, each followed to dispatch.",
+    card_description: "Ishita Industries, Jamnagar: 185 portal orders in the first four months, each followed to dispatch.",
     card_tags: ["Client Portal", "Custom Software", "Spring Boot", "React"],
-    cover_image_url: "/case-studies/ishita/hero-banner.webp",
+    cover_image_url: "/case-studies/ishita/hero-card.webp",
+    share_image_url: "/case-studies/ishita/hero-banner.webp",
     eyebrow: "Case study · ERP with client portal",
     hero_link: { label: "Follow one order", href: "#challenges" },
     hero_stats: [
@@ -196,7 +198,8 @@ export const LOCAL_CASE_STUDIES = [
     card_title: "Construction ERP for a Tender Contractor",
     card_description: "Hi-Tech Construction, Rajkot: four apps and a tender spreadsheet replaced by one ERP.",
     card_tags: ["Construction ERP", "Custom Software", "Spring Boot", "Next.js"],
-    cover_image_url: "/case-studies/hitech/hero-banner.webp",
+    cover_image_url: "/case-studies/hitech/hero-card.webp",
+    share_image_url: "/case-studies/hitech/hero-banner.webp",
     eyebrow: "Case study · Construction ERP",
     hero_link: { label: "See what it replaced", href: "#challenges" },
     hero_stats: [

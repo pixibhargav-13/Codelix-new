@@ -23,7 +23,7 @@ import { useCaseStudies } from "../CaseStudyDetailV2/useCaseStudies";
 import { ADDITIONAL_SERVICES, additionalServiceBySlug } from "./additionalServicesData";
 import { pickRelated } from "../../lib/pickRelated";
 import NavbarV2 from "../Shared/NavbarV2";
-import { inlineName, withArticle } from "../../lib/text";
+import { inlineName } from "../../lib/text";
 import FaqSection from "../Shared/FaqSection";
 import DeepDive from "../Shared/DeepDive";
 import RelatedReading from "../Shared/RelatedReading";
@@ -66,17 +66,19 @@ const PROCESS = [
 const getFaqs = (svc) => {
   const name = inlineName(svc.title);
   const firstCover = svc.covers?.[0]?.title || svc.covers?.[0];
+  /* monthlyPricing: services billed monthly, where a fixed price and a build estimate don't apply */
+  const pricing = { q: `How do you price ${name}?`, a: svc.monthlyPricing || "Fixed scope, fixed price — you get a written quote before any work starts, based on what you actually need, not an hourly guess." };
   /* questions written for this service (additionalServicesContent.js), then
      the two that hold for every engagement — pricing and after launch */
   if (svc.faqs?.length) {
     return [
       ...svc.faqs,
-      { q: `How is ${name} priced?`, a: "Fixed scope, fixed price — you get a written quote before any work starts, based on what you actually need, not an hourly guess." },
+      pricing,
       { schema: false, q: "What happens after launch?", a: "Every project includes a post-launch support window for fixes. After that, you can keep us on a monthly retainer for updates, fixes, and support." },
     ];
   }
   return [
-    { q: `How is ${name} priced?`, a: "Fixed scope, fixed price — you get a written quote before any work starts, based on what you actually need, not an hourly guess." },
+    pricing,
     { q: `How long does a typical ${name} engagement take?`, a: "It depends on scope, but most engagements run 2–12 weeks. Use the estimator above for a rough range, then we'll firm it up on a call." },
     firstCover
       ? { q: `Does ${name} include ${firstCover}?`, a: `Yes — ${firstCover} is one of the things covered under this service. See "What's Included" above for the full list of what's in scope.` }
@@ -323,9 +325,15 @@ export default function AdditionalServiceDetailV2() {
                   <span>Schedule a call</span>
                   <i className="v2-btn-arrow">→</i>
                 </Link>
-                <a className="v2-hero-secondary" href="#estimate">
-                  <span className="v2-hero-secondary-label">Estimate my project</span>
-                </a>
+                {svc.monthlyPricing ? (
+                  <Link className="v2-hero-secondary" to="/pricing">
+                    <span className="v2-hero-secondary-label">See pricing</span>
+                  </Link>
+                ) : (
+                  <a className="v2-hero-secondary" href="#estimate">
+                    <span className="v2-hero-secondary-label">Estimate my project</span>
+                  </a>
+                )}
               </div>
             </div>
 
@@ -504,6 +512,7 @@ export default function AdditionalServiceDetailV2() {
       </section>
 
       {/* ══════════ 5 · INTERACTIVE ESTIMATOR ══════════ */}
+      {!svc.monthlyPricing && (
       <section className="v2-section v2-section--void sd2-est-section" id="estimate">
         <div className="sd2-est">
           <div className="sd2-est-head">
@@ -590,6 +599,7 @@ export default function AdditionalServiceDetailV2() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ══════════ 8 · TECH ══════════ */}
       <section className="v2-section v2-tech" id="stack">
@@ -621,7 +631,7 @@ export default function AdditionalServiceDetailV2() {
         <div className="sd2-case-head">
           <div>
             <p className="v2-label">What You Receive</p>
-            <h2 className="v2-heading">What you receive from {withArticle(inlineName(svc.title))} project.</h2>
+            <h2 className="v2-heading">What you receive.</h2>
           </div>
           <p className="v2-lede">
             What lands in your accounts when the project closes.

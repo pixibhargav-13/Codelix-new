@@ -561,7 +561,7 @@ export const DEEP_DIVES = {
       id: "price-bands",
       label: "All Price Ranges",
       question: "How much does software development cost in India?",
-      answer: "On our published pricing, a business website costs $1,500–$5,000, a mobile app MVP $5,000–$15,000, an online store $3,000–$8,000, a focused ERP, CRM or custom system $10,000–$25,000, and a first AI or automation project $5,000–$15,000. Larger versions of each move into the higher bands below. Maintenance starts at $500–$1,500 a month.",
+      answer: "On our published pricing, a business website costs $1,500–$5,000, a mobile app MVP $5,000–$15,000, a focused ERP, CRM or custom system $10,000–$25,000, and a first AI or automation project $5,000–$15,000. Larger versions of each move into the higher bands below. Maintenance starts at $500–$1,500 a month.",
       table: { cols: ["Project type", "Simple", "Standard", "Complex"], rows: bandRows },
       more: [
         { label: "Website cost guide", href: `${SITE_BLOG}website-development-cost-in-india` },

@@ -135,7 +135,7 @@
   border: .8px solid var(--rule);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 13.5px;
+  font-size: 16px; /* under 16px, iPhones zoom the page in on focus */
   color: #fff;
   font-family: inherit;
   resize: vertical;

@@ -11,6 +11,7 @@ import {
 import codelixLogo from "../Images/codelix-logo.webp";
 import V2MobileDrawer from "../HomepageV2/V2MobileDrawer";
 import { LISTED_PRODUCTS } from "../ProductsV2/productsData";
+import { trapTab } from "../../lib/trapTab";
 import "./NavbarV2.css";
 
 const getCategoryIcon = (title) => {
@@ -65,6 +66,7 @@ export default function NavbarV2() {
      dataset.scrollY outlives that, which is exactly how a stale offset used to
      get restored on the new page. */
   const lockedRef = useRef(false);
+  const burgerRef = useRef(null);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -105,6 +107,7 @@ export default function NavbarV2() {
         /* same instance, same page: the drawer was simply dismissed, so put
            the reader back where they were */
         lockedRef.current = false;
+        burgerRef.current?.focus({ preventScroll: true });
         if (stored) window.scrollTo(0, parseInt(stored));
       } else if (stored) {
         /* a fresh navbar mounting on top of someone else's lock — a drawer
@@ -122,7 +125,13 @@ export default function NavbarV2() {
         requestAnimationFrame(toTop);
       }
     }
-    const onKey = (e) => { if (e.key === "Escape") setMobileOpen(false); };
+    const onKey = (e) => {
+      if (mobileOpen) trapTab(e, document.querySelector(".v2-drawer"));
+      if (e.key !== "Escape") return;
+      setMobileOpen(false);
+      /* closes a dropdown opened by keyboard focus */
+      if (document.activeElement?.closest(".v2-nav-dropdown")) document.activeElement.blur();
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.position = "";
@@ -142,7 +151,7 @@ export default function NavbarV2() {
             {/* low priority: on blog pages the hero image is the LCP and should be fetched first */}
             <img src={codelixLogo} alt="Codelix" width="544" height="188" fetchPriority="low" />
           </Link>
-          <div className="v2-nav-links">
+          <div className="v2-nav-links" onClick={() => document.activeElement?.blur()}>
             <div className="v2-nav-dropdown">
               <Link to="/services">Services <span className="v2-nav-dropdown-chevron">▾</span></Link>
               <div className="v2-nav-dropdown-panel" data-lenis-prevent>
@@ -194,7 +203,7 @@ export default function NavbarV2() {
                     <div className="v2-nav-mega-menu-left-bg-icon">
                       <Building2 size={160} strokeWidth={0.5} />
                     </div>
-                    <h3 className="v2-nav-mega-menu-left-title">Industry Expertise</h3>
+                    <p className="v2-nav-mega-menu-left-title">Industry Expertise</p>
                     <p className="v2-nav-mega-menu-left-desc">
                       We engineer powerful, scalable software solutions perfectly tailored to the unique challenges of your industry.
                     </p>
@@ -224,7 +233,7 @@ export default function NavbarV2() {
                     <div className="v2-nav-mega-menu-left-bg-icon">
                       <Boxes size={160} strokeWidth={0.5} />
                     </div>
-                    <h3 className="v2-nav-mega-menu-left-title">Our Products</h3>
+                    <p className="v2-nav-mega-menu-left-title">Our Products</p>
                     <p className="v2-nav-mega-menu-left-desc">
                       Beyond client work — SaaS products we design, build, and run ourselves.
                     </p>
@@ -270,6 +279,7 @@ export default function NavbarV2() {
           <div className="v2-nav-actions">
             <Link className="v2-btn v2-btn--filled v2-nav-cta" to="/contact">Book a consultation</Link>
             <button
+              ref={burgerRef}
               className={`v2-burger ${mobileOpen ? "open" : ""}`}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}

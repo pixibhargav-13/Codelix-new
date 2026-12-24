@@ -217,6 +217,21 @@ async function takenSlots(dt) {
   return [...new Set(data.map((r) => r.booking_time).filter(Boolean))];
 }
 
+/* The visitor's own earlier request can have saved this slot before their
+   connection dropped; their retry is a success, not a clash. */
+async function ownBooking(dt, d) {
+  const { label, legacy } = dateLabels(dt);
+  const { data } = await supa()
+    .from("enquiries")
+    .select("id")
+    .eq("form_type", "booking")
+    .in("booking_date", [label, legacy])
+    .eq("booking_time", d.bookingTime)
+    .eq("email", d.email)
+    .limit(1);
+  return !!data?.length;
+}
+
 async function persist(formType, d) {
   /* Optional on purpose: without these the endpoint still emails, so a missing
      variable degrades to the old behaviour instead of dropping the enquiry. */
@@ -263,7 +278,10 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   if (!originAllowed(req)) return res.status(403).json({ error: "Forbidden" });
 
+  /* Behind Cloudflare, x-forwarded-for is Cloudflare's own address, shared by
+     many visitors; cf-connecting-ip is the visitor. */
   const ip =
+    req.headers["cf-connecting-ip"] ||
     (req.headers["x-forwarded-for"] || "").split(",")[0].trim() ||
     req.socket?.remoteAddress ||
     "unknown";
@@ -301,6 +319,7 @@ export default async function handler(req, res) {
     }
     const taken = await takenSlots(dt);
     if (taken && taken.includes(d.bookingTime)) {
+      if (await ownBooking(dt, d)) return res.status(200).json({ message: "received", stored: true });
       return res.status(409).json({
         error: "Sorry, that time was just booked by someone else. Please pick another slot.",
         taken,
@@ -309,24 +328,14 @@ export default async function handler(req, res) {
     d.bookingDate = dateLabels(dt).label;
   }
 
-  const to = RECEIVERS[formType]();
-  if (!to || !process.env.SMTP_HOST || !process.env.SMTP_EMAIL) {
-    /* Log for us, stay vague for the caller — an error response should never
-       tell a stranger which secrets are configured. */
-    console.error("contact: mail not configured", {
-      formType,
-      receiver: !!to,
-      host: !!process.env.SMTP_HOST,
-    });
-    return res.status(500).json({ error: "Unable to send your message right now. Please email us directly." });
-  }
-
   /* Store first: if the mail fails, the enquiry still exists. */
   const persisted = await persist(formType, d);
   /* 23505 = the unique slot index refused it: someone else's booking for this
      exact date + time was saved a moment earlier. Nothing was stored. */
   if (formType === "booking" && persisted.code === "23505") {
-    const taken = await takenSlots(isoDate(d.bookingDateIso));
+    const dt = isoDate(d.bookingDateIso);
+    if (await ownBooking(dt, d)) return res.status(200).json({ message: "received", stored: true });
+    const taken = await takenSlots(dt);
     return res.status(409).json({
       error: "Sorry, that time was just booked by someone else. Please pick another slot.",
       taken: taken || [d.bookingTime],
@@ -337,11 +346,16 @@ export default async function handler(req, res) {
   }
 
   try {
+    const to = RECEIVERS[formType]();
+    /* caught below: logged for us, vague for the caller */
+    if (!to || !process.env.SMTP_HOST || !process.env.SMTP_EMAIL) throw new Error("mail not configured");
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT) || 587,
       secure: Number(process.env.SMTP_PORT) === 465,
       auth: { user: process.env.SMTP_EMAIL, pass: process.env.SMTP_PASSWORD },
+      /* the enquiry is already saved; don't keep the visitor waiting on a slow mail server */
+      connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 8000,
     });
 
     const who = String(d.name).slice(0, 60);

@@ -53,8 +53,8 @@ export default function ContactV2() {
   /* real form state + submission logic, ported from /contact */
   const [formData, setFormData] = useState({
     name: "", contact: "", email: "", company: "",
-    designation: "", service: "Select", aboutProject: "",
-    budget: "Select", timeline: "Select", howHeard: "",
+    designation: "", service: "", aboutProject: "",
+    budget: "", timeline: "", howHeard: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -108,8 +108,8 @@ export default function ContactV2() {
         e.target.reset();
         setFormData({
           name: "", contact: "", email: "", company: "",
-          designation: "", service: "Select", aboutProject: "",
-          budget: "Select", timeline: "Select", howHeard: "",
+          designation: "", service: "", aboutProject: "",
+          budget: "", timeline: "", howHeard: "",
         });
       } else {
         trackEvent("form_error", { form: "contact_form", reason: `http_${response.status}` });
@@ -129,7 +129,7 @@ export default function ContactV2() {
   const filledCount = useMemo(() => {
     return REQUIRED_FIELDS.filter((k) => {
       const v = formData[k];
-      return v && v !== "Select";
+      return !!v;
     }).length;
   }, [formData]);
   /* the cost calculator links here with ?service=…&note=…, so the visitor
@@ -309,7 +309,7 @@ export default function ContactV2() {
                   <div className="contact-field">
                     <label htmlFor="contact-service">Service*</label>
                     <select id="contact-service" name="service" required value={formData.service} onChange={handleChange}>
-                      <option disabled value="Select">Select</option>
+                      <option disabled value="">Select</option>
                       {FOOTER_ALL_SERVICES.map(s => (
                         <option key={s.label} value={s.label}>{s.label}</option>
                       ))}
@@ -328,7 +328,7 @@ export default function ContactV2() {
                   <div className="contact-field">
                     <label htmlFor="contact-budget">Budget</label>
                     <select id="contact-budget" name="budget" value={formData.budget} onChange={handleChange}>
-                      <option disabled value="Select">Select</option>
+                      <option disabled value="">Select</option>
                       <option>Under $1500</option>
                       <option>$1500 - $5,000</option>
                       <option>$5,000 - $10,000</option>
@@ -340,7 +340,7 @@ export default function ContactV2() {
                   <div className="contact-field">
                     <label htmlFor="contact-timeline">Timeline</label>
                     <select id="contact-timeline" name="timeline" value={formData.timeline} onChange={handleChange}>
-                      <option disabled value="Select">Select</option>
+                      <option disabled value="">Select</option>
                       <option>1-3 months</option>
                       <option>3-6 months</option>
                       <option>6-12 months</option>
@@ -387,7 +387,7 @@ export default function ContactV2() {
             </div>
             <p className="contact-live-label">Inquiry completeness</p>
 
-            <div className="contact-live-card">
+            <div className="contact-live-card" data-clarity-mask="true">
               <div className="contact-live-row">
                 <span>Name</span>
                 <strong>{formData.name || "—"}</strong>
@@ -398,15 +398,15 @@ export default function ContactV2() {
               </div>
               <div className="contact-live-row">
                 <span>Service</span>
-                <strong>{formData.service !== "Select" ? formData.service : "—"}</strong>
+                <strong>{formData.service || "—"}</strong>
               </div>
               <div className="contact-live-row">
                 <span>Budget</span>
-                <strong>{formData.budget !== "Select" ? formData.budget : "—"}</strong>
+                <strong>{formData.budget || "—"}</strong>
               </div>
               <div className="contact-live-row">
                 <span>Timeline</span>
-                <strong>{formData.timeline !== "Select" ? formData.timeline : "—"}</strong>
+                <strong>{formData.timeline || "—"}</strong>
               </div>
             </div>
           </aside>

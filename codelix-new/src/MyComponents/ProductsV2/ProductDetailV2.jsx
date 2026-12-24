@@ -515,16 +515,6 @@ export default function ProductDetailV2() {
                   <li key={i}><Check size={16} strokeWidth={2.5} />{pt}</li>
                 ))}
               </ul>
-              {p.traction.roadmap && (
-                <div className="pd2-roadmap pd2-reveal">
-                  {p.traction.roadmap.map((r, i) => (
-                    <div className="pd2-roadmap-row" key={i}>
-                      <span className="pd2-roadmap-period">{r.period}</span>
-                      <span className="pd2-roadmap-body">{r.body}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
           </div>
         </section>

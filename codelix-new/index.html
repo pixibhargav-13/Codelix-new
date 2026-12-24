@@ -17,6 +17,7 @@
 
     (function () {
       function loadGtag() {
+        if (/^\/admin/.test(location.pathname)) return;
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RY4BJQ5095';
@@ -37,6 +38,8 @@
     window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
     (function () {
       function loadClarity() {
+        /* the admin panel shows customers' details: never record it */
+        if (/^\/admin/.test(location.pathname)) return;
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.clarity.ms/tag/zdyv7r2idi';

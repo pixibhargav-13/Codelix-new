@@ -6,6 +6,7 @@
    Title/description are used verbatim as given; "covers" is that same
    description broken into its listed items, not invented detail. */
 
+import { HIRE_HOURLY, HIRE_MONTHLY } from "../../lib/pricingBands.js";
 import {
   Cloud, CloudCog, Plug, Workflow, Building2, Bot, Sparkles, Server,
   PenTool, Store, CreditCard, RefreshCw, BarChart3, TrendingUp, Database,
@@ -305,6 +306,7 @@ const RAW = [
     keywords: "website security and maintenance, application security, software maintenance services, security audit, website maintenance services, vulnerability fixing",
     icon: ShieldCheck,
     title: "Security & Maintenance",
+    monthlyPricing: "A monthly plan, starting at $500–$1,500 a month depending on the system. You get the exact price in writing before work starts.",
     description: "Security updates, vulnerability fixes, monitoring, backups, maintenance, and ongoing technical support.",
     relatedCategory: null,
     problems: pains([
@@ -323,6 +325,7 @@ const RAW = [
     keywords: "dedicated development team, hire dedicated developers, offshore development team India, hire developers in India, remote development team, staff augmentation",
     icon: Users,
     title: "Dedicated Development Teams",
+    monthlyPricing: `Monthly, from ${HIRE_HOURLY} per developer, which is about ${HIRE_MONTHLY} full-time. You get the exact cost in a written proposal before anyone starts.`,
     description: "Hire dedicated developers, UI/UX designers, QA engineers, AI engineers, and full-stack development teams.",
     relatedCategory: null,
     problems: pains([
