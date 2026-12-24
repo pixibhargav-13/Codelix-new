@@ -87,6 +87,7 @@ const MODELS = [
 const FAQS = [
   { q: "How does billing work?", a: "After finalising your project scope, we provide a detailed quotation with milestones. Payments are made in phases: an upfront deposit, followed by milestone-based instalments as work progresses." },
   { q: "Does industry experience change your pricing?", a: "No — pricing is based on scope and complexity, the same estimator and process regardless of sector." },
+  { q: "Who keeps the source code?", a: "Codelix does. Your data, domain and accounts stay yours." },
   { q: "What is your cancellation policy?", a: "You can cancel a project at any stage with written notice. Work completed up to the cancellation date is billed accordingly, and any unused payment balance is refunded — see our Refund Policy for the full breakdown." },
   { q: "Is the initial consultation free?", a: "Yes. The discovery call and the written proposal that follows are both free, with no obligation to proceed." },
 ];

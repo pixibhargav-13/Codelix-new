@@ -710,7 +710,7 @@ span.v2-label.pd2-reveal {
   flex-shrink: 0;
 }
 
-/* ── Traction + roadmap ──────────────────────────────────── */
+/* ── Traction ──────────────────────────────────── */
 .pd2-traction-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -736,36 +736,6 @@ span.v2-label.pd2-reveal {
   color: var(--prod-accent);
   flex-shrink: 0;
   margin-top: 2px;
-}
-
-.pd2-roadmap {
-  display: flex;
-  flex-direction: column;
-}
-
-.pd2-roadmap-row {
-  display: flex;
-  gap: 16px;
-  padding: 14px 0;
-  border-top: .8px solid var(--rule);
-}
-
-.pd2-roadmap-row:last-child {
-  border-bottom: .8px solid var(--rule);
-}
-
-.pd2-roadmap-period {
-  flex-shrink: 0;
-  width: 90px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--prod-accent);
-}
-
-.pd2-roadmap-body {
-  font-size: 13px;
-  color: var(--text-55);
-  line-height: 1.5;
 }
 
 @media (max-width: 800px) {

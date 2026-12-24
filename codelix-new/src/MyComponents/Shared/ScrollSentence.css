@@ -242,3 +242,41 @@
     filter: none;
   }
 }
+
+/* Reduced motion: ScrollSentence.jsx never animates the lines in, so show them
+   as a plain stacked list instead of a tall empty stage. */
+@media (prefers-reduced-motion: reduce) {
+  .v2-sentence {
+    height: auto !important;
+  }
+
+  .v2-sentence-sticky {
+    position: static;
+    height: auto;
+    padding-block: 80px;
+  }
+
+  .v2-sentence-bgs {
+    display: none;
+  }
+
+  .v2-sentence .v2-sentence-word {
+    position: static;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* these lines are light, for the dark backdrops that are not shown here */
+  .v2-sentence--light .v2-sentence-word:nth-child(n) {
+    color: var(--ink);
+  }
+
+  .v2-sentence--light .v2-sentence-sticky::after {
+    display: none;
+  }
+
+  .v2-sentence--centered .v2-sentence-word {
+    margin-inline: auto;
+  }
+}

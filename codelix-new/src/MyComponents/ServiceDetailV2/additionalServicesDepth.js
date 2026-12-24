@@ -31,7 +31,7 @@ export const SERVICE_DEPTH = {
     deliverables: [
       { title: "Production environment", body: "Hosting, database and deploy pipeline set up in your own cloud account." },
       { title: "Billing account", body: "Plans and webhooks configured in your Razorpay or Stripe account, not ours." },
-      { title: "Architecture notes", body: "How tenants, roles and billing fit together, so the next developer starts quickly." },
+      { title: "Architecture notes", body: "How tenants, roles and billing fit together, written down for your team." },
     ],
   },
   "cloud-solutions-migration": {
@@ -226,7 +226,7 @@ export const SERVICE_DEPTH = {
     ],
     deliverables: [
       { title: "Audit report", body: "Risks, dependencies and the recommended approach per module." },
-      { title: "Upgraded codebase", body: "Modern code with automated tests, in your repository." },
+      { title: "Upgraded system", body: "The modernised system running with your data, plus admin access and a user guide. The source code stays with Codelix; your data and accounts stay yours." },
       { title: "Migration scripts", body: "Data migration scripts with the checks used to verify them." },
       { title: "Decommission plan", body: "How and when the old system is switched off and archived." },
     ],
@@ -311,7 +311,7 @@ export const SERVICE_DEPTH = {
     ],
     deliverables: [
       { title: "Audit report", body: "Baseline, causes found, and before-and-after numbers for each fix." },
-      { title: "Code changes", body: "Every fix as a reviewed change in your repository." },
+      { title: "Code changes", body: "Every fix as a reviewed change in your existing repository." },
       { title: "Monitoring", body: "Ongoing tracking of the key speed metrics." },
       { title: "Next steps", body: "Remaining improvements ranked by impact and effort." },
     ],

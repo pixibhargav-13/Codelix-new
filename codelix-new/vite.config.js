@@ -119,6 +119,9 @@ export default defineConfig(({ command, isSsrBuild }) => ({
              ClientStrip, …) were each their own sub-2KB request; they import
              each other, so keeping them in ONE chunk also avoids any
              cross-chunk init-order problem */
+          /* they carry ~25KB of text for the pages that show them; in
+             site-shared every page downloaded it */
+          if (/\/MyComponents\/Shared\/(DeepDive|RelatedReading)\.jsx/.test(id)) return;
           if (id.includes('/MyComponents/Shared/')) return 'site-shared';
           if (id.includes('/lib/splitTitleLines') || id.includes('/lib/introGate')) return 'site-shared';
           if (

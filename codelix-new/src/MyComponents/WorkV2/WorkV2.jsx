@@ -40,6 +40,12 @@ const CATEGORIES = [
   "Data Analytics",
 ];
 
+/* the values are the spellings stored with each project; only the label is corrected */
+const INDUSTRY_LABELS = {
+  "Ai & Data": "AI & Data",
+  "Food and Bavarages": "Food & Beverages",
+  "Real estae and construction": "Real Estate & Construction",
+};
 const INDUSTRIES = [
   "All Industries",
   "Manufacturing",
@@ -62,7 +68,7 @@ const TESTIMONIALS = STATIC_TESTIMONIALS;
 
 const STATS = [
   { value: 75, suffix: "+", label: "Clients served", note: "A selection of their projects is shown here", ring: 75 },
-  { value: 6, suffix: "", label: "Industries covered", note: "Not one narrow niche", ring: 60 },
+  { value: 11, suffix: "", label: "Industries served", note: "Not one narrow niche", ring: 60 },
 ];
 
 const FAQS = [
@@ -180,7 +186,7 @@ export default function WorkV2() {
               </nav>
 
               <div className="v2-hero-top sv2-hero-reveal">
-                <span className="v2-hero-status"><i /> 15+ real projects, six industries</span>
+                <span className="v2-hero-status"><i /> 75+ clients served, 11 industries</span>
                 <h1 className="v2-hero-eyebrow">Portfolio — Web, App &amp; ERP Projects</h1>
               </div>
               <h2 className="sd2-hero-title">
@@ -312,7 +318,7 @@ export default function WorkV2() {
               className="wv-industry-select"
               aria-label="Filter by industry"
             >
-              {INDUSTRIES.map(ind => <option key={ind} value={ind}>{ind}</option>)}
+              {INDUSTRIES.map(ind => <option key={ind} value={ind}>{INDUSTRY_LABELS[ind] || ind}</option>)}
             </select>
           </div>
         </div>

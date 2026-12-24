@@ -3,11 +3,12 @@
 import http from "node:http";
 import assert from "node:assert/strict";
 
-let taken = [], insertError = null, noSourceColumn = false, inserted = [];
+let taken = [], owner = "", insertError = null, noSourceColumn = false, inserted = [];
 const db = http.createServer((req, res) => {
   let raw = "";
   req.on("data", (c) => (raw += c)).on("end", () => {
     res.setHeader("content-type", "application/json");
+    if (req.method === "GET" && req.url.includes("email=eq.")) return res.end(JSON.stringify(req.url.includes(encodeURIComponent(owner)) && owner ? [{ id: 1 }] : []));
     if (req.method === "GET") return res.end(JSON.stringify(taken.map((t) => ({ booking_time: t }))));
     if (insertError) { res.statusCode = 409; return res.end(JSON.stringify(insertError)); }
     const row = JSON.parse(raw || "{}");
@@ -38,6 +39,9 @@ const book = (bookingDateIso, bookingTime = "11:00 AM") =>
 taken = ["11:00 AM"];
 assert.deepEqual(await call("GET", null, { slots: day(ok) }), [200, { taken: ["11:00 AM"] }]);
 assert.equal((await book(day(ok)))[0], 409, "taken slot is refused");
+owner = "t@example.test";
+assert.equal((await book(day(ok)))[0], 200, "a retry of your own booking is not a clash");
+owner = "";
 taken = [];
 assert.equal((await book(day(-1)))[0], 400, "past date is refused");
 assert.equal((await book(day(120)))[0], 400, "date too far ahead is refused");
@@ -50,6 +54,20 @@ insertError = null;
 const [code, body] = await book(day(ok));
 assert.equal(code, 200, "free slot is saved even when email fails");
 assert.equal(body.stored, true);
+
+// a missing mail setting must not lose the enquiry
+delete process.env.SMTP_HOST; inserted = [];
+assert.deepEqual(await call("POST", { formType: "contact", name: "T", email: "t@example.test" }), [200, { message: "received", stored: true, emailed: false }]);
+assert.equal(inserted.length, 1, "saved without mail settings");
+process.env.SMTP_HOST = "127.0.0.1";
+
+// the limit follows the visitor, not the Cloudflare address they share
+const from = (visitor) => new Promise((done) => handler(
+  { method: "POST", query: {}, body: { formType: "contact", name: "T", email: "t@example.test" }, headers: { origin: "http://localhost", "x-forwarded-for": "172.64.0.1", "cf-connecting-ip": visitor } },
+  { setHeader() {}, status(c) { this.c = c; return this; }, json() { done(this.c); } }));
+for (let i = 0; i < 7; i++) assert.equal(await from("203.0.113." + i), 200, "different visitors share no limit");
+for (let i = 0; i < 5; i++) await from("198.51.100.1");
+assert.equal(await from("198.51.100.1"), 429, "one visitor is still limited");
 
 // where a visit came from
 const H = "www.codelixitsolutions.com";

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { trackLead, trackEvent } from "../../lib/analytics";
 import { getLeadSource } from "../../lib/leadSource";
+import { trapTab } from "../../lib/trapTab";
 import { X, Calendar as CalendarIcon, Clock, ChevronRight, ChevronLeft, CheckCircle2 } from "lucide-react";
 import { useLenis } from 'lenis/react';
 import "./BookingModal.css";
@@ -23,11 +24,12 @@ const TIME_SLOTS = [
 const isoOf = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-/* Slots are in IST. On today's date, hide start times that have already
-   passed in India, whatever the visitor's own time zone is. */
+/* Slots are in IST. Hide start times that have already passed in India,
+   whatever the visitor's own time zone is; west of India "today" can already
+   be yesterday there. */
 function slotPassed(date, time) {
   const ist = new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000);
-  if (isoOf(date) !== isoOf(ist)) return false;
+  if (isoOf(date) !== isoOf(ist)) return isoOf(date) < isoOf(ist);
   const [hm, ap] = time.split(" ");
   let h = Number(hm.split(":")[0]) % 12;
   if (ap === "PM") h += 12;
@@ -135,7 +137,10 @@ export default function BookingModal({ openOnMount = false }) {
     if (!isOpen) return;
     const opener = document.activeElement;
     dialogRef.current?.focus();
-    const onKey = (e) => { if (e.key === "Escape") setIsOpen(false); };
+    const onKey = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+      trapTab(e, dialogRef.current);
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
@@ -190,6 +195,8 @@ export default function BookingModal({ openOnMount = false }) {
           type="button"
           className={`booking-cal-cell day ${disabled ? "disabled" : ""} ${isSelected ? "selected" : ""}`}
           disabled={disabled}
+          aria-label={date.toDateString()}
+          aria-pressed={isSelected}
           onClick={() => {
             setSelectedDate(date);
             setSelectedTime(null);
@@ -318,6 +325,7 @@ export default function BookingModal({ openOnMount = false }) {
                             type="button"
                             className={`booking-time-btn ${selectedTime === time ? "selected" : ""} ${isTaken ? "taken" : ""}`}
                             disabled={off}
+                            aria-pressed={selectedTime === time}
                             aria-label={isTaken ? `${time}, already booked` : time}
                             onClick={() => { setSelectedTime(time); setError(""); }}
                           >

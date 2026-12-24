@@ -61,8 +61,6 @@ const PAGE = {
   /* Modulerse is the ERP product; the Codelix ERP editions are linked here only
      from the two ERP case studies */
   modulerse: { label: "Modulerse, our custom ERP", path: "/products/modulerse", body: "14 modules for 21 industries, built around how your business works." },
-  erpBrass: { label: "Codelix ERP for brass", path: "/products/codelix-erp/brass", body: "Our ERP edition for brass forging, casting, plating and export units." },
-  erpConstruction: { label: "Codelix ERP for construction", path: "/products/codelix-erp/construction", body: "Our ERP edition for tender contractors and builders." },
   csParmeshwari: { label: "Case study: brass manufacturing ERP", path: "/case-study/parmeshwari-brass-erp", body: "The ERP that runs both factory floors of a Jamnagar brass fittings maker." },
   csHitech: { label: "Case study: construction ERP", path: "/case-study/hitech-construction-erp", body: "Tenders, sites, payroll and accounts for a Rajkot contractor, in one system." },
   manufacturing: { label: "Software for manufacturing", path: "/industries/manufacturing", body: "Production, inventory and dispatch systems for factories." },
@@ -128,8 +126,8 @@ export const RELATED_READING = {
   "/services/ui-ux-design": [POST.uxConversions, POST.designSystems, POST.pwa],
   "/services/crm-development": [POST.crmSmb, POST.b2bPortal, POST.customVsOts, POST.customCost, PAGE.modulerse, PAGE.calculator],
   /* the two ERP case studies link back to their editions */
-  "/case-study/parmeshwari-brass-erp": [PAGE.erpBrass, POST.brassErp, PAGE.modulerse],
-  "/case-study/hitech-construction-erp": [PAGE.erpConstruction, POST.constructionErp, PAGE.modulerse],
+  "/case-study/parmeshwari-brass-erp": [POST.brassErp, PAGE.modulerse],
+  "/case-study/hitech-construction-erp": [POST.constructionErp, PAGE.modulerse],
   "/services/workflow-automation": [POST.waReminders, POST.bsuid, POST.aiForBusiness],
   "/services/saas-product-development": [POST.saasOnPrem, POST.customCost],
   "/services/cloud-solutions-migration": [POST.saasOnPrem],

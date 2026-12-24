@@ -65,9 +65,9 @@ const METHOD = [
 /* The three ERP case studies with real figures lead (owner, 12 Dec 2026);
    two other kinds of project follow so the list isn't ERP-only. */
 const WORK = [
-  { n: "SYS · 01", tag: "Manufacturing ERP · Jamnagar", title: "A brass manufacturing ERP that tracks every kilo, from forging to dispatch", link: "/case-study/parmeshwari-brass-erp", thumb: "/case-studies/parmeshwari/hero-banner.webp" },
-  { n: "SYS · 02", tag: "ERP + Client Portal · Jamnagar", title: "An ERP with a client portal: 550+ orders a year, each tracked from plating to dispatch", link: "/case-study/ishita-industries-client-portal-erp", thumb: "/case-studies/ishita/hero-banner.webp" },
-  { n: "SYS · 03", tag: "Construction ERP · Rajkot", title: "One construction ERP replaced four apps and a tender spreadsheet", link: "/case-study/hitech-construction-erp", thumb: "/case-studies/hitech/hero-banner.webp" },
+  { n: "SYS · 01", tag: "Manufacturing ERP · Jamnagar", title: "A brass manufacturing ERP that tracks every kilo, from forging to dispatch", link: "/case-study/parmeshwari-brass-erp", thumb: "/case-studies/parmeshwari/hero-card.webp" },
+  { n: "SYS · 02", tag: "ERP + Client Portal · Jamnagar", title: "An ERP with a client portal: 185 orders in four months, each tracked from plating to dispatch", link: "/case-study/ishita-industries-client-portal-erp", thumb: "/case-studies/ishita/hero-card.webp" },
+  { n: "SYS · 03", tag: "Construction ERP · Rajkot", title: "One construction ERP replaced four apps and a tender spreadsheet", link: "/case-study/hitech-construction-erp", thumb: "/case-studies/hitech/hero-card.webp" },
   { n: "SYS · 04", tag: "Society Management", title: "A Smart Society Management App for Modern Residential Communities", link: "/case-study/smart-society-management-case-study", thumb: workThree },
   { n: "SYS · 05", tag: "Marketplace", title: "A Feature-Rich Mobile Marketplace for Buying & Selling Cars", link: "/case-study/car-marketplace-case-study", thumb: workFour },
 ];
