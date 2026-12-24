@@ -1,0 +1,98 @@
+.loc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.loc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .025);
+  transition: border-color .3s ease;
+}
+
+.loc-card:hover {
+  border-color: var(--rule-strong);
+}
+
+.loc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.loc-card h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.loc-card h3 svg {
+  color: #7c9bff;
+}
+
+.loc-office {
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: rgba(124, 155, 255, .14);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.loc-card > p {
+  flex: 1;
+  margin: 14px 0 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-55);
+}
+
+.loc-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc-card li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.loc-card li svg {
+  margin-left: auto;
+  flex: none;
+  transition: transform .3s ease;
+}
+
+.loc-card li a:hover svg {
+  transform: translateX(3px);
+}
+
+/* read out and indexed, not shown: the card already names the city */
+.loc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.loc-card--else .v2-btn {
+  align-self: flex-start;
+  margin-bottom: 12px;
+}

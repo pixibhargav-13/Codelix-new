@@ -61,6 +61,7 @@ import Blog from "./MyComponents/BlogV2/BlogV2";
 import BlogDetail from "./MyComponents/BlogDetailV2/BlogDetailV2";
 import CaseStudy from "./MyComponents/CaseStudyV2/CaseStudyV2";
 import CaseStudyDetail from "./MyComponents/CaseStudyDetailV2/CaseStudyDetailV2";
+import Locations from "./MyComponents/LocationsV2/LocationsV2";
 import LocationLanding from "./MyComponents/LocationLandingV2/LocationLandingV2";
 import HireDevelopers from "./MyComponents/HireDevelopersV2/HireDevelopersV2";
 import HireDeveloperDetail from "./MyComponents/HireDevelopersV2/HireDeveloperDetailV2";
@@ -181,6 +182,7 @@ const AppRoutes = () => {
           <Route path="/refund-policy" element={<RefundPolicy />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/technologies" element={<Technologies />} />
+          <Route path="/locations" element={<Locations />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/sitemap" element={<Sitemap />} />
@@ -215,7 +217,7 @@ const AppRoutes = () => {
           </Route>
 
           {/* city landing pages ("best website development company in surat" etc.) —
-              search-only, linked from nowhere on the site; see LocationLandingV2.jsx.
+              linked from /locations and the service pages; see LocationLandingV2.jsx.
               Only single-segment URLs that no literal route above claims reach it,
               and it renders NotFound for any slug that is not one of those pages. */}
           <Route path="/:slug" element={<LocationLanding />} />

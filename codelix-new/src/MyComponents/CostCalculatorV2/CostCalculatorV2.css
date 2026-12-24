@@ -105,6 +105,12 @@
   white-space: nowrap;
 }
 
+.v2 .cc2-inr {
+  margin: 0 0 14px;
+  font-size: 17px;
+  color: rgba(242, 240, 236, .8);
+}
+
 .cc2-visually-hidden {
   position: absolute;
   width: 1px;

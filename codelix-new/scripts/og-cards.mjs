@@ -115,6 +115,7 @@ const TOP_LEVEL = {
   "/technologies": { eyebrow: "Our Stack", headline: "The tools we build on, and why." },
   "/pricing": { eyebrow: "Pricing", headline: "How pricing actually works." },
   "/faq": { eyebrow: "Questions", headline: "Straight answers before you commit." },
+  "/locations": { eyebrow: "Cities We Serve", headline: "Software for businesses across Gujarat." },
   "/blog": { eyebrow: "Insights", headline: "What we learn, written down." },
 };
 

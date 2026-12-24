@@ -10,6 +10,8 @@
    facts the site already states (proposal in 48 hours, a first small task
    in week one); no new numbers or claims about Codelix. */
 
+import { BASE_ESTIMATES, HIRE_HOURLY, HIRE_MONTHLY } from "./pricingBands.js";
+
 const BLOG = "/blog/";
 const hire = (slug, label) => ({ label: label || `Hire ${slug} developers`, href: `/hire-developers/${slug}` });
 
@@ -66,6 +68,28 @@ export const HIRE_DEEP_DIVES = {
   ],
 
   "/hire-developers/angular": [
+    {
+      id: "ng-versions",
+      label: "Angular & AngularJS",
+      question: "Can you hire AngularJS developers in India for an older app?",
+      answer: "Yes. Our Angular developers maintain AngularJS (1.x) apps and move them to current Angular screen by screen, while your team keeps using the app. Google ended AngularJS support on 31 December 2021, so an app still on it no longer gets security fixes. Check your version here first.",
+      table: {
+        highlight: 2,
+        cols: ["Your version", "Support status", "What to hire for"],
+        rows: [
+          ["AngularJS 1.x", "Ended 31 December 2021", "Urgent fixes, then a screen-by-screen migration"],
+          ["Angular 2 to 20", "No longer supported", "An upgrade one major version at a time, then new features"],
+          ["Angular 21", "Security fixes until June 2027", "New features, with the next upgrade planned"],
+          ["Angular 22", "Active until June 2027", "New features and new modules"],
+        ],
+      },
+      source: { label: "Angular releases page, checked 25 December 2026", href: "https://angular.dev/reference/releases" },
+      more: [
+        { label: "HR benefits portal case study", href: "/case-study/hr-portal-case-study" },
+        { label: "Payroll system case study", href: "/case-study/payroll-case-study" },
+        { label: "Legacy system modernization", href: "/services/legacy-system-modernization" },
+      ],
+    },
     {
       id: "ng-compare",
       label: "Angular vs React vs Vue",
@@ -301,6 +325,35 @@ export const HIRE_DEEP_DIVES = {
   /* second batch, by Search Console impressions (Oct–Nov 2026): AI 1,221
      at pos 67, Android 493 at pos 59, Laravel pos 50–66, MERN pos 70–87 */
   "/hire-developers/ai": [
+    {
+      id: "ai-cost",
+      label: "Cost",
+      question: "How much does it cost to hire an AI developer in India?",
+      answer: `From ${HIRE_HOURLY} at Codelix, or about ${HIRE_MONTHLY} for a full-time dedicated developer. If you have one job to automate, a fixed-price project from $5,000 is often simpler. You also pay the model provider for usage: about $5 to $105 a month for a chatbot sending 10,000 replies, depending on the model.`,
+      table: {
+        highlight: 1,
+        cols: ["What you need", "Cost", "Best when"],
+        rows: [
+          ["One AI developer, full time", `From ${HIRE_MONTHLY}`, "You have a product and a steady list of AI features"],
+          ["One AI task, fixed price", BASE_ESTIMATES.AI[0], "A chatbot, document reader or automation with a clear finish"],
+          ["AI agent connected to your CRM or ERP", BASE_ESTIMATES.AI[1], "The AI has to look things up and take actions"],
+          ["Several AI workflows with monitoring", BASE_ESTIMATES.AI[2], "Many teams will rely on it every day"],
+        ],
+      },
+      source: { label: "our worked example, model prices checked 29 October 2026", href: `${BLOG}ai-chatbot-cost-in-india` },
+    },
+    {
+      id: "ai-jobs",
+      label: "Where To Start",
+      question: "What should your first AI project be?",
+      answer: "Pick a job your team repeats every day, that you can measure, and where a person can check the result. These four usually fit.",
+      points: [
+        { title: "The same customer questions", body: "Order status, prices and opening hours, answered from your own data. Measure: chats closed without staff." },
+        { title: "Typing bills into software", body: "AI reads the bill, matches it to the order and a person approves. Measure: minutes per bill.", links: [{ label: "AI invoice processing costs", href: `${BLOG}ai-invoice-processing-for-indian-businesses` }] },
+        { title: "Finding answers in old files", body: "Staff ask manuals, policies or past quotes in plain words and see the source page. Measure: time to an answer." },
+        { title: "Sorting new enquiries", body: "Each enquiry is read, tagged and sent to the right person with a draft reply. Measure: time to first reply." },
+      ],
+    },
     {
       id: "ai-compare",
       label: "Which AI Developer",

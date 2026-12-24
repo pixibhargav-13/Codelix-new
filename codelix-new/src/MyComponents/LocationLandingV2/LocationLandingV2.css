@@ -337,7 +337,6 @@
 }
 
 /* ── shared reveal for the page's own cards ─────────────────────────── */
-.ll-why-card,
 .ll-ind,
 .ll-band {
   opacity: 0;
@@ -345,7 +344,6 @@
   transition: opacity .8s var(--ease-expo), transform .8s var(--ease-expo), border-color .3s ease, background .3s ease;
 }
 
-.ll-why-card.is-in,
 .ll-ind.is-in,
 .ll-band.is-in {
   opacity: 1;
@@ -362,50 +360,6 @@
 
 .v2 .ll-lede-2 {
   margin-top: 14px;
-}
-
-.ll-why {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 48px;
-}
-
-.ll-why-card {
-  padding: 26px 24px 28px;
-  border: 1px solid var(--rule);
-  border-radius: 18px;
-  background: var(--ll-card);
-}
-
-.ll-why-card:hover {
-  border-color: var(--rule-strong);
-  background: var(--ll-card-hover);
-}
-
-.ll-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--ll-accent-soft);
-  color: var(--ll-accent);
-}
-
-.v2 .ll-why-card h3 {
-  margin: 20px 0 8px;
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.v2 .ll-why-card p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--text-55);
 }
 
 /* ── industries ──────────────────────────────────────────────────────── */
@@ -678,10 +632,6 @@
     max-width: 560px;
   }
 
-  .ll-why {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .ll-foot-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -749,10 +699,6 @@
   .ll-hero-cta > * {
     width: 100%;
     justify-content: center;
-  }
-
-  .ll-why {
-    grid-template-columns: 1fr;
   }
 
   .ll-ind {
@@ -943,4 +889,25 @@
   .ll-other-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── case studies from this city ─────────────────────────────────────── */
+.ll-proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  max-width: 980px;
+  margin-top: 40px;
+}
+
+.v2 .ll-proj {
+  max-width: 482px;
+}
+
+.ll-proj img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
 }

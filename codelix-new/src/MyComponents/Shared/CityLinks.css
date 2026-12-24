@@ -1,0 +1,27 @@
+.v2 .city-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-links li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  font-size: 14px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .25s ease, background .25s ease;
+}
+
+.city-links li a:hover {
+  border-color: var(--rule-strong);
+  background: rgba(255, 255, 255, .04);
+}

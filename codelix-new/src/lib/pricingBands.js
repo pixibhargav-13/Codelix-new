@@ -12,6 +12,21 @@ export const BASE_ESTIMATES = {
   Support: ["$500 - $1,500 / mo", "$1,500 - $4,000 / mo", "Custom Retainer"],
 };
 
+/* Rupees for Indian buyers, shown under a dollar band: "$1,500 - $5,000" ->
+   "About ₹1.4 lakh - ₹4.6 lakh". Anything that isn't a price band gives "".
+   shortcut: a fixed rate (22 Dec 2026: 92.39), update it when the rupee has
+   moved more than about 5%. */
+export const INR_PER_USD = 92;
+const rupees = (usdAmount) => {
+  const n = usdAmount * INR_PER_USD;
+  if (n < 100000) return `₹${(Math.round(n / 1000) * 1000).toLocaleString("en-IN")}`;
+  return `₹${Number((n / 100000).toFixed(n < 1000000 ? 1 : 0))} lakh`;
+};
+export const inrBand = (band) =>
+  /^(Above )?\$[\d,]+( - \$[\d,]+)?( \/ mo)?$/.test(band)
+    ? (band.startsWith("Above") ? band : `About ${band}`).replace(/\$([\d,]+)/g, (_, n) => rupees(Number(n.replace(/,/g, ""))))
+    : "";
+
 /* Dedicated developers: the published starting rate (owner, 12 Dec 2026,
    "from $20 per hour", the way Bacancy shows it). Every hire page, the hire
    hub, the dedicated-teams estimate, /pricing and the schema read it from

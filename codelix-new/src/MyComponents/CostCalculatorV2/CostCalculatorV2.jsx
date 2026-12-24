@@ -8,7 +8,7 @@ import DeepDive from "../Shared/DeepDive";
 import RelatedReading from "../Shared/RelatedReading";
 import CtaSection from "../Shared/CtaSection";
 import { useHirePageMotion } from "../HireDevelopersV2/useHirePageMotion";
-import { BASE_ESTIMATES, COMPLEXITY, COST_FAMILIES } from "../../lib/pricingBands.js";
+import { BASE_ESTIMATES, COMPLEXITY, COST_FAMILIES, INR_PER_USD, inrBand } from "../../lib/pricingBands.js";
 
 import "../HomepageV2/HomepageV2.css";
 import "../ServicesV2/ServicesV2.css";
@@ -33,7 +33,7 @@ const COST_DRIVERS = [
 
 const FAQS = [
   { q: "How accurate is this software cost calculator?", a: "It shows the range we publish for that type and size of project. Your exact price comes in a written quote after a short scoping call, usually within 48 hours." },
-  { q: "Why are the prices in US dollars?", a: "These are the same bands published on our pricing page. Your written quote states the exact amount, currency and any applicable taxes." },
+  { q: "Are the prices in dollars or rupees?", a: `Both. Our bands are set in US dollars, and the rupee figure is a guide at about ₹${INR_PER_USD} to a dollar. Your written quote states the exact amount, currency and any applicable taxes.` },
   { q: "What is not included in the estimate?", a: "Third-party costs you pay directly — hosting, app store accounts, paid APIs, SMS and WhatsApp messages, and software licences. We list them in the quote so there are no surprises." },
   { q: "Can I start small and add features later?", a: "Yes, and we usually recommend it. Launching a smaller first version and adding to it based on real use is the most common way to keep cost under control." },
   { q: "Do you charge for maintenance after launch?", a: "Every project includes a support window for fixes after launch. After that, maintenance is an optional monthly plan — the Maintenance & support row in the table above." },
@@ -142,6 +142,7 @@ export default function CostCalculatorV2() {
                 <span className="pv2-result-value">{estimate}</span>
                 <span className="pv2-result-approx">Approx.</span>
               </div>
+              {inrBand(estimate) && <p className="cc2-inr">{inrBand(estimate)}</p>}
               <p className="pv2-result-note">
                 {family.label}, {COMPLEXITY[size].split(" (")[0].toLowerCase()} size: {family.sizes[size]}
               </p>
@@ -171,7 +172,7 @@ export default function CostCalculatorV2() {
                 {COST_FAMILIES.map((f) => (
                   <tr key={f.key}>
                     <th scope="row"><Link to={f.path}>{f.label}</Link></th>
-                    {BASE_ESTIMATES[f.key].map((band) => <td key={band}>{band}</td>)}
+                    {BASE_ESTIMATES[f.key].map((band) => <td key={band}>{band}{inrBand(band) && <small className="price-inr">{inrBand(band)}</small>}</td>)}
                   </tr>
                 ))}
               </tbody>

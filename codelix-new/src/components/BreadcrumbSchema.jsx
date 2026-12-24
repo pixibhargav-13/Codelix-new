@@ -35,6 +35,7 @@ const SLUG_NAMES = {
   'refund-policy': 'Refund Policy',
   'case-study': 'Case Studies',
   'hire-developers': 'Hire Developers',
+  'locations': 'Cities We Serve',
 };
 
 const SITE = 'https://www.codelixitsolutions.com';
