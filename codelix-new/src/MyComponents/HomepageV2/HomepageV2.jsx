@@ -1,4 +1,5 @@
 import { STATIC_TESTIMONIALS } from '../../data/testimonialsData';
+import { BUYER_FAQS } from "../../data/buyerFaqs";
 import { useTestimonials } from "../../data/useTestimonials";
 import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
@@ -71,6 +72,18 @@ const WORK = [
   { n: "SYS · 04", tag: "Society Management", title: "A Smart Society Management App for Modern Residential Communities", link: "/case-study/smart-society-management-case-study", thumb: workThree },
   { n: "SYS · 05", tag: "Marketplace", title: "A Feature-Rich Mobile Marketplace for Buying & Selling Cars", link: "/case-study/car-marketplace-case-study", thumb: workFour },
 ];
+/* The closest case study for each industry. One without a clear match links
+   to its industry page instead. */
+const INDUSTRY_CASE_STUDY = {
+  "Manufacturing": "/case-study/parmeshwari-brass-erp",
+  "FinTech": "/case-study/payroll-case-study",
+  "Food & Beverages": "/case-study/makhana-store-case-study",
+  "E-Commerce": "/case-study/nextgen-case-study",
+  "Real Estate & Construction": "/case-study/hitech-construction-erp",
+  "Education": "/case-study/school-management-case-study",
+  "Startups": "/case-study/car-marketplace-case-study",
+  "B2B SaaS": "/case-study/hr-portal-case-study",
+};
 /* Sticky scroll sentences — the reference's signature full-screen moment */
 const SENTENCE_ONE = [
   "YOUR BUSINESS RUNS ON SOFTWARE.",
@@ -81,12 +94,12 @@ const SENTENCE_ONE = [
 ];
 /* the owner's order, same as the nav menu (NAVBAR_SERVICES_HIERARCHY) */
 const SERVICES = [
-  { n: "01", tag: "Applied AI", title: "AI Development", items: [{ label: "AI Agent Development", path: "/services/ai-agent-development" }, { label: "Generative AI Solutions", path: "/services/generative-ai-solutions" }, { label: "Workflow Automation", path: "/services/workflow-automation" }], link: "/services/ai-development" },
-  { n: "02", tag: "Analytics", title: "Data Analytics", items: [{ label: "Business Intelligence Solutions", path: "/services/business-intelligence-solutions" }, { label: "Predictive Analytics", path: "/services/predictive-analytics" }, { label: "Data Engineering", path: "/services/data-engineering" }], link: "/services/data-analytics" },
-  { n: "03", tag: "Software", title: "Custom Software Development", items: [{ label: "CRM Development", path: "/services/crm-development" }, { label: "API Development & Integration", path: "/services/api-development-integration" }, { label: "Legacy System Modernization", path: "/services/legacy-system-modernization" }], link: "/services/custom-software-development" },
-  { n: "04", tag: "Development", title: "Application Development", items: [{ label: "SaaS Product Development", path: "/services/saas-product-development" }, { label: "UI/UX & Product Design", path: "/services/ui-ux-design" }, { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }], link: "/services/application-development" },
-  { n: "05", tag: "Development", title: "Web Development", items: [{ label: "Performance Optimization", path: "/services/performance-optimization" }, { label: "UI/UX & Product Design", path: "/services/ui-ux-design" }, { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }], link: "/services/web-development" },
-  { n: "06", tag: "Support", title: "Support & Managed Services", items: [{ label: "Cloud Solutions & Migration", path: "/services/cloud-solutions-migration" }, { label: "Cloud Infrastructure Services", path: "/services/cloud-infrastructure-services" }, { label: "Security & Maintenance", path: "/services/security-maintenance" }, { label: "Dedicated Development Teams", path: "/services/dedicated-development-teams" }], link: "/services/support-managed-services" },
+  { n: "01", tag: "Applied AI", title: "AI Development", body: "Take repetitive work off your team with AI agents, chatbots and automated workflows.", items: [{ label: "AI Agent Development", path: "/services/ai-agent-development" }, { label: "Generative AI Solutions", path: "/services/generative-ai-solutions" }, { label: "Workflow Automation", path: "/services/workflow-automation" }], link: "/services/ai-development" },
+  { n: "02", tag: "Analytics", title: "Data Analytics", body: "See sales, stock and costs in one dashboard, so decisions rest on real numbers.", items: [{ label: "Business Intelligence Solutions", path: "/services/business-intelligence-solutions" }, { label: "Predictive Analytics", path: "/services/predictive-analytics" }, { label: "Data Engineering", path: "/services/data-engineering" }], link: "/services/data-analytics" },
+  { n: "03", tag: "Software", title: "Custom Software Development", body: "Replace spreadsheets and disconnected tools with one system built around how you work.", items: [{ label: "CRM Development", path: "/services/crm-development" }, { label: "API Development & Integration", path: "/services/api-development-integration" }, { label: "Legacy System Modernization", path: "/services/legacy-system-modernization" }], link: "/services/custom-software-development" },
+  { n: "04", tag: "Development", title: "Application Development", body: "Put your service in customers' hands with a mobile app or SaaS platform built from scratch.", items: [{ label: "SaaS Product Development", path: "/services/saas-product-development" }, { label: "UI/UX & Product Design", path: "/services/ui-ux-design" }, { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }], link: "/services/application-development" },
+  { n: "05", tag: "Development", title: "Web Development", body: "Turn visitors into enquiries with a fast website or web app built for your business.", items: [{ label: "Performance Optimization", path: "/services/performance-optimization" }, { label: "UI/UX & Product Design", path: "/services/ui-ux-design" }, { label: "UX Research & Design Systems", path: "/services/ux-research-design-systems" }], link: "/services/web-development" },
+  { n: "06", tag: "Support", title: "Support & Managed Services", body: "Keep your software secure, updated and running, with people to call when something breaks.", items: [{ label: "Cloud Solutions & Migration", path: "/services/cloud-solutions-migration" }, { label: "Cloud Infrastructure Services", path: "/services/cloud-infrastructure-services" }, { label: "Security & Maintenance", path: "/services/security-maintenance" }, { label: "Dedicated Development Teams", path: "/services/dedicated-development-teams" }], link: "/services/support-managed-services" },
 ];
 
 /* same real client quotes already used on the Our Work page — reused here
@@ -97,6 +110,8 @@ const SERVICES = [
 
 
 const FAQS = [
+  /* marked up on /faq, so search engines see one copy */
+  ...BUYER_FAQS.slice(0, 5).map((f) => ({ ...f, schema: false })),
   { q: "What if I need changes after the project is delivered?", a: "We offer a revision window after delivery for design or functionality tweaks. For ongoing improvements, we recommend our maintenance plan." },
   { q: "What is your cancellation policy?", a: "We understand that plans can change. If you wish to cancel a project, you can do so at any stage with written notice." },
   { q: "How do you integrate AI into your solutions?", a: "We use AI to enhance performance and user experience through smart recommendations, chat automation, predictive analytics, and process optimisation." },
@@ -685,6 +700,7 @@ export default function HomepageV2() {
                 <div className="v2-svc-bottom">
                   <div className="v2-svc-text">
                     <h3 className="v2-svc-title">{s.title}</h3>
+                    <p className="v2-svc-body">{s.body}</p>
                     {s.items && (
                       <ul className="v2-svc-sublist">
                         {s.items.map((sub, i) => (
@@ -745,6 +761,19 @@ export default function HomepageV2() {
               <div className="v2-work-arrow">→</div>
             </Link>
           ))}
+          <div className="v2-work-industries">
+            <h3 className="v2-work-industries-title">Industries we serve</h3>
+            <ul className="v2-work-industries-list">
+              {FOOTER_INDUSTRY_KEYWORDS.map(({ label, path }) => (
+                <li key={label}>
+                  <Link to={INDUSTRY_CASE_STUDY[label] || path}>
+                    {label}
+                    {INDUSTRY_CASE_STUDY[label] && <span> Case study</span>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="v2-work-more">
             <Link className="v2-btn" to="/work">View all work →</Link>
           </div>
