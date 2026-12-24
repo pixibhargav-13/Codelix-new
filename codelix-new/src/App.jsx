@@ -120,6 +120,7 @@ const Blog = lazy(() => import("./MyComponents/BlogV2/BlogV2"));
 const BlogDetail = lazy(() => import("./MyComponents/BlogDetailV2/BlogDetailV2"));
 const CaseStudy = lazy(() => import("./MyComponents/CaseStudyV2/CaseStudyV2"));
 const CaseStudyDetail = lazy(() => import("./MyComponents/CaseStudyDetailV2/CaseStudyDetailV2"));
+const Locations = lazy(() => import("./MyComponents/LocationsV2/LocationsV2"));
 const LocationLanding = lazy(() => import("./MyComponents/LocationLandingV2/LocationLandingV2"));
 const HireDevelopers = lazy(() => import("./MyComponents/HireDevelopersV2/HireDevelopersV2"));
 const HireDeveloperDetail = lazy(() => import("./MyComponents/HireDevelopersV2/HireDeveloperDetailV2"));
@@ -280,6 +281,7 @@ const ROUTES = (
           <Route path="/refund-policy" element={<RefundPolicy />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/technologies" element={<Technologies />} />
+          <Route path="/locations" element={<Locations />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/sitemap" element={<Sitemap />} />
@@ -330,7 +332,7 @@ const ROUTES = (
           </Route>
 
           {/* city landing pages ("best website development company in surat" etc.) —
-              search-only, linked from nowhere on the site; see LocationLandingV2.jsx.
+              linked from /locations and the service pages; see LocationLandingV2.jsx.
               Only single-segment URLs that no literal route above claims reach it,
               and it renders NotFound for any slug that is not one of those pages. */}
           <Route path="/:slug" element={<LocationLanding />} />

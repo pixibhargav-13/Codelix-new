@@ -40,6 +40,18 @@ export const DEEP_DIVES = {
   /* ───────── core service pages ───────── */
   "/services/web-development": [
     {
+      id: "web-examples",
+      label: "Real Projects",
+      question: "What kind of websites and web apps has Codelix built?",
+      answer: "Client portals, HR systems, service websites and online stores. These four show what was wrong, what we built and what changed after launch.",
+      points: [
+        { title: "A client portal for a brass factory", body: "Ishita Industries' customers now raise orders from their own login and follow every line to dispatch. The portal took 185 orders in its first four months.", links: [{ label: "Read the case study", href: "/case-study/ishita-industries-client-portal-erp" }] },
+        { title: "An HR benefits portal for 500 staff", body: "Emailed receipts became online claims with one-click approvals. Reimbursement went from 12 days to under 3.", links: [{ label: "Read the case study", href: "/case-study/hr-portal-case-study" }] },
+        { title: "A freight website for 12 countries", body: "Mobile pages went from 8+ seconds to under 2, and a quote form that asks for cargo and route lifted enquiries 45%.", links: [{ label: "Read the case study", href: "/case-study/freight-shipping-case-study" }] },
+        { title: "A store for rare books", body: "Search now finds \"Tolkien\" without the full name, and pages load fast. Checkout completion rose 28%.", links: [{ label: "Read the case study", href: "/case-study/book-collections-case-study" }] },
+      ],
+    },
+    {
       id: "web-cost",
       label: "Cost & Stack",
       question: "How much does web development cost, and which stack should you use?",
@@ -74,6 +86,18 @@ export const DEEP_DIVES = {
     },
   ],
   "/services/application-development": [
+    {
+      id: "app-examples",
+      label: "Real Projects",
+      question: "What kind of mobile apps has Codelix built?",
+      answer: "Apps for schools, housing societies, car dealers and construction teams. These four show the job each app does and what changed.",
+      points: [
+        { title: "A school app parents open", body: "Timetables, homework and one-tap attendance for 1,200 students, in Flutter. 85% of parents were on it within a month.", links: [{ label: "Read the case study", href: "/case-study/school-management-case-study" }] },
+        { title: "One app for 15 housing societies", body: "Repair tickets, dues and QR visitor passes for 4,000+ flats. Average repair time fell from 12 days to 3.", links: [{ label: "Read the case study", href: "/case-study/smart-society-management-case-study" }] },
+        { title: "A used-car marketplace", body: "Guided listings, chat and test-drive booking with SMS reminders, in React Native. No-shows fell 60%.", links: [{ label: "Read the case study", href: "/case-study/car-marketplace-case-study" }] },
+        { title: "Attendance for a construction firm", body: "Site staff at Hi-Tech Construction in Rajkot punch in with a selfie, GPS and face match. It feeds payroll in the same ERP.", links: [{ label: "Read the case study", href: "/case-study/hitech-construction-erp" }] },
+      ],
+    },
     {
       id: "app-cost",
       label: "Cost & Approach",

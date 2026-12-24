@@ -10,6 +10,7 @@ import ScrollSentence from "../Shared/ScrollSentence";
 import FaqSection from "../Shared/FaqSection";
 import DeepDive from "../Shared/DeepDive";
 import RelatedReading from "../Shared/RelatedReading";
+import CityLinks from "../Shared/CityLinks";
 import CtaSection from "../Shared/CtaSection";
 import ClientStrip from "../Shared/ClientStrip";
 import { useRelatedWork } from "../CaseStudyDetailV2/useCaseStudies";
@@ -694,6 +695,8 @@ export default function ServicePageV2({ page }) {
       <FaqSection faqs={FAQS} className="v2-section--void" heading={page.faqHeading} />
 
       {page.relatedReading && <RelatedReading />}
+
+      <CityLinks />
 
       {/* ══════════ 15 · OTHER SERVICES ══════════ */}
       <section className="v2-section" id="other">

@@ -1,18 +1,19 @@
 /* City landing pages — "best <service> company in <city>".
 
-   These pages exist for search only. Nothing on the site links to them; they
-   are reached from Google (they are listed in sitemap.xml) and the only way
-   out of them is the contact page. See LocationLandingV2.jsx.
+   Reached from Google, from /locations and from the matching service page
+   (locationLinks.js). See LocationLandingV2.jsx.
 
    Every page is one SERVICE crossed with one CITY. Google treats a set of
    near-identical city pages as doorway pages and demotes them, so the city
    half carries real local substance — the industries that actually run that
    city's economy, and what each service means for them — instead of a city
    name swapped into the same paragraph. Keep it that way when adding a city:
-   write its industries out properly.
+   write its industries here and its four service entries in
+   locationLocalData.js, and add it to locationLinks.js.
 
    Plain data, no image imports: route-config.js reads LOCATION_SLUGS under
    plain Node during the build. */
+import { locationSlug } from "./locationLinks.js";
 
 /* the two FAQs every page asks about its own city — answered from that
    city's industries and areas, so they differ page to page */
@@ -27,7 +28,6 @@ export const LOCATION_SERVICES = {
   website: {
     key: "website",
     pitch: "We build fast, mobile-first business websites and online stores.",
-    slugPart: "website-development-company",
     label: "Website Development",
     lower: "website development",
     noun: "website development company",
@@ -47,7 +47,6 @@ export const LOCATION_SERVICES = {
     faqs: (city) => [
       { q: `How much does website development cost in ${city.name}?`, a: `It depends on what the site has to do. A business website with a handful of pages costs far less than an e-commerce store or a custom web application. We give every ${city.name} client a fixed written quote after a short discovery call, so you know the full price before any work starts.` },
       { q: "How long does it take to build a website?", a: "A business website typically takes 3–6 weeks from signed-off scope to launch. E-commerce stores and web applications take longer, usually 6–12 weeks, depending on features and integrations." },
-      { q: `Do you only work remotely with ${city.name} businesses?`, a: city.meet },
       ...localFaqs(city),
       { q: "Will my website be SEO-friendly?", a: "Yes. Every site ships with technical SEO in place — fast load times, mobile-first layouts, clean URLs, meta tags, structured data and an XML sitemap — so it is ready to rank from day one." },
       { q: "What do we receive when the website is finished?", a: "The domain is registered in your name, and you receive admin access, the design files and a handover walkthrough when the project closes." },
@@ -56,13 +55,12 @@ export const LOCATION_SERVICES = {
   software: {
     key: "software",
     pitch: "We build custom web apps, mobile apps and SaaS products.",
-    slugPart: "software-development-company",
     label: "Software Development",
     lower: "software development",
     noun: "software development company",
     article: "a",
     short: "custom software",
-    timeline: "6–14 weeks",
+    timeline: "4–14 weeks",
     definition:
       "builds custom software — web applications, mobile apps, SaaS products, dashboards and automation — shaped around how your business actually works.",
     included: [
@@ -75,8 +73,7 @@ export const LOCATION_SERVICES = {
     ],
     faqs: (city) => [
       { q: `How much does custom software development cost in ${city.name}?`, a: `Cost depends on scope — the number of modules, user roles, integrations and platforms (web, Android, iOS). We scope every ${city.name} project on a discovery call and send a fixed written quote, so the price does not move halfway through.` },
-      { q: "How long does a custom software project take?", a: "Most projects run 6–14 weeks from signed-off scope to launch. We build in short sprints, so you see working software every couple of weeks rather than only at the end." },
-      { q: `Do you only work remotely with ${city.name} businesses?`, a: city.meet },
+      { q: "How long does a custom software project take?", a: "Most projects run 4–14 weeks from signed-off scope to launch. We build in short sprints, so you see working software every couple of weeks rather than only at the end." },
       ...localFaqs(city),
       { q: "Which technologies do you use?", a: "React, Node.js, Laravel, Python, Spring Boot, Flutter and React Native, with PostgreSQL, MySQL or MongoDB, deployed on AWS. We choose per project based on your scale and who will maintain it." },
     ],
@@ -84,13 +81,12 @@ export const LOCATION_SERVICES = {
   erp: {
     key: "erp",
     pitch: "We build custom ERP for inventory, production, GST and accounts.",
-    slugPart: "erp-development-company",
     label: "ERP Development",
     lower: "ERP development",
     noun: "ERP development company",
     article: "an",
     short: "ERP software",
-    timeline: "8–12 weeks",
+    timeline: "4–12 weeks",
     definition:
       "builds custom ERP software that brings production, inventory, purchase, sales, accounts, GST and HR into one system built around your processes.",
     included: [
@@ -104,22 +100,20 @@ export const LOCATION_SERVICES = {
     faqs: (city) => [
       { q: `How much does custom ERP software cost in ${city.name}?`, a: `It depends on the modules you need, the number of users and locations, and the integrations involved (Tally, GST e-invoice, e-way bill). We map your processes first and then send ${city.name} clients a fixed written quote.` },
       { q: "Why custom ERP instead of a ready-made ERP?", a: "Ready-made ERPs make you change how your business works to fit the software. A custom ERP fits your existing process, includes only the modules you use, and has no per-user licence fees that grow with your team." },
-      { q: `Do you only work remotely with ${city.name} businesses?`, a: city.meet },
       ...localFaqs(city),
       { q: "Can the ERP work with Tally and GST?", a: "Yes. We build GST-ready invoicing with e-invoice and e-way bill support, and can sync vouchers and ledgers with Tally if your accountant continues to use it." },
-      { q: "How long does ERP implementation take?", a: "A focused ERP with a few core modules can go live in 8–12 weeks. Larger rollouts are delivered module by module, so your team starts using the system early instead of waiting for everything at once." },
+      { q: "How long does ERP implementation take?", a: "A focused ERP with a few core modules can go live in 4–12 weeks. Larger rollouts are delivered module by module, so your team starts using the system early instead of waiting for everything at once." },
     ],
   },
   app: {
     key: "app",
     pitch: "We build Android and iOS apps, from design to Play Store launch.",
-    slugPart: "mobile-app-development-company",
     label: "Mobile App Development",
     lower: "mobile app development",
     noun: "mobile app development company",
     article: "a",
     short: "mobile apps",
-    timeline: "8–14 weeks",
+    timeline: "4–12 weeks",
     definition:
       "builds Android and iOS apps — customer apps, business apps and on-demand platforms — designed, developed, published to the Play Store and App Store, and supported after launch.",
     included: [
@@ -132,8 +126,7 @@ export const LOCATION_SERVICES = {
     ],
     faqs: (city) => [
       { q: `How much does mobile app development cost in ${city.name}?`, a: `It depends on the screens, features, user roles and integrations — and whether you need Android, iOS or both. We scope every ${city.name} app on a discovery call and send a fixed written quote before any work starts.` },
-      { q: "How long does it take to build a mobile app?", a: "Most apps take 8–14 weeks from signed-off design to store launch. A focused first version (MVP) can ship sooner, with more features added in later releases." },
-      { q: `Do you only work remotely with ${city.name} businesses?`, a: city.meet },
+      { q: "How long does it take to build a mobile app?", a: "Most apps take 4–12 weeks from signed-off design to store launch. A focused first version (MVP) can ship sooner, with more features added in later releases." },
       ...localFaqs(city),
       { q: "Do you build for both Android and iOS?", a: "Yes. We usually build with Flutter or React Native, so one codebase runs on both Android and iOS. That keeps cost and release time down without giving up a native feel." },
       { q: "Will you publish the app on the Play Store and App Store?", a: "Yes. We prepare the store listings, handle signing and submission, and respond to review feedback. The developer accounts are registered in your name, so you own the app." },
@@ -141,8 +134,8 @@ export const LOCATION_SERVICES = {
   },
 };
 
-/* `meet` answers "do you only work remotely" honestly: the office is in
-   Ahmedabad, so only Ahmedabad gets an in-person-by-default answer. */
+/* `meet` says honestly how we work with that city: in person from the
+   Ahmedabad and Jamnagar offices, mostly remotely elsewhere. */
 export const LOCATION_CITIES = {
   ahmedabad: {
     key: "ahmedabad",
@@ -268,7 +261,7 @@ export const LOCATION_CITIES = {
     region: "Gujarat",
     intro: "Jamnagar is India's brass city and home to some of the world's largest refining capacity, with a dense network of manufacturers and suppliers built around both.",
     economy: "Jamnagar is known for brass parts manufacturing, the refinery and petrochemical complex and its supplier ecosystem, bandhani textiles, and port-based trade on the Gulf of Kutch.",
-    meet: "We work with Jamnagar businesses mostly remotely — video calls, shared project boards and fortnightly demos — and travel to Jamnagar from our Ahmedabad office for process-mapping workshops and go-live when needed.",
+    meet: "We have an office in Jamnagar, at Mehulnagar Telephone Exchange, so process study, training and go-live can happen in person. The build is done with our Ahmedabad team, with a demo every fortnight.",
     industries: [
       {
         name: "Brass parts manufacturing",
@@ -418,9 +411,6 @@ export const LOCATION_CITIES = {
     ],
   },
 };
-
-export const locationSlug = (serviceKey, cityKey) =>
-  `best-${LOCATION_SERVICES[serviceKey].slugPart}-in-${cityKey}`;
 
 const PAGES = Object.keys(LOCATION_SERVICES).flatMap((s) =>
   Object.keys(LOCATION_CITIES).map((c) => ({ slug: locationSlug(s, c), service: s, city: c }))

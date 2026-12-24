@@ -17,6 +17,7 @@ import { slugify } from "../../lib/slugify";
 import { useBlogPosts } from "../../data/useBlogPosts";
 import { INDUSTRIES } from "../IndustriesV2/industriesData";
 import { LISTED_PRODUCTS } from "../ProductsV2/productsData";
+import { CITY_NAMES, CITY_SERVICES, locationSlug } from "../LocationLandingV2/locationLinks";
 import NavbarV2 from "../Shared/NavbarV2";
 import CtaSection from '../Shared/CtaSection';
 
@@ -38,6 +39,14 @@ export default function SitemapV2() {
         { label: "Industries We Serve", href: "/industries" },
         { label: "Process", href: "/process" },
         { label: "Contact", href: "/contact" },
+      ],
+    },
+    {
+      title: "Cities We Serve",
+      links: [
+        { label: "All cities", href: "/locations" },
+        ...Object.entries(CITY_SERVICES).flatMap(([key, s]) =>
+          Object.entries(CITY_NAMES).map(([city, name]) => ({ label: `${s.label} in ${name}`, href: `/${locationSlug(key, city)}` }))),
       ],
     },
     {

@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
+import { inrBand } from "../../lib/pricingBands";
 import { DEEP_DIVES } from "../../lib/deepDives";
 import "./DeepDive.css";
 
@@ -56,6 +57,7 @@ export default function DeepDive({ className = "" }) {
               <span className="dd2-price-n">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="dd2-price-label">{c.label}</h3>
               <span className="dd2-price-value">{c.value}</span>
+              {inrBand(c.value) && <small className="price-inr">{inrBand(c.value)}</small>}
               <p className="dd2-price-body">{c.body}</p>
             </article>
           ))}
@@ -77,7 +79,12 @@ export default function DeepDive({ className = "" }) {
                 <tr key={row[0]}>
                   {row.map((cell, i) => (i === 0
                     ? <th scope="row" key={i}>{cell}</th>
-                    : <td key={i} className={i === b.table.highlight ? "is-key" : undefined}>{cell}</td>))}
+                    : (
+                      <td key={i} className={i === b.table.highlight ? "is-key" : undefined}>
+                        {cell}
+                        {inrBand(cell) && <small className="price-inr">{inrBand(cell)}</small>}
+                      </td>
+                    )))}
                 </tr>
               ))}
             </tbody>

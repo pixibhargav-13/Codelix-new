@@ -40,21 +40,21 @@ const WEB_STACK = [
 
 /* pain points — lets a visitor self-identify before we pitch anything */
 const PROBLEMS = [
-  { icon: Clock, pain: "The site takes forever to load.", fix: "We hold a performance budget from day one and test on mid-range phones, not just fast office wifi." },
-  { icon: EyeOff, pain: "Nobody finds us on Google.", fix: "Semantic markup, structured data, clean URLs, and real page-speed work — the technical groundwork search engines actually reward." },
+  { icon: Clock, pain: "The site takes forever to load.", fix: "We set a load-time target on day one and test on mid-range phones. One freight client's site went from 8+ seconds on mobile to under 2." },
+  { icon: EyeOff, pain: "Nobody finds us on Google.", fix: "One page per service, clean URLs, structured data and fast pages, so Google can match each page to what a buyer types." },
   { icon: Unlink, pain: "We can't update anything ourselves.", fix: "A CMS your team can genuinely use, plus documentation and a walkthrough at handover." },
-  { icon: TrendingDown, pain: "Traffic comes, but nobody converts.", fix: "We design backwards from the action you want, then cut every step that isn't earning its place." },
+  { icon: TrendingDown, pain: "Traffic comes, but nobody converts.", fix: "We design backwards from the enquiry or order. For a freight forwarder, a quote form that asks for cargo, volume and route up front lifted qualified enquiries 45%." },
   { icon: PhoneOff, pain: "It falls apart on mobile.", fix: "Designed and tested small-screen-first, across real devices — not a desktop layout squeezed down." },
 ];
 
 /* who this service is actually for */
 const USE_CASES = [
-  { icon: Building2, title: "Corporate & B2B", body: "Credibility-first sites for companies whose buyers research before they ever make contact." },
+  { icon: Building2, title: "Corporate & B2B", body: "Company sites and client portals. Ishita Industries in Jamnagar takes customer orders through its own portal." },
   { icon: Rocket, title: "Startups & SaaS", body: "Marketing sites and product pages that explain a new idea clearly and capture signups." },
-  { icon: Store, title: "Retail & D2C", body: "Storefronts built around a fast, low-friction path from landing to checkout." },
-  { icon: GraduationCap, title: "Education", body: "Course catalogues, admissions journeys, and student portals that handle real enrolment load." },
+  { icon: Store, title: "Retail & D2C", body: "Online stores with search that forgives typos and half-remembered names, large product photos and a short checkout." },
+  { icon: GraduationCap, title: "Education", body: "Course catalogues, admission forms and student logins that parents can use from a phone." },
   { icon: HeartPulse, title: "Healthcare", body: "Appointment flows and patient information built with privacy and accessibility in mind." },
-  { icon: Landmark, title: "Finance & Legal", body: "Compliance-conscious sites where trust signals and document handling actually matter." },
+  { icon: Landmark, title: "Finance & Legal", body: "Sites and portals with document upload, role-based access and a record of who approved what." },
 ];
 
 /* quality bars we hold ourselves to — value is the count-up target */
@@ -151,12 +151,12 @@ const PAGE = {
   estAddons: ["cms"],
   estRange: [0.85, 1.25, 2], // [low x, high x, minimum weeks]
   name: "Web Development",
-  answer: "Codelix IT Solutions is a web application development company in Ahmedabad, India. We build websites and web applications with hand-written code, on a fixed written quote. A typical project takes 2–12 weeks, starts with a discovery call and includes support after launch.",
+  answer: "Codelix IT Solutions is a web application development company in Ahmedabad, India. We build company websites, online stores, client portals and internal web applications, on a fixed written quote. A typical project takes 2–12 weeks, starts with a discovery call and includes support after launch.",
   status: "Service 05 · Web Development",
   h1: "Web Application Development Company in India",
   heroLine: "Websites that are",
   heroAccent: "fast, findable, and yours.",
-  heroLede: "We build high-performance websites and web applications with clean, hand-written code — designed to convert visitors into customers.",
+  heroLede: "Company websites, online stores, client portals and internal tools, built for phones first and quoted at a fixed price before work starts.",
   facts: [ ["Typical timeline", "2–12 weeks"], ["Starts with", "Discovery call"], ["Post-launch", "Support included"], ],
   problemsHeading: "The problems we get called in to fix.",
   problemsLede: "If you recognise two or three of these, a rebuild will pay for itself faster than another round of patches.",

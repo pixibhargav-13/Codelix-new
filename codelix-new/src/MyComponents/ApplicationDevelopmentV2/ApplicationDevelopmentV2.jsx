@@ -28,23 +28,23 @@ const PROBLEMS = [
   { icon: BatteryLow, pain: "The app drains battery and lags.", fix: "We profile every screen against real devices, not just simulators, so performance issues get caught before launch." },
   { icon: StoreOff, pain: "It keeps getting rejected from the store.", fix: "We build to Apple and Google's actual review guidelines from day one, not as an afterthought before submission." },
   { icon: RefreshCcw, pain: "iOS and Android versions drift apart.", fix: "One Flutter codebase for both platforms, so a fix or feature ships everywhere at once, not twice." },
-  { icon: Wifi, pain: "It breaks the moment the signal drops.", fix: "Offline-first data handling and sync logic, so patchy connectivity degrades gracefully instead of crashing." },
+  { icon: Wifi, pain: "It breaks the moment the signal drops.", fix: "Entries save on the phone first and sync when the signal returns, so a site visit or a warehouse round isn't lost." },
   { icon: Bug, pain: "Every update seems to break something else.", fix: "Automated testing across the core flows before every release, so a new feature doesn't quietly break an old one." },
 ];
 
 /* who this service is actually for */
 const USE_CASES = [
-  { icon: Building2, title: "Corporate & B2B", body: "Internal tools and field-service apps that replace paper forms and spreadsheets with something your team actually opens." },
+  { icon: Building2, title: "Corporate & B2B", body: "Attendance, field-visit and approval apps that feed your ERP. Hi-Tech Construction in Rajkot has one alongside its ERP." },
   { icon: Rocket, title: "Startups & SaaS", body: "A companion mobile app for a web product, built to ship fast without duplicating the whole engineering effort." },
-  { icon: Store, title: "Retail & D2C", body: "Shopping apps with a fast, low-friction path from browsing to checkout, built for repeat use, not a one-off visit." },
-  { icon: GraduationCap, title: "Education", body: "Student and parent apps for schedules, attendance, and communication that hold up under real daily use." },
+  { icon: Store, title: "Retail & D2C", body: "Shopping and marketplace apps with guided listings, filters, chat and booking, built for repeat use." },
+  { icon: GraduationCap, title: "Education", body: "Parent and teacher apps. At a 1,200-student school, 85% of parents were using ours within the first month." },
   { icon: HeartPulse, title: "Healthcare", body: "Appointment and patient-facing apps built with privacy, accessibility, and offline reliability in mind." },
   { icon: Landmark, title: "Finance & Legal", body: "Secure, compliance-conscious apps where authentication and data handling actually matter." },
 ];
 
 /* quality bars we hold ourselves to */
 const BENCHMARKS = [
-  { value: 99, suffix: "%", label: "Crash-free sessions", note: "Measured post-launch, not in a demo", ring: 99 },
+  { value: 99, suffix: "%", label: "Crash-free sessions, our target", note: "Tracked with crash reports after launch", ring: 99 },
   { value: 2, suffix: "s", label: "Target cold-start time", note: "On a mid-range Android device", ring: 90 },
   { value: 100, suffix: "%", label: "Store-guideline compliance", note: "Reviewed before every submission", ring: 100 },
   { value: 0, suffix: "", label: "Known critical bugs", note: "Nothing ships red", ring: 100 },
@@ -142,12 +142,12 @@ const PAGE = {
   estAddons: ["auth"],
   estRange: [0.85, 1.25, 3], // [low x, high x, minimum weeks]
   name: "Application Development",
-  answer: "Codelix IT Solutions is a mobile app development company in Ahmedabad, India, building cross-platform and native apps for Android and iOS: one Flutter codebase where it fits, fully native where the platform demands it. A typical app takes 4–12 weeks, starts with a discovery call and includes support after launch.",
+  answer: "Codelix IT Solutions is a mobile app development company in Ahmedabad, India, building Android and iOS apps for schools, housing societies, dealers and field teams: usually one Flutter or React Native codebase, and native when a feature needs it. A typical app takes 4–12 weeks, starts with a discovery call and includes support after launch.",
   status: "Service 04 · Application Development",
   h1: "Mobile App Development Company in India",
   heroLine: "Apps that feel",
   heroAccent: "native, not bolted on.",
-  heroLede: "We build cross-platform and native mobile apps with clean, hand-written code — one Flutter codebase where it fits, fully native where the platform demands it.",
+  heroLede: "Customer, staff and field apps for Android and iPhone, usually from one codebase, with the backend and admin panel built by the same team.",
   facts: [ ["Typical timeline", "4–12 weeks"], ["Starts with", "Discovery call"], ["Post-launch", "Support included"], ],
   problemsHeading: "The problems we get called in to fix.",
   problemsLede: "If you recognise two or three of these, a rebuild will pay for itself faster than another round of patches.",

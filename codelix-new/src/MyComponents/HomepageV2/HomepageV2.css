@@ -4073,3 +4073,16 @@
 /* an odd last chip takes the whole row */
 .v2-drawer-sublinks a.v2-drawer-edition:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .v2-drawer-sublinks a.v2-drawer-edition:active { border-color: var(--accent, #7c9bff); color: var(--text); }
+
+/* the rupee figure under a dollar price (pricingBands.js inrBand) */
+.v2 .price-inr {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-55);
+}
+
+.v2 .dd2-price .price-inr {
+  margin: -8px 0 14px;
+}

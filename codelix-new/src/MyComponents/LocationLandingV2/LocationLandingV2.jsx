@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import gsap from "gsap";
 import {
-  Check, MapPin, Phone, Mail, FileText, PlayCircle, ArrowRight,
-  ShieldCheck, Clock, KeyRound, Users, Sparkles,
+  Check, MapPin, Phone, Mail, ArrowRight,
+  Clock,
 } from "lucide-react";
 import { SEO } from "../../components/SEO";
 import { StructuredData } from "../../components/StructuredData";
@@ -14,12 +14,13 @@ import ClientStrip from "../Shared/ClientStrip";
 import RatingsStrip from "../Shared/RatingsStrip";
 import TestimonialSpotlight from "../Shared/TestimonialSpotlight";
 import codelixLogo from "../Images/codelix-logo.webp";
-import { TECH_STACK } from "../HomepageV2/techStack";
 import { STATIC_TESTIMONIALS } from "../../data/testimonialsData";
 import { useTestimonials } from "../../data/useTestimonials";
 import {
-  LOCATION_SERVICES, LOCATION_CITIES, locationPageBySlug, locationSeo, locationSlug,
+  LOCATION_SERVICES, LOCATION_CITIES, locationPageBySlug, locationSeo,
 } from "./locationPagesData";
+import { CITY_SERVICES, locationSlug } from "./locationLinks";
+import { LOCAL, LOCAL_PROJECTS } from "./locationLocalData";
 
 /* v2 design system — same look as the service pages */
 import "../HomepageV2/HomepageV2.css";
@@ -28,12 +29,11 @@ import "../ServiceDetailV2/ServiceDetailV2.css";
 import "./LocationLandingV2.css";
 
 /* City landing pages for search. They are deliberately standalone: no site
-   navbar, no site footer, no links into the rest of the site. The only page
-   links are /contact (the "Book…" ones open the booking modal, see
-   bookingTrigger.js) and the other services' pages for the same city, under
-   "Other services in {city}"; the rest are tel: and mailto:. Nothing
-   elsewhere links here; Google finds them through sitemap.xml. Content lives
-   in locationPagesData.js. */
+   navbar, no site footer. The only page links are /contact (the "Book…" ones
+   open the booking modal, see bookingTrigger.js), the city's other services,
+   case studies from that city, the main service pages and /locations; the rest are tel: and mailto:.
+   Shared text and each city's industries live in locationPagesData.js, the
+   text only one page has in locationLocalData.js. */
 
 const PHONE = { href: "tel:+919998263282", label: "+91 99982 63282" };
 const PHONE_2 = { href: "tel:+917490909686", label: "+91 74909 09686" };
@@ -45,19 +45,6 @@ const PROCESS = [
   { n: "04", title: "Build", time: "2–8 weeks", body: "Built in short sprints with a working demo every fortnight, so there are no surprises at the end." },
   { n: "05", title: "Testing & launch", time: "1–2 weeks", body: "Tested against your real data and use cases, then launched with your team trained to use it." },
   { n: "06", title: "Support", time: "Ongoing", body: "A post-launch support window for fixes, then an optional monthly plan for updates and new features." },
-];
-
-const NEXT_STEPS = [
-  { n: "01", icon: Phone, meta: "30 minutes", title: "Discovery call", body: "A no-pressure call about what you need and what is not working today." },
-  { n: "02", icon: FileText, meta: "Within 48 hours", title: "Written proposal", body: "A clear scope, a fixed price and a timeline, in writing." },
-  { n: "03", icon: PlayCircle, meta: "On your go-ahead", title: "Kickoff", body: "We lock the scope and start, with one point of contact from day one." },
-];
-
-const WHY = [
-  { icon: ShieldCheck, title: "Fixed price, in writing", body: "A written scope and a fixed quote before work starts — no hourly meter running." },
-  { icon: Users, title: "One team, start to finish", body: "Design, development, testing and support by the same team, with one point of contact." },
-  { icon: Sparkles, title: "75+ clients served", body: "ERPs, e-commerce stores, mobile apps and SaaS products shipped across 11 industries." },
-  { icon: KeyRound, title: "Support after launch", body: "Fixes and improvements after go-live, from the same team that built it." },
 ];
 
 const STATS = [
@@ -103,7 +90,7 @@ export default function LocationLandingV2() {
       { threshold: 0.01, rootMargin: "0px 0px -10% 0px" }
     );
     rootRef.current
-      ?.querySelectorAll(".ll-ind, .ll-why-card, .sd2-case, .v2-method-row, .sd2-step, .v2-faq-item, .v2-heading, .v2-label, .v2-lede, .ll-band")
+      ?.querySelectorAll(".ll-ind, .sd2-case, .v2-method-row, .v2-faq-item, .v2-heading, .v2-label, .v2-lede, .ll-band")
       .forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [page]);
@@ -112,7 +99,13 @@ export default function LocationLandingV2() {
 
   const { service, city } = page;
   const seo = locationSeo(page);
-  const faqs = service.faqs(city);
+  const local = LOCAL[service.key][city.key];
+  const projects = LOCAL_PROJECTS[city.key] || [];
+  /* the page's own questions first: they are what sets it apart */
+  const faqs = [...local.faqs.map(([q, a]) => ({ q, a })), ...service.faqs(city)];
+  /* two reviews a page, a different pair in the next city */
+  const start = Object.keys(LOCATION_CITIES).indexOf(city.key);
+  const quotes = [0, 1].map((i) => testimonials[(start + i) % testimonials.length]);
 
   return (
     <main className="v2 sd2 ll" ref={rootRef}>
@@ -209,19 +202,49 @@ export default function LocationLandingV2() {
           </div>
           <div>
             <p className="v2-lede">{city.intro}</p>
-            <p className="v2-lede ll-lede-2">{city.economy} We build {service.short} for exactly these businesses.</p>
+            <p className="v2-lede ll-lede-2">{city.economy}</p>
           </div>
         </div>
-        <div className="ll-why">
-          {WHY.map((w) => (
-            <article className="ll-why-card" key={w.title}>
-              <span className="ll-icon"><w.icon size={19} strokeWidth={1.6} /></span>
-              <h3>{w.title}</h3>
-              <p>{w.body}</p>
+      </section>
+
+      {/* ══════════ 3b · WHAT THIS CITY NEEDS — the part no other page has ══════════ */}
+      <section className="v2-section" id="local">
+        <div className="ll-split">
+          <div>
+            <p className="v2-label">What {city.name} Needs</p>
+            <h2 className="v2-heading">What to build first in {city.name}.</h2>
+          </div>
+          <p className="v2-lede">{local.need}</p>
+        </div>
+        <div className="ll-ind-grid">
+          {local.first.map(([title, body], i) => (
+            <article className="ll-ind" key={title}>
+              <span className="ll-ind-n">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="ll-ind-name">{title}</h3>
+              <p className="ll-ind-body">{body}</p>
             </article>
           ))}
         </div>
       </section>
+
+      {/* ══════════ 3c · PROJECTS IN THIS CITY ══════════ */}
+      {projects.length > 0 && (
+        <section className="v2-section v2-section--void" id="local-work">
+          <p className="v2-label">Our Work in {city.name}</p>
+          <h2 className="v2-heading">Already running in {city.name}.</h2>
+          <div className="ll-proj-grid">
+            {projects.map((p) => (
+              <Link className="ll-other ll-proj" key={p.path} to={p.path}>
+                <img src={p.img} alt="" loading="lazy" />
+                <span className="ll-other-k">{p.kind}</span>
+                <h3 className="ll-other-title">{p.name}</h3>
+                <p className="ll-other-body">{p.body}</p>
+                <span className="ll-other-go">Read the case study <ArrowRight size={15} strokeWidth={2} /></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ══════════ 4 · LOCAL INDUSTRIES ══════════ */}
       <section className="v2-section" id="industries">
@@ -313,7 +336,7 @@ export default function LocationLandingV2() {
 
       {/* ══════════ 8 · TESTIMONIALS ══════════ */}
       <TestimonialSpotlight
-        testimonials={testimonials}
+        testimonials={quotes}
         label="Client Voices"
         heading="What clients say once we ship."
         stats={[
@@ -322,61 +345,15 @@ export default function LocationLandingV2() {
         ]}
       />
 
-      {/* ══════════ 9 · STACK ══════════ */}
-      <section className="v2-section v2-tech" id="stack">
-        <div className="v2-tech-head">
-          <div>
-            <p className="v2-label">Technology</p>
-            <h2 className="v2-heading">Built on a proven production stack.</h2>
-          </div>
-          <p className="v2-lede">The same tools we use for every client — chosen for speed, security and easy maintenance.</p>
-        </div>
-        <div className="v2-tech-grid">
-          {TECH_STACK.map((t) => (
-            <div className="v2-tech-item" key={t.name}>
-              <img src={t.src} alt={t.name} loading="lazy" />
-              <span>{t.name}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════════ 10 · FAQ ══════════ */}
+      {/* ══════════ 9 · FAQ ══════════ */}
       <FaqSection
         faqs={faqs}
         className="v2-section--void"
         heading={`${service.label} in ${city.name}: common questions.`}
       />
 
-      {/* ══════════ 11 · NEXT STEPS ══════════ */}
-      <section className="v2-section v2-section--void" id="next">
-        <div className="sd2-case-head">
-          <div>
-            <p className="v2-label">What Happens Next</p>
-            <h2 className="v2-heading">Three steps from here to kickoff.</h2>
-          </div>
-          <p className="v2-lede">No drawn-out sales process. Reach out and here is exactly what follows.</p>
-        </div>
-        <div className="sd2-next">
-          <span className="sd2-next-line" aria-hidden="true" />
-          {NEXT_STEPS.map((s) => (
-            <article className="sd2-step" key={s.n}>
-              <div className="sd2-step-node">
-                <span className="sd2-step-num">{s.n}</span>
-                <span className="sd2-step-badge"><s.icon size={15} strokeWidth={1.7} /></span>
-              </div>
-              <div className="sd2-step-inner">
-                <span className="sd2-step-meta">{s.meta}</span>
-                <h3 className="sd2-step-title">{s.title}</h3>
-                <p className="sd2-step-body">{s.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════════ 11b · OTHER SERVICES IN THIS CITY — the only links
-          between the city pages; never to other cities ══════════ */}
+      {/* ══════════ 10 · OTHER SERVICES IN THIS CITY — never other cities;
+          /locations in the footer has those ══════════ */}
       <section className="v2-section" id="other-services">
         <p className="v2-label">Also in {city.name}</p>
         <h2 className="v2-heading">Other services in {city.name}.</h2>
@@ -396,7 +373,7 @@ export default function LocationLandingV2() {
         </div>
       </section>
 
-      {/* ══════════ 12 · CTA ══════════ */}
+      {/* ══════════ 11 · CTA ══════════ */}
       <CtaSection className="v2-section--void">
         <p className="v2-label">Start Here</p>
         <h2 className="v2-cta-headline">
@@ -411,15 +388,15 @@ export default function LocationLandingV2() {
         </div>
       </CtaSection>
 
-      {/* ══════════ FOOTER — contact details; services and cities as plain
-          text, so the only page link out is still /contact ══════════ */}
+      {/* ══════════ FOOTER — contact details, the main service pages (they need
+          the links to get indexed) and /locations; cities as plain text ══════════ */}
       <footer className="ll-foot">
         <div className="ll-foot-top">
           <div>
             <img className="ll-logo ll-logo--lg" src={codelixLogo} alt="Codelix IT Solutions" />
             <p className="ll-foot-blurb">
               Codelix IT Solutions builds websites, custom software, ERP systems and mobile
-              apps for businesses in {city.name} and across {city.region} — from our office in Ahmedabad.
+              apps for businesses in {city.name} and across {city.region} — from our offices in Ahmedabad and Jamnagar.
             </p>
             <RatingsStrip />
           </div>
@@ -437,7 +414,7 @@ export default function LocationLandingV2() {
           <div className="ll-foot-col">
             <span className="ll-foot-k">What we build</span>
             <ul>
-              {Object.values(LOCATION_SERVICES).map((s) => <li key={s.key}>{s.label}</li>)}
+              {Object.entries(CITY_SERVICES).map(([key, s]) => <li key={key}><Link to={s.path}>{s.label}</Link></li>)}
             </ul>
           </div>
           <div className="ll-foot-col">
@@ -446,6 +423,7 @@ export default function LocationLandingV2() {
               {Object.values(LOCATION_CITIES).map((c) => (
                 <li key={c.key} className={c.key === city.key ? "is-here" : ""}>{c.name}</li>
               ))}
+              <li><Link to="/locations">All cities we serve</Link></li>
             </ul>
           </div>
           <div className="ll-foot-col">

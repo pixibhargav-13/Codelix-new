@@ -25,6 +25,7 @@ export const OG_CARDS = {
   "/technologies": "/og/technologies.png",
   "/pricing": "/og/pricing.png",
   "/faq": "/og/faq.png",
+  "/locations": "/og/locations.png",
   "/blog": "/og/blog.png",
   "/services/web-development": "/og/services-web-development.png",
   "/services/application-development": "/og/services-application-development.png",

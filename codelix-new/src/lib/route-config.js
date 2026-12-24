@@ -31,6 +31,7 @@ export const STATIC_ROUTES = [
   "/blog",
   "/case-study",
   "/hire-developers",
+  "/locations",
   "/software-development-cost-calculator"
 ];
 
@@ -48,7 +49,7 @@ export function getGeneratedRoutes() {
   /* blog posts and case studies all live in Supabase: ssg-build adds
      their routes from the rows it fetches */
   const hireRoutes = HIRE_SLUGS.map((slug) => `/hire-developers/${slug}`);
-  /* city landing pages: in the prerender and sitemap.xml, linked from nowhere */
+  /* city landing pages: linked from /locations and the service pages */
   const locationRoutes = LOCATION_SLUGS.map((slug) => `/${slug}`);
   return [...STATIC_ROUTES, ...industryRoutes, ...extraServices, ...productRoutes, ...hireRoutes, ...locationRoutes];
 }

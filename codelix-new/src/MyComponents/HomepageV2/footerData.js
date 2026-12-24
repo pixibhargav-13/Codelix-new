@@ -186,6 +186,7 @@ export const FOOTER_COMPANY = [
   { label: "Cost Calculator", path: "/software-development-cost-calculator" },
   { label: "FAQ", path: "/faq" },
   { label: "Blog", path: "/blog" },
+  { label: "Cities We Serve", path: "/locations" },
   { label: "Careers", path: "/careers" },
   { label: "Contact Us", path: "/contact" }
 ];
