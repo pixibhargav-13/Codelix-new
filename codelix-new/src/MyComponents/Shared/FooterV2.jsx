@@ -33,7 +33,8 @@ export default function FooterV2() {
       <div className="v2-footer-keywords-row">
         <p className="v2-footer-keywords-label">Industries</p>
         <div className="v2-footer-keywords-list">
-          {FOOTER_INDUSTRY_KEYWORDS.map((k, i) => (
+          {/* e-commerce is left out so Google stops picking it as a sitelink; it stays in the menu and on /industries */}
+          {FOOTER_INDUSTRY_KEYWORDS.filter((k) => k.path !== "/industries/e-commerce").map((k, i) => (
             <Link to={k.path} className="v2-footer-keyword" key={i}>{k.label}</Link>
           ))}
         </div>
@@ -130,7 +131,7 @@ export default function FooterV2() {
         <RatingsStrip />
       </div>
       <div className="v2-footer-bottom">
-        <Link to="/" className="v2-footer-bottom-brand" aria-label="Codelix — home">
+        <Link to="/" className="v2-footer-bottom-brand" aria-label="Codelix IT Solutions — home">
           <img src={codelixLogo} alt="Codelix" width="544" height="188" />
         </Link>
         <span className="v2-footer-bottom-copy">© 2026 Codelix IT Solutions — All Copyright Reserved</span>

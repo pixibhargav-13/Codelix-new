@@ -40,7 +40,7 @@ export default function LocationsV2() {
                   <span className="v2-hero-status"><i /> Offices in Ahmedabad and Jamnagar</span>
                 </div>
                 <h1 className="sd2-hero-title">
-                  <span className="line"><span>Software development</span></span>{" "}
+                  <span className="line"><span>Cities we serve</span></span>{" "}
                   <span className="line"><span className="v2-hero-accent">across Gujarat.</span></span>
                 </h1>
                 <p className="sd2-hero-sub sv2-hero-reveal">

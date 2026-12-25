@@ -147,7 +147,7 @@ export default function NavbarV2() {
     <>
       <nav className={`v2-nav ${navScrolled ? "scrolled" : ""} ${navHidden ? "nav-hidden" : ""}`}>
         <div className="v2-nav-inner">
-          <Link to="/" className="v2-nav-logo" aria-label="Codelix — home">
+          <Link to="/" className="v2-nav-logo" aria-label="Codelix IT Solutions — home">
             {/* low priority: on blog pages the hero image is the LCP and should be fetched first */}
             <img src={codelixLogo} alt="Codelix" width="544" height="188" fetchPriority="low" />
           </Link>
