@@ -125,7 +125,7 @@ export default function FaqV2() {
 
               <div className="v2-hero-top sv2-hero-reveal">
                 <span className="v2-hero-status"><i /> {FAQS.length} answers, straight talk</span>
-                <h1 className="v2-hero-eyebrow">Software Development FAQs</h1>
+                <h1 className="v2-hero-eyebrow">FAQ</h1>
               </div>
               <h2 className="sd2-hero-title">
                 <span className="line"><span>Everything people</span></span>{" "}

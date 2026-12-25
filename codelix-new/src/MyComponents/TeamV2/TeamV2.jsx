@@ -102,7 +102,7 @@ export default function TeamV2() {
 
               <div className="v2-hero-top sv2-hero-reveal">
                 <span className="v2-hero-status"><i /> Est. 2024 · Ahmedabad</span>
-                <h1 className="v2-hero-eyebrow">Our Team — Software Developers in Ahmedabad</h1>
+                <h1 className="v2-hero-eyebrow">Our Team</h1>
               </div>
               <h2 className="sd2-hero-title">
                 <span className="line"><span>The people behind</span></span>{" "}

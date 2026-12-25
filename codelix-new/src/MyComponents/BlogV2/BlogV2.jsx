@@ -101,7 +101,7 @@ export default function BlogV2() {
 
               <div className="v2-hero-top sv2-hero-reveal">
                 <span className="v2-hero-status"><i /> {blogs.length} articles, no fluff</span>
-                <h1 className="v2-hero-eyebrow">Software, Web &amp; App Development Blog</h1>
+                <h1 className="v2-hero-eyebrow">Blog</h1>
               </div>
               <h2 className="sd2-hero-title">
                 <span className="line"><span>Notes on building</span></span>{" "}
