@@ -123,7 +123,7 @@ export default function IndustriesV2() {
 
               <div className="v2-hero-top sv2-hero-reveal">
                 <span className="v2-hero-status"><i /> Eleven sectors we build for</span>
-                <h1 className="v2-hero-eyebrow">Industries We Serve — Software Development by Sector</h1>
+                <h1 className="v2-hero-eyebrow">Industries</h1>
               </div>
               <h2 className="sd2-hero-title">
                 <span className="line"><span>Built for how</span></span>{" "}

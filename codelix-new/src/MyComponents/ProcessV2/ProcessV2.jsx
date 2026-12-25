@@ -198,7 +198,7 @@ export default function ProcessV2() {
 
               <div className="v2-hero-top sv2-hero-reveal">
                 <span className="v2-hero-status"><i /> Six stages, every project</span>
-                <h1 className="v2-hero-eyebrow">Our Software Development Process</h1>
+                <h1 className="v2-hero-eyebrow">Our Process</h1>
               </div>
               <h2 className="sd2-hero-title">
                 <span className="line"><span>How we go from</span></span>{" "}

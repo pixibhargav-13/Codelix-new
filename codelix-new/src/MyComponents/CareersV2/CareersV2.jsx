@@ -162,7 +162,7 @@ export default function CareersV2() {
 
               <div className="v2-hero-top sv2-hero-reveal">
                 <span className="v2-hero-status"><i /> Real client work from day one</span>
-                <h1 className="v2-hero-eyebrow">Careers — IT Jobs in Ahmedabad</h1>
+                <h1 className="v2-hero-eyebrow">Careers</h1>
               </div>
               <h2 className="sd2-hero-title">
                 <span className="line"><span>Work directly with</span></span>{" "}

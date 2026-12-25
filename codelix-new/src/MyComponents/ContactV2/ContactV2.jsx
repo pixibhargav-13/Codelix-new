@@ -204,7 +204,7 @@ export default function ContactV2() {
 
               <div className="v2-hero-top sv2-hero-reveal">
                 <span className="v2-hero-status"><i /> Usually reply within 1 business day</span>
-                <h1 className="v2-hero-eyebrow">Contact Codelix IT Solutions, Ahmedabad</h1>
+                <h1 className="v2-hero-eyebrow">Contact Us</h1>
               </div>
               <h2 className="sd2-hero-title">
                 <span className="line"><span>Tell us what</span></span>{" "}
