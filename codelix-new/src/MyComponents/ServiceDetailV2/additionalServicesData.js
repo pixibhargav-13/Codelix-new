@@ -229,11 +229,13 @@ const RAW = [
   },
   {
     slug: "business-intelligence-solutions",
-    seoTitle: "Business Intelligence Services: Power BI | Codelix",
-    seoDescription: "Business intelligence solutions: Power BI and custom dashboards that pull data from your ERP, CRM and spreadsheets into one trusted, real-time business view.",
+    seoTitle: "Business Intelligence Services & Consulting | Codelix",
+    seoDescription: "Business intelligence services and consulting in India: Power BI and custom dashboards from your Tally, ERP, CRM and Excel data. Try a sample dashboard.",
     keywords: "business intelligence solutions, BI dashboard development, Power BI services, data visualization, reporting dashboards, BI consulting India",
     icon: BarChart3,
     title: "Business Intelligence Solutions",
+    /* Search Console, Dec 2026: "business intelligence consulting services" at 8, "business intelligence services" at 19 */
+    h1: "Business Intelligence Services and Consulting",
     description: "BI dashboards, KPI reporting, Power BI, Tableau, executive dashboards, and decision support systems.",
     relatedCategory: "Data Analytics",
     problems: pains([

@@ -115,6 +115,7 @@ export const RELATED_READING = {
   "/services/ai-development": [PAGE.aiAgent, POST.chatbotCost, POST.aiForBusiness, PAGE.calculator],
   "/services/generative-ai-solutions": [POST.chatbotCost, PAGE.aiAgent, PAGE.aiDev, PAGE.calculator],
   "/services/ai-agent-development": [POST.chatbotCost, POST.bsuid, PAGE.aiDev, PAGE.calculator],
+  "/services/business-intelligence-solutions": [PAGE.aiAgent, POST.tally, PAGE.calculator],
   "/services/security-maintenance": [POST.dpdp, PAGE.customSoftware],
   /* the e-commerce cost guide ranks 13-20 and had one link in from a money
      page; the ERP service page fell from 25 to 58 with three pages splitting

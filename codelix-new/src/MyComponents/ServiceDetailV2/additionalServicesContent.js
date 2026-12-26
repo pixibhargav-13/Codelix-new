@@ -97,6 +97,7 @@ export const SERVICE_CONTENT = {
     stack: ["OpenAI API", "Anthropic Claude", "Google Gemini", "Python", "LangChain", "pgvector", "n8n", "Node.js"],
     faqs: [
       { q: "What is the difference between a chatbot and an AI agent?", a: "A chatbot answers questions. An agent can also act — look up an order, update a record, send an email — using tools you give it permission to use, with approval steps for anything sensitive." },
+      { q: "How long does it take to build an AI agent?", a: "About 5–8 weeks: one week to choose the task, 2–3 weeks to build and test it on your past cases, and 2–4 weeks of pilot use where your team approves each action." },
       { q: "Can an AI agent make mistakes, and how is that controlled?", a: "Yes, so agents are tested against real examples before launch, limited to specific tools and actions, logged on every run, and required to ask a person before anything irreversible." },
       { q: "How much does it cost to run an AI agent each month?", a: "Mostly model usage, which depends on volume. A support agent handling a few thousand conversations a month typically costs a modest amount in API fees; we estimate it from your real volumes before building." },
     ],
@@ -171,6 +172,8 @@ export const SERVICE_CONTENT = {
     ],
     stack: ["Power BI", "Looker Studio", "Metabase", "PostgreSQL", "Python", "SQL Server", "Excel", "Tally connectors"],
     faqs: [
+      { q: "What do business intelligence consulting services include?", a: "We agree which numbers matter and how each is calculated, connect and clean the data, build the dashboards, and train your team to use them. You can also ask us only to review or repair dashboards you already have." },
+      { q: "How long does a business intelligence project take?", a: "Usually 2–6 weeks. The number of data sources and how clean the data is make the biggest difference." },
       { q: "Power BI or a custom dashboard?", a: "Power BI is fastest for internal management dashboards and has low licence costs. A custom dashboard makes sense when you need it inside your own product for customers, or have unusual interaction needs." },
       { q: "Can dashboards use data from Tally?", a: "Yes. Tally data can be extracted on a schedule through its ODBC/XML interface or a connector, then combined with data from your other systems." },
       { q: "How often do dashboards refresh?", a: "Anywhere from every few minutes to once a day, depending on the source and licence. Most management dashboards refresh hourly or overnight." },
