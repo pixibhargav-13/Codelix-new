@@ -11,7 +11,7 @@ export const FOUNDERS = [
     name: "Manas Vadodaria",
     jobTitle: "CEO",
     url: `${siteUrl}/team`,
-    sameAs: ["https://www.linkedin.com/in/manas-vadodaria-396353275/"],
+    sameAs: ["https://www.linkedin.com/in/manas-vadodaria-396353275/", "https://www.manasvadodariya.com/"],
     worksFor: { "@id": `${siteUrl}/#organization` },
   },
   {

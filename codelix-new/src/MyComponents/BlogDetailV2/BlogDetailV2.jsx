@@ -306,6 +306,10 @@ export default function BlogDetailV2() {
                 {author.sameAs?.[0] && (
                   <a className="bdv2-author-link" href={author.sameAs[0]} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
                 )}
+                {/* a founder's own website, where they have one */}
+                {author.sameAs?.[1] && (
+                  <>{" · "}<a className="bdv2-author-link" href={author.sameAs[1]} target="_blank" rel="noopener">Website ↗</a></>
+                )}
               </div>
             </div>
             <p className="bdv2-authors-note">
