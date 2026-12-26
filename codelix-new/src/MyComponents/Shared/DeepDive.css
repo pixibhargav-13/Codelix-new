@@ -53,7 +53,7 @@
 .v2 .dd2-price-value {
   display: block;
   font-size: clamp(40px, 4.4vw, 64px);
-  line-height: 1;
+  line-height: 1.2; /* 1 cuts the tail off a y or g */
   letter-spacing: -0.03em;
   background: linear-gradient(100deg, #f2f0ec 0%, #9db8ee 55%, #6f9dff 100%);
   -webkit-background-clip: text;

@@ -17,6 +17,8 @@ import { HIRE_DEEP_DIVES } from "./hireDeepDives";
 const SITE_BLOG = "/blog/";
 const CHECKED = "as of 1 November 2026";
 
+const band = (family, i) => BASE_ESTIMATES[family][i].replace(" - ", "–");
+
 const hire = (slug) => {
   const role = HIRE_ROLES.find((r) => r.slug === slug);
   return { label: role.title, href: `/hire-developers/${slug}` };
@@ -223,6 +225,84 @@ export const DEEP_DIVES = {
         ],
       },
       more: [{ label: "AI chatbot cost in India", href: `${SITE_BLOG}ai-chatbot-cost-in-india` }],
+    },
+    {
+      id: "agent-cost",
+      label: "What It Costs",
+      question: "How much does an AI agent cost in India?",
+      answer: `An agent connected to your CRM, ERP or product usually costs ${band("AI", 1)}. A chatbot or a few automated workflows start at ${band("AI", 0)}. The AI model's usage is a separate monthly cost, which we estimate from your real volumes before building.`,
+      cards: priceCards("AI", [
+        { label: "Chatbot or simple workflows", body: "A chatbot on your documents, or a few automated tasks." },
+        { label: "Connected AI agent", body: "One agent linked to your CRM, ERP or product." },
+        { label: "Several AI workflows", body: "Custom data, testing and monitoring included." },
+      ]),
+    },
+    {
+      id: "agent-proof",
+      label: "Already Built",
+      question: "Where has Codelix put AI to work?",
+      answer: "In software that people use for daily work, on small and clear jobs.",
+      points: [
+        { title: "Bills filled in by AI", body: "Hi-Tech Construction in Rajkot uses it across purchases, project quantities and accounts, so nobody types the bills by hand.", links: [{ label: "Read the case study", href: "/case-study/hitech-construction-erp" }] },
+        { title: "A spoken task, assigned", body: "In Audytee, our software for CA firms, you say the task. AI creates it, assigns it and sets the deadline.", links: [{ label: "See Audytee", href: "/products/audytee" }] },
+        { title: "Tax notices, summarised", body: "Audytee collects GST and income tax notices, sums up each one and suggests a reply for the CA to check.", links: [{ label: "Audytee AI features", href: "/products/audytee" }] },
+      ],
+    },
+    {
+      id: "agent-choose",
+      label: "Before You Choose",
+      question: "How do you choose an AI agent development company in India?",
+      answer: "Ask for proof on your own work, not a polished demo. These four questions show whether a company can build an agent you can trust. Ask us the same ones.",
+      points: [
+        { title: "Will you test it on our past cases?", body: "The agent's answers should be compared with what your team really did." },
+        { title: "What needs our approval?", body: "Sending, paying and deleting should always wait for a person." },
+        { title: "Can we see every step it took?", body: "You need a record of what it read, decided and did." },
+        { title: "What will it cost each month?", body: "Ask for an estimate based on your own volume, and a spending limit." },
+      ],
+    },
+  ],
+  "/services/business-intelligence-solutions": [
+    {
+      id: "bi-results",
+      label: "Real Results",
+      question: "What changes when reports build themselves?",
+      answer: "Your team stops collecting numbers and starts using them. These results come from systems we built for clients, with the reports inside.",
+      stats: [
+        { value: "15 min", label: "For month-end reports", body: "It took 2 days before, for a company with 200+ employees on payroll." },
+        { value: "1 day", label: "To match the monthly accounts", body: "It took a manufacturer 4 days before." },
+        { value: "40+", label: "Reports ready to open", body: "At the same manufacturer, three people used to build weekly reports by hand." },
+      ],
+      more: [
+        { label: "Payroll case study", href: "/case-study/payroll-case-study" },
+        { label: "Manufacturing ERP case study", href: "/case-study/erp-case-study" },
+      ],
+    },
+    {
+      id: "bi-choice",
+      label: "Which One To Choose",
+      question: "Excel, Power BI or a custom dashboard?",
+      answer: "Stay with Excel if one person makes one report. Choose Power BI when several managers need the same numbers. Choose a custom dashboard when your customers will use it too, or when it must sit inside your own software.",
+      table: {
+        highlight: 2,
+        cols: ["Question", "Excel reports", "Power BI", "Custom dashboard"],
+        rows: [
+          ["Who updates it?", "A person, each time", "It refreshes on a schedule", "It refreshes on a schedule"],
+          ["What do you pay to use it?", "Your Office licence", "Pro is ₹1,165 per user a month, paid yearly, plus GST", "Hosting and maintenance"],
+          ["Best for", "One person, one report", "Managers inside your company", "Customers, or your own software"],
+        ],
+      },
+      source: { label: "Microsoft, Power BI pricing for India (as of 26 December 2026)", href: "https://www.microsoft.com/en-in/power-platform/products/power-bi/pricing" },
+    },
+    {
+      id: "bi-cost",
+      label: "What It Costs",
+      question: "How much do business intelligence services cost in India?",
+      answer: `A first dashboard from one or two data sources costs ${band("Data", 0)}. The price goes up with the number of sources, departments and reports. You get a fixed written quote before work starts.`,
+      cards: priceCards("Data", [
+        { label: "One dashboard", body: "Power BI or custom, from one or two data sources." },
+        { label: "Several departments", body: "Their data cleaned and combined, with a dashboard for each." },
+        { label: "Whole company", body: "A data warehouse, forecasts and company-wide reports." },
+      ]),
     },
   ],
   "/services/performance-optimization": [

@@ -1,0 +1,46 @@
+/* Working samples on the BI and AI agent pages (ServiceSample.jsx) */
+.smp-panel { margin-top: 36px; padding: clamp(18px, 3vw, 36px); border: 1px solid var(--rule); border-radius: 18px; background: rgba(255, 255, 255, .02); }
+.v2 .smp-panel button { min-height: 44px; font: inherit; color: var(--text); background: none; border: 1px solid var(--rule-strong); border-radius: 999px; padding: 0 20px; cursor: pointer; transition: background .2s, border-color .2s; }
+.v2 .smp-panel button:hover { border-color: var(--text); }
+.v2 .smp-panel button:focus-visible { outline: 2px solid #6f9dff; outline-offset: 3px; }
+.smp-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.v2 .smp-tabs button[aria-pressed="true"] { background: var(--text); color: var(--canvas); border-color: var(--text); }
+
+.smp-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0; }
+.smp-tiles dt { font-size: 14px; color: var(--text-55); }
+.smp-tiles dd { margin: 6px 0 0; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; }
+.smp-tiles .is-bad dd { color: #ff7a6e; }
+.smp-tiles .is-good dd { color: #5fd3a2; }
+
+.smp-chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 0; }
+.v2 .smp-chart button { display: block; padding: 0 0 6px; border: 0; border-radius: 6px; }
+.smp-bar { display: flex; align-items: flex-end; justify-content: center; height: 200px; border-bottom: 1px solid var(--rule-strong); }
+.smp-bar i { width: min(56px, 62%); border-radius: 4px 4px 0 0; background: #3e6fe0; opacity: .55; transition: height .5s var(--ease-expo), opacity .2s; }
+.smp-chart button[aria-pressed="true"] i { opacity: 1; }
+.smp-month { display: block; margin-top: 10px; font-size: 14px; color: var(--text-55); }
+.smp-chart button[aria-pressed="true"] .smp-month { color: var(--text); }
+.v2 .smp-why { margin: 26px 0 0; font-size: 18px; line-height: 1.5; color: var(--text); }
+.smp-why b { font-weight: 500; }
+.v2 .smp-note { margin: 16px 0 0; font-size: 14px; color: var(--text-55); }
+
+.smp-agent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
+.v2 .smp-k { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; color: var(--text-55); }
+.smp-agent blockquote { margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: var(--text); }
+.smp-steps { list-style: none; margin: 28px 0 0; padding: 0; }
+.smp-steps li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.smp-steps svg { flex: none; margin-top: 4px; color: #5fd3a2; }
+.smp-agent h3 { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.35; color: var(--text); }
+.v2 .smp-steps p, .v2 .smp-actions p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-55); }
+.smp-draft > p:not(.smp-k) { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); }
+.smp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.smp-actions h3, .smp-actions p { flex: 1 0 100%; }
+.v2 .smp-actions .smp-yes { background: var(--text); color: var(--canvas); border-color: var(--text); }
+.v2 .smp-actions .smp-again { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+
+@media (max-width: 760px) {
+  .smp-agent { grid-template-columns: minmax(0, 1fr); }
+  .smp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 26px 0; }
+  .smp-tiles > :first-child { grid-column: 1 / -1; }
+  .smp-bar { height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { .smp-bar i { transition: none; } }

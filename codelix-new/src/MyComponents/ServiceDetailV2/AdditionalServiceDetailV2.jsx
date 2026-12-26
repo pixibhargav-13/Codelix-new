@@ -26,6 +26,7 @@ import NavbarV2 from "../Shared/NavbarV2";
 import { inlineName } from "../../lib/text";
 import FaqSection from "../Shared/FaqSection";
 import DeepDive from "../Shared/DeepDive";
+import { SampleAgent, SampleDashboard } from "./ServiceSample";
 import RelatedReading from "../Shared/RelatedReading";
 import CtaSection from "../Shared/CtaSection";
 import ClientStrip from "../Shared/ClientStrip";
@@ -35,6 +36,8 @@ import ClientStrip from "../Shared/ClientStrip";
    general claims already used on the 8 core service pages (fixed
    pricing, same delivery process), not invented
    per-service specifics. ─── */
+const SAMPLES = { "business-intelligence-solutions": SampleDashboard, "ai-agent-development": SampleAgent };
+
 const USE_CASES = [
   { icon: Building2, title: "Corporate & B2B", body: "Built for teams whose buyers research before they ever make contact — credibility and clarity first." },
   { icon: Rocket, title: "Startups & SaaS", body: "Fast to ship, built to evolve — designed for a product that's still finding its shape." },
@@ -118,6 +121,7 @@ export default function AdditionalServiceDetailV2() {
 
   const { slug } = useParams();
   const svc = additionalServiceBySlug(slug);
+  const Sample = SAMPLES[slug];
   const { studies: caseStudies } = useCaseStudies();
 
 
@@ -379,6 +383,8 @@ export default function AdditionalServiceDetailV2() {
           <p className="sd2-overview-text">{svc.overview}</p>
         </section>
       )}
+
+      {Sample && <Sample />}
 
       {/* ══════════ 2a+ · QUESTIONS ONLY THIS SERVICE ANSWERS ══════════ */}
       <DeepDive />
