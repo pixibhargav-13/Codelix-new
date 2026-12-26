@@ -6,7 +6,7 @@ category: Business
 primary_keyword: ERP software development cost in India
 tags: Custom ERP, ERP pricing, Manufacturing software, Tally to ERP
 ---
-Short answer: ERP software development cost in India usually starts around ₹2.5 lakh for a focused setup with a few modules and goes past ₹25 lakh for a company-wide system with production, multiple branches and integrations. On top of that, plan for a yearly maintenance contract of 15–20% of the setup cost, plus hosting and GST API fees.
+Short answer: ERP software development cost in India usually starts around ₹2.5 lakh for a focused setup with a few modules and goes past ₹25 lakh for a company-wide system with production, multiple branches and integrations. On top of that, plan for a yearly maintenance contract of 10–15% of the setup cost, plus hosting and GST API fees.
 
 Most businesses start looking at ERP when spreadsheets, WhatsApp groups and Tally stop being enough: stock figures don't match, approvals get lost and nobody can see today's numbers without asking three people. The question that follows is always the same — what will it cost? This guide breaks the price down so you can budget before you talk to any vendor.
 
@@ -17,7 +17,7 @@ An ERP is not one product with one price. It is a set of modules, and the cost f
 | Cost component | Typical range | What it covers |
 |---|---|---|
 | One-time ERP setup | ₹2.5 lakh – ₹25 lakh+ | Module configuration, customisation, data migration, training |
-| Annual maintenance (AMC) | 15% – 20% of setup cost | Support, GST updates, bug fixes, monitoring |
+| Annual maintenance (AMC) | 10% – 15% of setup cost | Support, GST updates, bug fixes, monitoring |
 | GST API integration | Billed separately | E-invoice and e-way bill API costs through a GSP |
 | Cloud hosting | Billed separately | Servers and infrastructure |
 | Major customisations | Billed separately | New modules or third-party integrations |
@@ -42,7 +42,7 @@ Off-the-shelf ERPs look cheaper because they charge per user per month. Over thr
 | Option | Upfront cost | Ongoing cost | Fits your process |
 |---|---|---|---|
 | Off-the-shelf ERP | Low | Per-user subscription, rises with team size | Partly — you adapt to it |
-| Custom ERP | Higher | AMC of 15–20% of setup | Fully — built around you |
+| Custom ERP | Higher | AMC of 10–15% of setup | Fully — built around you |
 | Tally plus spreadsheets | Very low | Staff time and errors | Poorly once you grow |
 
 If you are not sure which way to go, our guide on [when to move from Tally to ERP](https://www.codelixitsolutions.com/blog/when-to-move-from-tally-to-erp) covers the warning signs.
@@ -75,7 +75,7 @@ A focused setup with a few modules starts around ₹2.5 lakh for our 4bitx ERP. 
 
 ### Is there a yearly cost after the ERP goes live?
 
-Yes. Plan for an annual maintenance contract of 15–20% of the setup cost, covering support, GST changes and fixes, plus hosting and any API fees.
+Yes. Plan for an annual maintenance contract of 10–15% of the setup cost, covering support, GST changes and fixes, plus hosting and any API fees.
 
 ### Can a custom ERP work with Tally?
 
