@@ -82,7 +82,6 @@ import "./ProductDetailV2.css";
 import CtaSection from '../Shared/CtaSection';
 import FaqSection from "../Shared/FaqSection";
 import RelatedReading from "../Shared/RelatedReading";
-import CityLinks from "../Shared/CityLinks";
 import { useReplayHeroIntro } from "../../lib/heroIntro.js";
 
 export default function ProductDetailV2() {
@@ -522,7 +521,6 @@ export default function ProductDetailV2() {
       )}
 
       <RelatedReading />
-      <CityLinks />
 
       {/* ══════════ FAQ ══════════ */}
       {faqs.length > 0 && (

@@ -1,5 +1,5 @@
-/* Names and addresses of the city pages, without their text: the service
-   pages, /locations and the sitemap page link to them and should not download
+/* Names and addresses of the city pages, without their text: /locations and
+   the sitemap page link to them and should not download
    locationPagesData.js to do it. */
 export const CITY_NAMES = {
   ahmedabad: "Ahmedabad",
@@ -11,7 +11,7 @@ export const CITY_NAMES = {
   gandhinagar: "Gandhinagar",
 };
 
-/* `path`: the main page of the service, which links to its city pages */
+/* `path`: the main page of the service */
 export const CITY_SERVICES = {
   software: { label: "Software Development", slugPart: "software-development-company", path: "/services/custom-software-development" },
   app: { label: "Mobile App Development", slugPart: "mobile-app-development-company", path: "/services/application-development" },
