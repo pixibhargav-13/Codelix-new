@@ -13,8 +13,9 @@ import {
   QrCode, ShieldAlert, CreditCard, Megaphone, MessagesSquare,
   Wrench, ParkingSquare, BookUser,
   ShoppingCart, Boxes, ClipboardCheck, ChartPie, Waypoints, FolderKanban, FilePen, Stamp,
-  Anvil, Shirt, Grid2x2, Pill, Recycle, TestTubeDiagonal, Wheat, Sofa, Car,
-  Warehouse, Store, Truck, School, HeartPulse, Hotel, Layers,
+  Anvil, Grid2x2, Pill, TestTubeDiagonal, Sprout, Gem,
+  Warehouse, Store, Truck, School, HeartPulse, Layers,
+  Globe, ListTodo, Headset, Scale, IdCard, Fuel,
 } from "lucide-react";
 
 import audyteeLogo from "../Images/Audity.svg";
@@ -256,7 +257,7 @@ export const PRODUCTS = [
   {
     slug: "modulerse",
     seoTitle: "Modulerse: Custom ERP Built Around Your Business | Codelix",
-    keywords: "Modulerse, custom ERP, ERP software India, ERP for manufacturing, ERP for construction, textile ERP, ceramic ERP, brass ERP, ERP with Tally integration, GST e-invoice ERP, ERP software Ahmedabad",
+    keywords: "Modulerse, custom ERP, ERP software India, ERP for manufacturing, ERP for construction, ceramic ERP, brass ERP, ERP with Tally integration, GST e-invoice ERP, ERP software Ahmedabad",
     seoDescription:
       "Modulerse is a custom ERP by Codelix: sales, inventory, production, finance, HR and more, designed around how your business works. Works with Tally.",
     name: "Modulerse",
@@ -270,8 +271,8 @@ export const PRODUCTS = [
     headline: "One ERP, built around your business.",
     sub: "Sales, inventory, production, finance, HR and more, designed around how your business works. Works with Tally.",
     stats: [
-      { value: "14", label: "Modules" },
-      { value: "21", label: "Industries" },
+      { value: "23", label: "Modules" },
+      { value: "14", label: "Industries" },
       { value: "75+", label: "Codelix clients" },
     ],
     problem: {
@@ -289,35 +290,39 @@ export const PRODUCTS = [
       { n: "01", title: "Sales", icon: ShoppingCart, body: "Every order from booking to dispatch, with invoices made from the order." },
       { n: "02", title: "CRM", icon: Handshake, body: "Every enquiry on one board, so no follow-up is forgotten." },
       { n: "03", title: "Inventory", icon: Boxes, body: "Live stock in every godown, by piece, kg, batch or lot." },
-      { n: "04", title: "Production", icon: Cog, body: "BOM, work orders and WIP by stage, with delays flagged early." },
+      { n: "04", title: "Production", icon: Cog, body: "See what is being made, at which stage, and what is running late." },
       { n: "05", title: "Purchase", icon: ClipboardCheck, body: "Supplier rates compared side by side before you raise the PO." },
       { n: "06", title: "Finance & Accounts", icon: Landmark, body: "Your books next to your operations, with GST that matches the work done." },
       { n: "07", title: "HR & Payroll", icon: Wallet, body: "Attendance flows straight into salary. Nobody counts days by hand." },
       { n: "08", title: "Quality Control", icon: ShieldCheck, body: "Rejection, breakage and scrap recorded at every stage, so cost is real." },
       { n: "09", title: "Reports & Dashboards", icon: ChartPie, body: "The whole company on one screen, and any report in one click." },
-      { n: "10", title: "Job Work", icon: Waypoints, body: "Every kilo with a job worker or plater, accounted for, with net pay worked out." },
+      { n: "10", title: "Job Work", icon: Waypoints, body: "Everything sent to a job worker, accounted for, with net pay worked out." },
       { n: "11", title: "Projects & BOQ", icon: FolderKanban, body: "Every site's BOQ, progress, material and money, live." },
       { n: "12", title: "Tenders & EMD", icon: FilePen, body: "From shortlisting a tender to winning it, with every EMD rupee tracked." },
       { n: "13", title: "Client & Vendor Portals", icon: UsersRound, body: "Customers order and track on their own. Vendors accept POs on theirs." },
       { n: "14", title: "Approvals & Audit", icon: Stamp, body: "Nothing moves without a yes, and every change is on record." },
+      { n: "15", title: "Machines & Equipment", icon: Truck, body: "Every machine you own or rent: where it is, who has it and what it did today." },
+      { n: "16", title: "Export Documents", icon: Globe, body: "Fill one entry and get the export invoice, commercial invoice and packing list." },
+      { n: "17", title: "Tasks", icon: ListTodo, body: "Who has which job, by when, and what is stuck." },
+      { n: "18", title: "Maintenance & Spares", icon: Wrench, onRequest: true, body: "Service every machine before it stops, and know what each breakdown cost." },
+      { n: "19", title: "Costing & Estimates", icon: Calculator, onRequest: true, body: "What a job should cost, what it did cost, and what was left for you." },
+      { n: "20", title: "Service & Warranty", icon: Headset, onRequest: true, body: "Every complaint and every warranty on one list until it is closed." },
+      { n: "21", title: "Gate & Weighbridge", icon: Scale, onRequest: true, body: "Every vehicle weighed in and out, and the weight checked against the bill." },
+      { n: "22", title: "Contract Labour", icon: IdCard, onRequest: true, body: "Count each contractor's people yourself, then pay only for the days they worked." },
+      { n: "23", title: "Vehicles & Fuel", icon: Fuel, onRequest: true, body: "What each vehicle drank, how far it went and which paper runs out next." },
     ],
     /* industries, shown through the grouped-features section */
     featuresLabel: "Industries",
-    featuresHeading: "21 industries. One core, their own modules.",
+    featuresHeading: "14 industries. One core, their own modules.",
     features: [
       { group: "Manufacturing", items: [
         { icon: Factory, title: "Manufacturing", body: "BOM, work orders, WIP and multi-godown stock for SME factories." },
-        { icon: Anvil, title: "Brass & Metal Parts", body: "Stock by weight, forging, plating and job work, packing and export papers." },
-        { icon: Shirt, title: "Textile", body: "Lot-wise yarn and fabric, stages from weaving to stitching, job workers on a portal." },
         { icon: Grid2x2, title: "Ceramic", body: "Batches to the kiln, stock by shade and grade, breakage and dealer dispatch." },
-        { icon: Wrench, title: "Engineering & Fabrication", body: "Job-wise costing, drawings, machine time and outsourced operations." },
-        { icon: Package, title: "Packaging", body: "Job cards by size and print, reel and board stock, wastage per order." },
         { icon: Pill, title: "Pharma", body: "Batch and expiry tracking, QC release before dispatch, full audit trail." },
-        { icon: Recycle, title: "Plastics & Polymers", body: "Moulds, machine shots, regrind and scrap, batch-wise raw material." },
         { icon: TestTubeDiagonal, title: "Chemicals", body: "Batch formulas, tank and drum stock, safety documents with every dispatch." },
-        { icon: Wheat, title: "Food Processing", body: "Recipes and batches, expiry-first dispatch, distributor orders." },
-        { icon: Sofa, title: "Furniture", body: "Made-to-order specs, carpentry and polish stages, delivery and fitting." },
-        { icon: Car, title: "Auto Components", body: "Customer schedules, line rejection, inspection records per lot." },
+        { icon: Sprout, title: "Agro Processing", body: "Purchase by truck and quality, milling yield, by-products and bag stock." },
+        { icon: Gem, title: "Jewellery & Diamond", body: "Gold with each karigar, wastage, stones and tagged stock, by the milligram." },
+        { icon: Anvil, title: "Brass & Metal Parts", body: "Stock by weight, forging, plating and job work, packing and export papers." },
       ]},
       { group: "Projects, trade & logistics", items: [
         { icon: HardHat, title: "Construction", body: "Tenders and EMD, every site's BOQ and billing, equipment and site attendance." },
@@ -328,9 +333,7 @@ export const PRODUCTS = [
       ]},
       { group: "Institutions & services", items: [
         { icon: School, title: "Schools", body: "Admissions, fees, attendance, exams and report cards, with a parent app." },
-        { icon: GraduationCap, title: "Colleges & Institutes", body: "Admissions, fees and scholarships, exams and results, hostel and library." },
         { icon: HeartPulse, title: "Healthcare", body: "Pharmacy and consumables stock, purchase approvals, staff shifts and payroll." },
-        { icon: Hotel, title: "Hotels & Hospitality", body: "Rooms and bookings, banquets, housekeeping and kitchen stock." },
       ]},
     ],
     howItWorks: [
@@ -358,7 +361,7 @@ export const PRODUCTS = [
     /* facts from the Modulerse content: industries marked proven, integrations, moving-day checks */
     traction: {
       points: [
-        "Live ERP clients in construction, manufacturing, brass, textile and ceramic",
+        "Live ERP clients in construction, manufacturing, brass and ceramic",
         "Syncs with Tally through its XML interface, so your accountant keeps using it",
         "GST e-invoice and e-way bill made from the same order and dispatch",
         "Runs on your own server, with full database access",

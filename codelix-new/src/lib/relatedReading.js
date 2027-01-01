@@ -60,7 +60,7 @@ const PAGE = {
   customSoftware: { label: "Custom software development", path: "/services/custom-software-development", body: "Internal tools, workflows and platforms built for your process." },
   /* Modulerse is the ERP product; the Codelix ERP editions are linked here only
      from the two ERP case studies */
-  modulerse: { label: "Modulerse, our custom ERP", path: "/products/modulerse", body: "14 modules for 21 industries, built around how your business works." },
+  modulerse: { label: "Modulerse, our custom ERP", path: "/products/modulerse", body: "23 modules for 14 industries, built around how your business works." },
   csParmeshwari: { label: "Case study: brass manufacturing ERP", path: "/case-study/parmeshwari-brass-erp", body: "The ERP that runs both factory floors of a Jamnagar brass fittings maker." },
   csHitech: { label: "Case study: construction ERP", path: "/case-study/hitech-construction-erp", body: "Tenders, sites, payroll and accounts for a Rajkot contractor, in one system." },
   manufacturing: { label: "Software for manufacturing", path: "/industries/manufacturing", body: "Production, inventory and dispatch systems for factories." },

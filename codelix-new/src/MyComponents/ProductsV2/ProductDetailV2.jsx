@@ -294,6 +294,7 @@ export default function ProductDetailV2() {
                   <h3>{m.title}</h3>
                   <p>{m.body}</p>
                   {m.unique && <span className="pd2-module-badge">Only in {p.name}</span>}
+                  {m.onRequest && <span className="pd2-module-badge is-request">Built on request</span>}
                 </div>
               ))}
             </div>
