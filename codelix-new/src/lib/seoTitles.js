@@ -5,18 +5,19 @@
    Keyed by slug because some of these posts live in Supabase, not in the
    repo. A post with no entry falls back to fitTitle(). */
 const BLOG_SEO_TITLES = {
+  "website-maintenance-cost-in-india": "Website Maintenance Cost in India (2027): Monthly & Yearly",
   "ai-chatbot-cost-in-india": "AI Chatbot Cost in India (2027): WhatsApp & Custom Prices",
-  "flutter-vs-react-native": "Flutter vs React Native (2026): Which to Choose | Codelix",
+  "flutter-vs-react-native": "Flutter vs React Native (2027): Which Is Better for Your App?",
   "website-development-cost-in-india": "Website Development Cost in India (2027): ₹ Price Guide",
   "app-development-cost-in-india": "App Development Cost in India (2027): ₹ Price Guide",
   "custom-software-development-cost-in-india": "Custom Software Development Cost in India (2027 Prices)",
   "in-house-vs-outsourcing-software-development": "In-House vs Outsourcing Software Development",
-  "laravel-vs-node-js-for-business-web-apps": "Laravel vs Node.js for Business Web Apps | Codelix",
+  "laravel-vs-node-js-for-business-web-apps": "Laravel vs Node.js (and JavaScript): Which to Choose in 2027",
   "custom-software-vs-off-the-shelf-software": "Custom vs Off-the-Shelf Software | Codelix",
-  "whatsapp-payment-reminders-for-invoices": "WhatsApp Payment Reminders for Invoices | Codelix",
+  "whatsapp-payment-reminders-for-invoices": "WhatsApp Payment Reminders: Message Samples, Cost & Setup",
   "building-scalable-web-applications-with-modern-frameworks": "How to Build a Scalable Web Application (2026 Guide)",
   "optimizing-user-experience-through-better-uiux-design": "How Better UI/UX Design Improves Conversions | Codelix",
-  "saas-vs-on-premise-whats-best-for-your-business": "SaaS vs On-Premise Software: Which to Choose? | Codelix",
+  "saas-vs-on-premise-whats-best-for-your-business": "SaaS vs On-Premise: Benefits, 5-Year Cost & How to Choose",
   "when-to-move-from-tally-to-erp": "When to Move From Tally to ERP Software | Codelix",
   "why-digital-presence-matters-more-than-ever-in-2025": "Why Digital Presence Matters for Indian Businesses",
   "rule-14b-gst-registration-for-ecommerce-sellers": "Rule 14B GST Registration: Who Qualifies & How to Apply",
