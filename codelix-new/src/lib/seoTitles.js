@@ -16,7 +16,7 @@ const BLOG_SEO_TITLES = {
   "custom-software-vs-off-the-shelf-software": "Custom Software vs Off-the-Shelf: Buy or Build? (2027)",
   "whatsapp-payment-reminders-for-invoices": "WhatsApp Payment Reminders: Message Samples, Cost & Setup",
   "building-scalable-web-applications-with-modern-frameworks": "Best Web Frameworks for Scalable Applications (2027)",
-  "optimizing-user-experience-through-better-uiux-design": "How Better UI/UX Design Improves Conversions | Codelix",
+  "optimizing-user-experience-through-better-uiux-design": "UI/UX Optimization: Find and Fix What Loses Customers",
   "saas-vs-on-premise-whats-best-for-your-business": "SaaS vs On-Premise: Benefits, 5-Year Cost & How to Choose",
   "when-to-move-from-tally-to-erp": "Tally to ERP: When to Move, Cost and Steps (2027)",
   "why-digital-presence-matters-more-than-ever-in-2025": "Why Digital Presence Matters for Indian Businesses",
@@ -32,6 +32,10 @@ const BLOG_SEO_TITLES = {
   "society-management-software-how-to-choose": "Society Management & Billing Software: How to Choose (2027)",
   "payroll-software-for-small-business": "Payroll Software for Small Business: 2027 Prices in India",
   "mastering-wordpress-advanced-cms-techniques": "WordPress for Business: Speed, Security & Cost (2027)",
+  "erp-for-textile-industry": "Textile ERP Software in India: Features, Cost, GST",
+  "erp-for-manufacturing-company": "Manufacturing ERP Software in India: Cost and Features",
+  "how-e-commerce-platforms-boost-retail-transformation": "Best E-Commerce Platform in India for Small Business",
+  "the-future-of-mobile-app-development-trends-and-insights": "Mobile App Development Trends 2027: Dates and Costs",
 };
 
 const CASE_STUDY_SEO_TITLES = {
