@@ -26,6 +26,11 @@ const BLOG_SEO_TITLES = {
   "e-commerce-website-development-cost-in-india": "E-commerce Website Cost in India (2027): Build & Running Fees",
   "progressive-web-apps-pwas-as-the-new-standard": "PWA vs Native App: When a Progressive Web App Wins",
   "e-invoicing-for-reverse-charge-january-2027": "Reverse Charge E-Invoicing from 1 Jan 2027: Who Must Comply",
+  "erp-software-development-cost-in-india": "ERP Software Cost in India (2027): Per User vs Custom",
+  "erp-for-ceramic-industry": "Ceramic ERP Software for Tile Manufacturers: 2027 Guide",
+  "erp-for-construction-company": "ERP for Construction Company: Features, Cost & Example",
+  "society-management-software-how-to-choose": "Society Management & Billing Software: How to Choose (2027)",
+  "payroll-software-for-small-business": "Payroll Software for Small Business: 2027 Prices in India",
 };
 
 const CASE_STUDY_SEO_TITLES = {
