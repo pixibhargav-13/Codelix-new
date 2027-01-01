@@ -11,14 +11,14 @@ const BLOG_SEO_TITLES = {
   "website-development-cost-in-india": "Website Development Cost in India (2027): ₹ Price Guide",
   "app-development-cost-in-india": "App Development Cost in India (2027): ₹ Price Guide",
   "custom-software-development-cost-in-india": "Custom Software Development Cost in India (2027 Prices)",
-  "in-house-vs-outsourcing-software-development": "In-House vs Outsourcing Software Development",
+  "in-house-vs-outsourcing-software-development": "In-House vs Outsourcing Software Development: 2027 Costs",
   "laravel-vs-node-js-for-business-web-apps": "Laravel vs Node.js (and JavaScript): Which to Choose in 2027",
-  "custom-software-vs-off-the-shelf-software": "Custom vs Off-the-Shelf Software | Codelix",
+  "custom-software-vs-off-the-shelf-software": "Custom Software vs Off-the-Shelf: Buy or Build? (2027)",
   "whatsapp-payment-reminders-for-invoices": "WhatsApp Payment Reminders: Message Samples, Cost & Setup",
-  "building-scalable-web-applications-with-modern-frameworks": "How to Build a Scalable Web Application (2026 Guide)",
+  "building-scalable-web-applications-with-modern-frameworks": "Best Web Frameworks for Scalable Applications (2027)",
   "optimizing-user-experience-through-better-uiux-design": "How Better UI/UX Design Improves Conversions | Codelix",
   "saas-vs-on-premise-whats-best-for-your-business": "SaaS vs On-Premise: Benefits, 5-Year Cost & How to Choose",
-  "when-to-move-from-tally-to-erp": "When to Move From Tally to ERP Software | Codelix",
+  "when-to-move-from-tally-to-erp": "Tally to ERP: When to Move, Cost and Steps (2027)",
   "why-digital-presence-matters-more-than-ever-in-2025": "Why Digital Presence Matters for Indian Businesses",
   "rule-14b-gst-registration-for-ecommerce-sellers": "Rule 14B GST Registration: Who Qualifies & How to Apply",
   /* the <title> repeated the H1 word for word
@@ -31,6 +31,7 @@ const BLOG_SEO_TITLES = {
   "erp-for-construction-company": "ERP for Construction Company: Features, Cost & Example",
   "society-management-software-how-to-choose": "Society Management & Billing Software: How to Choose (2027)",
   "payroll-software-for-small-business": "Payroll Software for Small Business: 2027 Prices in India",
+  "mastering-wordpress-advanced-cms-techniques": "WordPress for Business: Speed, Security & Cost (2027)",
 };
 
 const CASE_STUDY_SEO_TITLES = {
