@@ -143,7 +143,7 @@ const RAW = [
     seoDescription: "Hire Flutter developers to build one app for Android and iOS: store releases, Firebase, payments and offline sync. Dedicated developers in Ahmedabad.",
     keywords: "hire flutter developers, hire flutter developer India, flutter app development company, dedicated flutter developer, cross platform app developers, flutter developers for hire, hire mobile app developers",
     tagline: "Flutter developers who ship one codebase to Android and iOS — and handle the store submissions, push notifications and payments that come with it.",
-    intro: "Flutter is the default choice for most businesses that need an app on both Android and iOS without paying for two teams. Our Flutter developers have built and released community, society-management and business apps, including AanganOne, our own product on Google Play, so they know the store review process as well as the code.",
+    intro: "Flutter is the default choice for most businesses that need an app on both Android and iOS without paying for two teams. Our Flutter developers have built and released community, society-management and business apps, so they know the store review process as well as the code.",
     builds: [
       { title: "Cross-platform apps", body: "One Dart codebase for Android and iOS, with platform-specific touches where needed." },
       { title: "Business & field apps", body: "Offline-first apps for sales teams, site visits and attendance." },

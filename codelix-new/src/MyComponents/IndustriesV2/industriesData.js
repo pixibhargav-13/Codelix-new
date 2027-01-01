@@ -45,7 +45,7 @@ export const INDUSTRIES = [
       { q: "Do you build to regulatory requirements?", a: "We build the controls auditors and regulators look for: audit trails, role-based access, encryption and data retention rules. The exact rules depend on your licence, so we work alongside your compliance team on what applies to you." },
       { q: "How do you handle KYC?", a: "Through the API of the KYC or verification provider you choose, with documents stored encrypted and every access logged." },
       { q: "Does the DPDP Act apply to fintech software?", a: "Yes, to any personal data you hold. Most of the duties under the DPDP Rules, 2025 apply from around mid-May 2027; our DPDP guide covers what to plan for." },
-      { q: "Do you have a finance product of your own?", a: "Yes. Audytee is our practice management software for CA firms, covering clients, compliance deadlines, documents and billing." },
+      { q: "Have you built finance software before?", a: "Yes. We have built practice management software for CA firms, covering clients, compliance deadlines, documents and billing." },
     ],
     seoTitle: "Fintech Software Development Company in India | Codelix",
     h1: "Fintech Software Development Company in India",
@@ -161,7 +161,7 @@ export const INDUSTRIES = [
     faqs: [
       { q: "Is the construction ERP for contractors or builders?", a: "Both. It covers tenders, projects, tasks, procurement and equipment, which contractors and builders both run across several sites." },
       { q: "Does it work at the site on a phone?", a: "Yes. Site teams use the mobile app to record progress, material use and requests, and the office sees it the same day." },
-      { q: "Can you build a housing society app?", a: "Yes. We have built one for residential communities, and our own AanganOne app covers visitors, maintenance billing, complaints and notices." },
+      { q: "Can you build a housing society app?", a: "Yes. We have built one for residential communities, covering visitors, maintenance billing, complaints and notices." },
       { q: "How long does the construction ERP take to go live?", a: "Typically 4 to 12 weeks, depending on how many modules you take, your workflow and how much data is moved." },
     ],
     seoTitle: "Construction & Real Estate Software Development | Codelix",

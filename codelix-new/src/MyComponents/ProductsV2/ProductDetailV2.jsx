@@ -321,25 +321,7 @@ export default function ProductDetailV2() {
         </section>
       )}
 
-      {/* ══════════ USERS (AanganOne) ══════════ */}
-      {p.users && (
-        <section className="v2-section pd2-users">
-          <div className="v2-container">
-            <span className="v2-label pd2-reveal">Who It's For</span>
-            <h2 className="v2-heading pd2-reveal">Four roles. One shared platform.</h2>
-            <div className="pd2-users-grid">
-              {p.users.map((u) => (
-                <div className="pd2-user-card pd2-reveal" key={u.role}>
-                  <h3>{u.role}</h3>
-                  <p>{u.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ══════════ FEATURES (AanganOne, grouped) ══════════ */}
+      {/* ══════════ FEATURES (grouped) ══════════ */}
       {p.features && (
         <section className="v2-section pd2-features">
           <div className="v2-container">
@@ -484,25 +466,6 @@ export default function ProductDetailV2() {
         </section>
       )}
 
-      {/* ══════════ DIFFERENTIATORS (AanganOne) ══════════ */}
-      {p.differentiators && (
-        <section className="v2-section pd2-diff">
-          <div className="v2-container">
-            <span className="v2-label pd2-reveal">Why It's Different</span>
-            <h2 className="v2-heading pd2-reveal">Built to feel premium, not just functional.</h2>
-            {p.positioning?.body && <p className="v2-lede pd2-reveal">{p.positioning.body}</p>}
-            <div className="pd2-diff-list">
-              {p.differentiators.map((d, i) => (
-                <div className="pd2-diff-row pd2-reveal" key={i}>
-                  <span className="pd2-diff-n">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{d}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ══════════ TRACTION + ROADMAP ══════════ */}
       {p.traction && (
         <section className="v2-section pd2-traction">
@@ -532,6 +495,7 @@ export default function ProductDetailV2() {
       )}
 
       {/* ══════════ OTHER PRODUCTS ══════════ */}
+      {otherProducts.length > 0 && (
       <section className="v2-section pd2-other-products">
         <div className="v2-container">
           <span className="v2-label pd2-reveal">More From Codelix</span>
@@ -548,14 +512,15 @@ export default function ProductDetailV2() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ══════════ CTA ══════════ */}
       <CtaSection className="v2-section--void">
         
           <p className="v2-label">Get Started</p>
-          <h2 className="v2-cta-headline">Want {p.name} for your {p.slug === 'aanganone' ? 'society' : 'business'}?</h2>
+          <h2 className="v2-cta-headline">Want {p.name} for your business?</h2>
           <p className="v2-cta-body">
-            Tell us about your {p.slug === 'aanganone' ? 'society' : 'team'} and we'll walk you through a live demo.
+            Tell us about your team and we'll walk you through a live demo.
           </p>
           <div className="v2-cta-actions">
             <Link className="v2-btn" to="/contact">Book a demo →</Link></div>

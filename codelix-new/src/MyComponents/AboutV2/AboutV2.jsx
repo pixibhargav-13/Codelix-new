@@ -79,7 +79,7 @@ const PAGE_FAQS = [
   { q: "Where is Codelix based?", a: "Our headquarters is in Ahmedabad: A-1308, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad 380015. We also have an office in Jamnagar: A-9, Bhakti Yog, Mehulnagar Telephone Ex., Jamnagar 361006. We work Monday to Saturday, 10:00–19:00 IST." },
   { q: "When was Codelix founded?", a: "In 2024, as Codelix IT Solutions Pvt Ltd." },
   { q: "Who leads Codelix?", a: "Manas Vadodaria (CEO) and Kushal Mungalpara (Co-Founder). Every engagement starts and ends with them." },
-  { q: "Does Codelix build its own products?", a: "Yes: Modulerse, a custom ERP for construction, manufacturing, brass, ceramic, textile and other businesses, Audytee for CA firms, and AanganOne for housing societies." },
+  { q: "Does Codelix have its own product?", a: "Yes: Modulerse, a custom ERP for construction, manufacturing, brass, ceramic, textile and other businesses." },
 ];
 
 export default function AboutV2() {

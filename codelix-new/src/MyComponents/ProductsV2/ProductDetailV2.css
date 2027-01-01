@@ -1,7 +1,7 @@
 /* ProductDetailV2 — shares hero/heading/label/lede/faq/cta chrome with the
    Service and Industry detail pages (imported globally), styled here with a
    per-product accent color (--prod-accent, set inline on .pd2-root) so
-   Audytee/4bitx/AanganOne each feel distinct without three separate files. */
+   each product can feel distinct without three separate files. */
 
 /* the shared .sd2-quote colors are tuned for a dark background —
    invisible on the light .v2-section--gallery band this page's testimonial
@@ -343,7 +343,7 @@ span.v2-label.pd2-reveal {
   line-height: 1.6;
 }
 
-/* ── Users (AanganOne) ───────────────────────────────────── */
+/* ── Users ───────────────────────────────────── */
 .pd2-users-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -371,7 +371,7 @@ span.v2-label.pd2-reveal {
   line-height: 1.55;
 }
 
-/* ── Features, grouped (AanganOne) ───────────────────────── */
+/* ── Features, grouped ───────────────────────── */
 .pd2-feature-group {
   margin-top: 40px;
 }
@@ -680,34 +680,6 @@ span.v2-label.pd2-reveal {
 .pd2-market-label {
   font-size: 12px;
   color: var(--text-55);
-}
-
-/* ── Differentiators ─────────────────────────────────────── */
-.pd2-diff-list {
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-}
-
-.pd2-diff-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 18px 0;
-  border-top: .8px solid var(--rule);
-  font-size: 14.5px;
-  color: var(--text);
-}
-
-.pd2-diff-row:last-child {
-  border-bottom: .8px solid var(--rule);
-}
-
-.pd2-diff-n {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--prod-accent);
-  flex-shrink: 0;
 }
 
 /* ── Traction ──────────────────────────────────── */

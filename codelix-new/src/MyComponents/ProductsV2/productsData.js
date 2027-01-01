@@ -19,7 +19,6 @@ import {
 
 import audyteeLogo from "../Images/Audity.svg";
 import fourBitxLogo from "../Images/4bitX.svg";
-import aanganOneLogo from "../Images/Aanganone.webp";
 import modulerseLogo from "../Images/modulerse-mark.png";
 
 const MODULERSE_URL = "https://www.modulerse.com";
@@ -377,93 +376,6 @@ export const PRODUCTS = [
       { q: "Does it work on mobile?", a: "Yes. Office teams use the web app; floor and site staff use the mobile app for attendance, bill scans and approvals, on the same live data." },
     ],
   },
-
-  {
-    slug: "aanganone",
-    seoTitle: "AanganOne: Society & Apartment Management App",
-    keywords: "AanganOne, society management app, apartment management software, housing society management system, society maintenance app, visitor management app, residential community app, RWA management software India",
-    seoDescription:
-      "Society and apartment management software for maintenance, visitors, complaints and billing — one app for residents, committees and facility teams.",
-    name: "AanganOne",
-    logo: aanganOneLogo,
-    badge: "Society, Apartment & Community Management",
-    tagline: "Smart Living for Modern Societies",
-    status: "Live on Google Play · submitted to Apple App Store",
-    website: "https://aanganone.com",
-    email: "hr@codelixitsolutions.com",
-    accent: "#4ecb9c",
-    headline: "From visitor entry to maintenance billing — one app.",
-    sub: "AanganOne replaces manual, paper-based society processes with a single, powerful mobile application for residents, admins, committee members, and security guards.",
-    stats: [
-      { value: "4", label: "User roles" },
-      { value: "13", label: "Core features" },
-      { value: "2", label: "Platforms — iOS & Android" },
-    ],
-    problem: {
-      label: "Problem It Solves",
-      heading: "Managing a residential society manually is chaotic.",
-      body: "AanganOne brings all of this into one organized, digital platform.",
-      points: [
-        { icon: BookUser, title: "Untracked visitor entries", body: "Logged in physical registers, or not logged at all." },
-        { icon: Wallet, title: "Informal billing", body: "Maintenance bills collected via WhatsApp or cash, with no clean record." },
-        { icon: MessagesSquare, title: "Unresolved complaints", body: "Complaints go unresolved because there's no system tracking them." },
-        { icon: Megaphone, title: "Missed notices", body: "Residents don't receive timely notices or emergency alerts." },
-      ],
-    },
-    users: [
-      { role: "Residents", body: "Raise complaints, approve visitors, pay maintenance, view notices" },
-      { role: "Society Admins", body: "Manage billing, staff, notices, and overall society operations" },
-      { role: "Committee Members", body: "Oversee decisions, approvals, and community announcements" },
-      { role: "Security Guards", body: "Verify and log visitor entries via QR code" },
-    ],
-    features: [
-      { group: "Security & Access", items: [
-        { icon: QrCode, title: "Visitor Management", body: "Log, track, and approve visitor entries digitally" },
-        { icon: QrCode, title: "QR Visitor Entry", body: "Contactless gate entry using QR codes" },
-        { icon: ShieldCheck, title: "Gate Security", body: "Real-time guard dashboard for entry management" },
-        { icon: ShieldAlert, title: "Emergency Alerts", body: "Instantly notify all residents during emergencies" },
-      ]},
-      { group: "Billing & Payments", items: [
-        { icon: Receipt, title: "Maintenance Billing", body: "Auto-generate monthly maintenance invoices" },
-        { icon: CreditCard, title: "Online Payments", body: "Residents pay directly through the app (UPI / Card / Net Banking)" },
-      ]},
-      { group: "Communication", items: [
-        { icon: Megaphone, title: "Society Notices", body: "Official notices from admin to all residents" },
-        { icon: Radio, title: "Announcements", body: "Broadcast important updates instantly" },
-        { icon: MessagesSquare, title: "Community Updates", body: "General community-level posts and information" },
-      ]},
-      { group: "Management Tools", items: [
-        { icon: Wrench, title: "Complaint Management", body: "Raise, track, and resolve complaints with status updates" },
-        { icon: HardHat, title: "Staff Management", body: "Manage society staff — housekeeping, security, maintenance" },
-        { icon: ParkingSquare, title: "Parking Management", body: "Assign and track parking slots for residents and guests" },
-        { icon: BookUser, title: "Resident Directory", body: "Complete digital directory of all society residents" },
-      ]},
-    ],
-    positioning: {
-      body: "Positioned as a premium, modern alternative to traditional society management — comparable to MyGate, but built with a cleaner UI, faster workflows, and tailored to the Indian residential society ecosystem.",
-      inspiration: "MyGate, NoBrokerHood",
-    },
-    differentiators: [
-      "All-in-one: security + billing + communication in a single app",
-      "QR-based visitor entry — no manual register needed",
-      "Real-time emergency alerts",
-      "Clean, modern UI — easy for guards, admins, and residents alike",
-      "Built and maintained in India, for Indian societies",
-    ],
-    faq: [
-      { q: "Who is AanganOne for?", a: "Residential societies and apartment communities: residents, society admins, committee members and security guards each get their own role in one app." },
-      { q: "Does it handle visitor entry?", a: "Yes. Visitors are logged, tracked and approved digitally, with contactless QR entry at the gate and a real-time dashboard for guards." },
-      { q: "Can residents pay maintenance in the app?", a: "Yes. Monthly maintenance invoices are generated automatically, and residents pay by UPI, card or net banking in the app." },
-      { q: "Is it on iPhone and Android?", a: "It is live on Google Play and has been submitted to the Apple App Store." },
-    ],
-    traction: {
-      points: [
-        "Live on Google Play Store",
-        "Submitted to Apple App Store",
-        "Active users and society onboarding in progress",
-      ],
-    },
-  },
 ];
 
 export const productBySlug = (slug) => PRODUCTS.find((p) => p.slug === slug);
@@ -475,9 +387,7 @@ export const productBySlug = (slug) => PRODUCTS.find((p) => p.slug === slug);
    Modulerse replaced Codelix ERP here (Dec 2026); the /products/codelix-erp
    pages stay live, unlisted. To list it again, import ERP_MENU from
    ../ErpV2/erpData and add it back. */
-export const LISTED_PRODUCTS = [
-  productBySlug("audytee"),
-  productBySlug("modulerse"),
-  // productBySlug("4bitx"),
-  productBySlug("aanganone"),
-];
+/* Modulerse is the only product shown (owner, 1 Jan 2027). Audytee stays in
+   PRODUCTS, hidden: /products/audytee goes to audytee.com in vercel.json. To
+   show it again, add it here and in route-config.js, and drop that redirect. */
+export const LISTED_PRODUCTS = [productBySlug("modulerse")];

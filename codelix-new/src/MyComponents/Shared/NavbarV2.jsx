@@ -233,9 +233,9 @@ export default function NavbarV2() {
                     <div className="v2-nav-mega-menu-left-bg-icon">
                       <Boxes size={160} strokeWidth={0.5} />
                     </div>
-                    <p className="v2-nav-mega-menu-left-title">Our Products</p>
+                    <p className="v2-nav-mega-menu-left-title">Our Product</p>
                     <p className="v2-nav-mega-menu-left-desc">
-                      Beyond client work — SaaS products we design, build, and run ourselves.
+                      Our own ERP, built around your business.
                     </p>
                   </div>
                   <div className="v2-nav-products-right">

@@ -24,7 +24,7 @@ export const POST = {
   /* posts that had 2–5 links in from other pages (audit, 18 Nov 2026) */
   constructionErp: { label: "ERP for construction companies", path: "/blog/erp-for-construction-company", body: "What it must track, GST and RERA rules, options and costs." },
   textileErp: { label: "ERP for the textile industry", path: "/blog/erp-for-textile-industry", body: "Lot and job-work tracking, GST job-work rules, options and costs." },
-  caPms: { label: "Practice management software for CA firms", path: "/blog/practice-management-software-for-ca-firms", body: "ICAI's free PMS, Turia, Audytee or custom, with prices and checks." },
+  caPms: { label: "Practice management software for CA firms", path: "/blog/practice-management-software-for-ca-firms", body: "ICAI's free PMS, Turia or custom, with prices and checks." },
   societySoftware: { label: "How to choose society management software", path: "/blog/society-management-software-how-to-choose", body: "Ready-made app vs custom, costs and GST on maintenance." },
   eInvoiceRcm: { label: "E-invoicing for reverse charge purchases", path: "/blog/e-invoicing-for-reverse-charge-january-2027", body: "What changes in January 2027, who it hits and what to set up." },
   rule14b: { label: "Rule 14B GST registration for online sellers", path: "/blog/rule-14b-gst-registration-for-ecommerce-sellers", body: "Registering in a new state through a marketplace warehouse." },
@@ -122,8 +122,8 @@ export const RELATED_READING = {
      its queries, so the industry pages point at the one ERP page */
   "/industries/e-commerce": [POST.ecomCost, POST.ecomPlatforms, POST.rule14b, PAGE.hireShopify],
   "/industries/food-beverages": [POST.ecomCost, PAGE.modulerse],
-  "/industries/fintech": [PAGE.customSoftware, POST.dpdp],
-  "/industries/real-estate-construction": [POST.constructionErp, PAGE.modulerse],
+  "/industries/fintech": [PAGE.customSoftware, POST.dpdp, POST.caPms],
+  "/industries/real-estate-construction": [POST.constructionErp, PAGE.modulerse, POST.societySoftware],
   "/services/ui-ux-design": [POST.uxConversions, POST.designSystems, POST.pwa],
   "/services/crm-development": [POST.crmSmb, POST.b2bPortal, POST.customVsOts, POST.customCost, PAGE.modulerse, PAGE.calculator],
   /* the two ERP case studies link back to their editions */
@@ -132,8 +132,6 @@ export const RELATED_READING = {
   "/services/workflow-automation": [POST.waReminders, POST.bsuid, POST.aiForBusiness],
   "/services/saas-product-development": [POST.saasOnPrem, POST.customCost],
   "/services/cloud-solutions-migration": [POST.saasOnPrem],
-  "/products/audytee": [POST.caPms],
-  "/products/aanganone": [POST.societySoftware],
   "/products/modulerse": [PAGE.csParmeshwari, PAGE.csHitech, POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp, POST.brassErp, POST.ceramicErp, POST.textileErp, PAGE.customSoftware],
 };
 
