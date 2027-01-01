@@ -5,10 +5,11 @@
    Keyed by slug because some of these posts live in Supabase, not in the
    repo. A post with no entry falls back to fitTitle(). */
 const BLOG_SEO_TITLES = {
+  "ai-chatbot-cost-in-india": "AI Chatbot Cost in India (2027): WhatsApp & Custom Prices",
   "flutter-vs-react-native": "Flutter vs React Native (2026): Which to Choose | Codelix",
-  "website-development-cost-in-india": "Website Development Cost in India (2026) | Codelix",
-  "app-development-cost-in-india": "App Development Cost in India (2026) | Codelix",
-  "custom-software-development-cost-in-india": "Custom Software Development Cost in India | Codelix",
+  "website-development-cost-in-india": "Website Development Cost in India (2027): ₹ Price Guide",
+  "app-development-cost-in-india": "App Development Cost in India (2027): ₹ Price Guide",
+  "custom-software-development-cost-in-india": "Custom Software Development Cost in India (2027 Prices)",
   "in-house-vs-outsourcing-software-development": "In-House vs Outsourcing Software Development",
   "laravel-vs-node-js-for-business-web-apps": "Laravel vs Node.js for Business Web Apps | Codelix",
   "custom-software-vs-off-the-shelf-software": "Custom vs Off-the-Shelf Software | Codelix",
@@ -21,7 +22,7 @@ const BLOG_SEO_TITLES = {
   "rule-14b-gst-registration-for-ecommerce-sellers": "Rule 14B GST Registration: Who Qualifies & How to Apply",
   /* the <title> repeated the H1 word for word
      (Semrush "H1 and title tags have duplicate content", 8 Dec 2026) */
-  "e-commerce-website-development-cost-in-india": "E-commerce Website Development Cost in India | Codelix",
+  "e-commerce-website-development-cost-in-india": "E-commerce Website Cost in India (2027): Build & Running Fees",
   "progressive-web-apps-pwas-as-the-new-standard": "PWA vs Native App: When a Progressive Web App Wins",
   "e-invoicing-for-reverse-charge-january-2027": "Reverse Charge E-Invoicing from 1 Jan 2027: Who Must Comply",
 };
