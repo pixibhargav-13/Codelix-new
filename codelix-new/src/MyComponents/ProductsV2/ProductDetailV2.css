@@ -299,6 +299,12 @@ span.v2-label.pd2-reveal {
   text-transform: uppercase;
 }
 
+.pd2-module-badge.is-request {
+  background: transparent;
+  border: .8px solid var(--rule);
+  color: var(--text-55);
+}
+
 /* ── AI features ─────────────────────────────────────────── */
 .pd2-ai {
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--prod-accent) 4%, transparent) 40%, transparent);
