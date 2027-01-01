@@ -10,7 +10,6 @@ import client7 from "../Images/homepage-client-seven.png";
 import client8 from "../Images/homepage-client-eight.png";
 import client9 from "../Images/homepage-client-nine.webp";
 import client10 from "../Images/homepage-client-ten.png";
-import client11 from "../Images/homepage-client-eleven.png";
 import client12 from "../Images/homepage-client-twelve.png";
 import client13 from "../Images/homepage-client-thirteen.png";
 import clientAbc from "../Images/client-abc-brass.webp";
@@ -30,7 +29,6 @@ export const CLIENT_LOGOS = [
   { src: client13, name: "Cavier", width: 364, height: 84 },
   { src: clientAbc, name: "ABC Brass", width: 84, height: 84 },
   { src: clientJupiter, name: "Jupiter Brass Industries", width: 235, height: 84 },
-  { src: client11, name: "AanganOne", width: 470, height: 84 },
   { src: client2, name: "Parmeshwari Brass Industries", width: 417, height: 61 },
   { src: client1, name: "Delight Auto Forge", width: 453, height: 84 },
   { src: client3, name: "Everson", width: 638, height: 113 },

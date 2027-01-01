@@ -158,11 +158,7 @@ export const FOOTER_HIRE = [
 ];
 
 export const FOOTER_PRODUCTS = [
-  { label: "Audytee", path: "/products/audytee" },
-  /* 4bitx is unlisted for now; its page stays live at /products/4bitx */
-  // { label: "4bitx", path: "/products/4bitx" },
   { label: "Modulerse", path: "/products/modulerse" },
-  { label: "AanganOne", path: "/products/aanganone" }
 ];
 
 /* Everything here was reachable from the mobile drawer and nowhere else, which

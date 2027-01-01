@@ -382,7 +382,7 @@
 .v2-nav-products-right {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
 }
 
@@ -501,9 +501,6 @@
     flex-direction: column;
   }
 
-  .v2-nav-products-right {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 860px) {

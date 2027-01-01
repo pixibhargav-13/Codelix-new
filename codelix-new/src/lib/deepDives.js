@@ -244,8 +244,8 @@ export const DEEP_DIVES = {
       answer: "In software that people use for daily work, on small and clear jobs.",
       points: [
         { title: "Bills filled in by AI", body: "Hi-Tech Construction in Rajkot uses it across purchases, project quantities and accounts, so nobody types the bills by hand.", links: [{ label: "Read the case study", href: "/case-study/hitech-construction-erp" }] },
-        { title: "A spoken task, assigned", body: "In Audytee, our software for CA firms, you say the task. AI creates it, assigns it and sets the deadline.", links: [{ label: "See Audytee", href: "/products/audytee" }] },
-        { title: "Tax notices, summarised", body: "Audytee collects GST and income tax notices, sums up each one and suggests a reply for the CA to check.", links: [{ label: "Audytee AI features", href: "/products/audytee" }] },
+        { title: "A spoken task, assigned", body: "In software we built for CA firms, you say the task. AI creates it, assigns it and sets the deadline." },
+        { title: "Tax notices, summarised", body: "The same software collects GST and income tax notices, sums up each one and suggests a reply for the CA to check." },
       ],
     },
     {
@@ -496,7 +496,7 @@ export const DEEP_DIVES = {
         { title: "Onboarding and KYC", body: "Document capture and verification steps with a clear status for each customer." },
         { title: "Payments that reconcile", body: "Gateway integration with server-side confirmation and daily settlement matching." },
         { title: "Audit trails", body: "Every change to money or customer data logged with who, what and when." },
-        { title: "Practice software", body: "Our own Audytee is practice management software for CA firms.", links: [{ label: "Audytee", href: "/products/audytee" }] },
+        { title: "Practice software", body: "Clients, deadlines, documents and billing for CA firms, in one system." },
       ],
     },
   ],

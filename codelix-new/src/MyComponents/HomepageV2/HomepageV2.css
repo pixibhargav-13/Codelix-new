@@ -3744,11 +3744,11 @@
 }
 
 /* ── Products teaser (Homepage) ──────────────────────────────
-   Three real in-house SaaS products, each card carrying its own
+   Our in-house products, each card carrying its own
    product's accent color via an inline --accent custom property. */
 .v2-products-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 16px;
   margin-top: 44px;
 }
@@ -3835,7 +3835,8 @@
 
 .v2-product-card-stats {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 20px 48px;
   padding-top: 18px;
   margin-bottom: 18px;
   border-top: .8px solid var(--rule);

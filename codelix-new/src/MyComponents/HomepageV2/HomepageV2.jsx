@@ -826,12 +826,11 @@ export default function HomepageV2() {
       {/* ══════════ 3b · SCROLL SENTENCE (dark) ══════════ */}
       <ScrollSentence words={SENTENCE_ONE} tone="dark" />
 
-      {/* ══════════ 6.5 · OUR PRODUCTS — real, in-house SaaS products we
-          build and run ourselves, distinct from client project work above. ══════════ */}
+      {/* ══════════ 6.5 · OUR PRODUCT — Modulerse, distinct from client project work above. ══════════ */}
       <section className="v2-section v2-products-section" id="products">
-        <p className="v2-label">Our Products</p>
-        <h2 className="v2-heading">Beyond client work — products we build and run ourselves.</h2>
-        <p className="v2-lede">Codelix runs three live products of its own — Audytee, Modulerse and AanganOne — engineered with the same craft we bring to client work.</p>
+        <p className="v2-label">Our Product</p>
+        <h2 className="v2-heading">Our own ERP, built around your business.</h2>
+        <p className="v2-lede">Modulerse brings sales, stock, production and accounts into one system, set up the way you already work.</p>
         <div className="v2-products-grid">
           {LISTED_PRODUCTS.map((p) => (
             <Link to={`/products/${p.slug}`} className="v2-product-card" key={p.slug} style={{ "--accent": p.accent }}>
@@ -840,7 +839,7 @@ export default function HomepageV2() {
               <h3 className="v2-product-card-name">{p.name}</h3>
               <p className="v2-product-card-tagline">{p.tagline}</p>
               <div className="v2-product-card-stats">
-                {p.stats.slice(0, 2).map((s) => (
+                {p.stats.map((s) => (
                   <span key={s.label}><b>{s.value}</b>{s.label}</span>
                 ))}
               </div>

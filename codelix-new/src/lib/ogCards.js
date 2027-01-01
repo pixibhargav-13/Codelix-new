@@ -13,7 +13,6 @@ export const OG_CARDS = {
   "/products/codelix-erp/ceramic": "/og/codelix-erp-ceramic.png",
   "/products/codelix-erp/textile": "/og/codelix-erp-textile.png",
   "/products/modulerse": "/og/modulerse.png",
-  "/products/aanganone": "/og/aanganone.png",
   "/about": "/og/about.png",
   "/work": "/og/work.png",
   "/case-study": "/og/case-study.png",

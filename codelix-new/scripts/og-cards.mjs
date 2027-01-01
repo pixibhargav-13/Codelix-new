@@ -191,13 +191,6 @@ const BRANDED = [
     headline: "One ERP, built around your business.",
     sub: "A Codelix product",
   },
-  {
-    route: "/products/aanganone", key: "aanganone", accent: "#4ecb9c",
-    logo: "Aanganone.webp", logoHeight: 74, chip: true,
-    eyebrow: "Society & Community Management",
-    headline: "Smart living for modern societies.",
-    sub: "A Codelix product",
-  },
 ];
 
 const cards = [...BRANDED];
