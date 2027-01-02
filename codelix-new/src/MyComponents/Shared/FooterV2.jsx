@@ -134,7 +134,7 @@ export default function FooterV2() {
         <Link to="/" className="v2-footer-bottom-brand" aria-label="Codelix IT Solutions — home">
           <img src={codelixLogo} alt="Codelix" width="544" height="188" />
         </Link>
-        <span className="v2-footer-bottom-copy">© 2026 Codelix IT Solutions — All Copyright Reserved</span>
+        <span className="v2-footer-bottom-copy">© 2027 Codelix IT Solutions — All Copyright Reserved</span>
         <div className="v2-footer-legal">
           <Link to="/sitemap">Sitemap</Link>
           <Link to="/refund-policy">Refund Policy</Link>
