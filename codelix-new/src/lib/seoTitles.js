@@ -19,7 +19,7 @@ const BLOG_SEO_TITLES = {
   "optimizing-user-experience-through-better-uiux-design": "UI/UX Optimization: Find and Fix What Loses Customers",
   "saas-vs-on-premise-whats-best-for-your-business": "SaaS vs On-Premise: Benefits, 5-Year Cost & How to Choose",
   "when-to-move-from-tally-to-erp": "Tally to ERP: When to Move, Cost and Steps (2027)",
-  "why-digital-presence-matters-more-than-ever-in-2025": "Why Digital Presence Matters for Indian Businesses",
+  "why-digital-presence-matters-more-than-ever-in-2025": "Digital Presence for Small Business: What to Fix First",
   "rule-14b-gst-registration-for-ecommerce-sellers": "Rule 14B GST Registration: Who Qualifies & How to Apply",
   /* the <title> repeated the H1 word for word
      (Semrush "H1 and title tags have duplicate content", 8 Dec 2026) */
@@ -36,6 +36,9 @@ const BLOG_SEO_TITLES = {
   "erp-for-manufacturing-company": "Manufacturing ERP Software in India: Cost and Features",
   "how-e-commerce-platforms-boost-retail-transformation": "Best E-Commerce Platform in India for Small Business",
   "the-future-of-mobile-app-development-trends-and-insights": "Mobile App Development Trends 2027: Dates and Costs",
+  "how-end-to-end-web-development-delivers-better-results": "End-to-End Web Development: What's Included and Cost",
+  "top-5-reasons-to-choose-laravel-for-faster-web-app-development": "Why Choose Laravel? 5 Reasons, Limits and Cost in India",
+  "design-system-component-based-uis-efficiency-at-scale": "How to Build a Design System for a B2B Website",
 };
 
 const CASE_STUDY_SEO_TITLES = {

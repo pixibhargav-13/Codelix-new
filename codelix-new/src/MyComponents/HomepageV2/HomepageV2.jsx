@@ -19,7 +19,6 @@ import { FOOTER_SERVICE_KEYWORDS, FOOTER_INDUSTRY_KEYWORDS } from "./footerData"
 import CtaVisual from "../Shared/CtaVisual";
 import GoogleReviewButton from "../Shared/GoogleReviewButton";
 import ClutchWidget from "../Shared/ClutchWidget";
-import { LISTED_PRODUCTS } from "../ProductsV2/productsData";
 
 import "./HomepageV2.css";
 import NavbarV2 from "../Shared/NavbarV2";
@@ -27,6 +26,7 @@ import PageLoader from "../Shared/PageLoader";
 import { introWillPlay, onIntroHandoff } from "../../lib/introGate";
 import FooterV2 from "../Shared/FooterV2";
 import HeroVisual from "./HeroVisual";
+import ModulerseCard from "./ModulerseCard";
 import ClientStrip from "../Shared/ClientStrip";
 import FaqSection from "../Shared/FaqSection";
 import ScrollSentence from "../Shared/ScrollSentence";
@@ -831,22 +831,7 @@ export default function HomepageV2() {
         <p className="v2-label">Our Product</p>
         <h2 className="v2-heading">Our own ERP, built around your business.</h2>
         <p className="v2-lede">Modulerse brings sales, stock, production and accounts into one system, set up the way you already work.</p>
-        <div className="v2-products-grid">
-          {LISTED_PRODUCTS.map((p) => (
-            <Link to={`/products/${p.slug}`} className="v2-product-card" key={p.slug} style={{ "--accent": p.accent }}>
-              <span className="v2-product-card-logo"><img src={p.logo} alt={`${p.name} logo`} /></span>
-              <span className="v2-product-card-badge">{p.badge}</span>
-              <h3 className="v2-product-card-name">{p.name}</h3>
-              <p className="v2-product-card-tagline">{p.tagline}</p>
-              <div className="v2-product-card-stats">
-                {p.stats.map((s) => (
-                  <span key={s.label}><b>{s.value}</b>{s.label}</span>
-                ))}
-              </div>
-              <span className="v2-product-card-cta">Explore {p.name} <i>→</i></span>
-            </Link>
-          ))}
-        </div>
+        <ModulerseCard />
       </section>
 
       {/* ══════════ 9 · FAQ ══════════ */}

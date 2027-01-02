@@ -383,7 +383,7 @@ export const PRODUCTS = [
 
 export const productBySlug = (slug) => PRODUCTS.find((p) => p.slug === slug);
 
-/* What the products menu, the homepage, the footer and /sitemap list, in
+/* What the products menu, the footer and /sitemap list, in
    this order. 4bitx stays in PRODUCTS above, unlisted; its page and the
    removed Codelix ERP pages redirect to Modulerse in vercel.json. */
 /* Modulerse is the only product shown (owner, 1 Jan 2027). Audytee stays in
