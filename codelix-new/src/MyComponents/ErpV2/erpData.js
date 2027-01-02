@@ -1,3 +1,5 @@
+/* The pages that used this were removed in Jan 2027; it stays for
+   tools/erp-video, which draws the demo videos from it. */
 /* Codelix ERP: the overview page (/products/codelix-erp) and one page per
    industry edition (/products/codelix-erp/<slug>).
 
