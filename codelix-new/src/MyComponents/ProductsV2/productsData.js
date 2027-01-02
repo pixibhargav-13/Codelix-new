@@ -384,12 +384,8 @@ export const PRODUCTS = [
 export const productBySlug = (slug) => PRODUCTS.find((p) => p.slug === slug);
 
 /* What the products menu, the homepage, the footer and /sitemap list, in
-   this order. 4bitx is left out on purpose for now: its page stays live at
-   /products/4bitx (it's still in PRODUCTS above), it just isn't listed
-   anywhere. To list it again, add productBySlug("4bitx") back here.
-   Modulerse replaced Codelix ERP here (Dec 2026); the /products/codelix-erp
-   pages stay live, unlisted. To list it again, import ERP_MENU from
-   ../ErpV2/erpData and add it back. */
+   this order. 4bitx stays in PRODUCTS above, unlisted; its page and the
+   removed Codelix ERP pages redirect to Modulerse in vercel.json. */
 /* Modulerse is the only product shown (owner, 1 Jan 2027). Audytee stays in
    PRODUCTS, hidden: /products/audytee goes to audytee.com in vercel.json. To
    show it again, add it here and in route-config.js, and drop that redirect. */

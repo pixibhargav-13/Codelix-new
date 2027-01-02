@@ -58,8 +58,6 @@ const PAGE = {
   /* the page that ranks for "ERP company in Ahmedabad" searches */
   erpAhmedabad: { label: "ERP development company in Ahmedabad", path: "/best-erp-development-company-in-ahmedabad", body: "Our ERP work for businesses in Ahmedabad and Gujarat." },
   customSoftware: { label: "Custom software development", path: "/services/custom-software-development", body: "Internal tools, workflows and platforms built for your process." },
-  /* Modulerse is the ERP product; the Codelix ERP editions are linked here only
-     from the two ERP case studies */
   modulerse: { label: "Modulerse, our custom ERP", path: "/products/modulerse", body: "23 modules for 14 industries, built around how your business works." },
   csParmeshwari: { label: "Case study: brass manufacturing ERP", path: "/case-study/parmeshwari-brass-erp", body: "The ERP that runs both factory floors of a Jamnagar brass fittings maker." },
   csHitech: { label: "Case study: construction ERP", path: "/case-study/hitech-construction-erp", body: "Tenders, sites, payroll and accounts for a Rajkot contractor, in one system." },
@@ -96,12 +94,6 @@ export const HIRE_GUIDES = {
 export const RELATED_READING = {
   "/services/custom-software-development": [POST.customCost, POST.timeline, POST.customVsOts, POST.chooseAhmedabad, POST.saasOnPrem, PAGE.modulerse, PAGE.calculator],
   "/industries/manufacturing": [PAGE.modulerse, POST.tally, POST.manufacturingErp],
-  "/products/codelix-erp": [POST.erpCost, POST.tally, POST.manufacturingErp, POST.constructionErp, POST.brassErp, POST.ceramicErp, POST.textileErp, POST.gstChecklist, PAGE.modulerse],
-  "/products/codelix-erp/construction": [PAGE.csHitech, POST.constructionErp, POST.erpCost, POST.customVsOts, PAGE.modulerse],
-  "/products/codelix-erp/manufacturing": [POST.manufacturingErp, POST.b2bPortal, POST.tally, POST.erpCost, PAGE.manufacturing],
-  "/products/codelix-erp/brass": [PAGE.csParmeshwari, POST.brassErp, POST.tally, POST.erpCost, PAGE.manufacturing],
-  "/products/codelix-erp/ceramic": [POST.ceramicErp, POST.tally, POST.erpCost, PAGE.manufacturing],
-  "/products/codelix-erp/textile": [POST.textileErp, POST.tally, POST.erpCost, PAGE.manufacturing],
   "/services/application-development": [POST.appCost, POST.flutterRn, POST.pwa, POST.appTrends, PAGE.hireFlutter, PAGE.hireReactNative],
   "/hire-developers": [PAGE.dedicatedTeams, POST.inHouse, PAGE.calculator],
   "/services/dedicated-development-teams": [PAGE.hireHub, POST.inHouse, PAGE.calculator],
